@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hornblower Press — 41 Ink Street, Lower Commerce, Faelspire</title>
+<meta name="description" content="Hornblower Press, established S.E. 2198 at 41 Ink Street, Lower Commerce, Faelspire 11-385. Fine editions, hisstories, society manuals, and The Gate of Nyandor." />
+<meta name="theme-color" content="#f4ede0" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/ebgaramond-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/first-era.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebgaramond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/ebgaramond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Nyandor First Era";src:url(assets/first-era.woff2) format("woff2");font-display:block}
+
+:root{
+  --paper:#f4ede0;
+  --paper-deep:#ebe0cc;
+  --paper-card:#f8f3e8;
+  --ink:#1e1915;
+  --ink-soft:#4a3f35;
+  --muted:#6d5f50;
+  --oxblood:#7c2420;
+  --oxblood-dark:#5a1815;
+  --brass:#9b7838;
+  --brass-soft:#c5a562;
+  --rule:rgba(30,25,21,.22);
+  --rule-strong:rgba(30,25,21,.48);
+  --serif:"EB Garamond",Garamond,"Times New Roman",Georgia,serif;
+  --first-era:"Nyandor First Era",serif;
+  --shadow:0 14px 34px rgba(30,25,21,.14);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper);color:var(--ink)}
+body{
+  margin:0;
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.62;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,252,244,.75), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(110,88,60,.022) 0px, rgba(110,88,60,.022) 1px, transparent 1px, transparent 4px),
+    var(--paper);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--oxblood);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--oxblood-dark)}
+img{max-width:100%;height:auto;display:block}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;
+  background:var(--ink);color:var(--paper);padding:8px 14px;z-index:200;
+}
+.skip-link:focus{left:12px;top:12px}
+
+/* Top ledger bar */
+.top-ledger{
+  border-bottom:1px solid var(--rule);
+  background:rgba(235,224,204,.55);
+  font-size:.76rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.top-ledger-inner{
+  max-width:1180px;margin:0 auto;padding:9px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.top-nav{display:flex;gap:18px;flex-wrap:wrap}
+.top-nav a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.top-nav a:hover{color:var(--oxblood);text-decoration:underline}
+
+/* Page outer frame with curling skinny trumpet cats */
+.page-stage{
+  position:relative;
+  max-width:1360px;
+  margin:0 auto;
+}
+.cat-margin{
+  position:absolute;
+  top:14px;
+  width:240px;
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:multiply;
+  opacity:.95;
+}
+.cat-margin--left{left:-10px}
+.cat-margin--right{right:-10px}
+
+/* Mobile compact trumpet-cat crest pair */
+.cat-crest-mobile{
+  display:none;
+  justify-content:center;
+  align-items:flex-end;
+  gap:8px;
+  margin:0 auto 10px;
+  max-width:340px;
+}
+.cat-crest-mobile img{
+  width:88px;
+  mix-blend-mode:multiply;
+}
+.cat-crest-mobile .colophon-sm{
+  width:76px;
+  align-self:center;
+}
+
+/* Main letterpress sheet */
+.sheet{
+  position:relative;
+  max-width:960px;
+  margin:0 auto;
+  padding:28px 28px 72px;
+}
+
+/* Double-hairline heritage rules */
+.double-rule{
+  border:0;
+  height:5px;
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  margin:22px 0;
+}
+.ornament-rule{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:44px 0 28px;
+  color:var(--brass);
+  font-size:.9rem;
+  letter-spacing:.35em;
+}
+.ornament-rule::before,.ornament-rule::after{
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rule-strong),transparent);
+}
+
+/* Masthead */
+.masthead{
+  text-align:center;
+  padding:18px 20px 12px;
+}
+.masthead-colophon{
+  width:118px;
+  margin:0 auto 10px;
+  mix-blend-mode:multiply;
+}
+.masthead-kicker{
+  font-size:.78rem;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  font-weight:600;
+  margin:0 0 8px;
+}
+.masthead h1{
+  margin:0;
+  font-size:clamp(2.45rem, 6vw, 4.15rem);
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1.05;
+  color:var(--ink);
+}
+.masthead-sub{text-wrap:balance;
+  margin:10px auto 0;
+  max-width:34rem;
+  font-style:italic;
+  font-size:1.18rem;
+  color:var(--ink-soft);
+}
+.masthead-meta{
+  margin-top:16px;
+  padding:9px 0;
+  border-top:1px solid var(--rule-strong);
+  border-bottom:1px solid var(--rule-strong);
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  font-size:.82rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.masthead-meta span{white-space:nowrap}
+
+/* First Era script lead-in styling */
+.fe-heading{
+  position:relative;
+}
+.fe-glyph{
+  font-family:var(--first-era);
+  color:var(--oxblood);
+  letter-spacing:.04em;
+}
+
+/* Section headings */
+.sec-head{
+  text-align:center;
+  margin:0 0 24px;
+}
+.sec-kicker{
+  display:block;
+  font-size:.75rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  font-weight:600;
+  margin-bottom:5px;
+}
+.sec-head h2{
+  margin:0;
+  font-size:clamp(1.65rem, 3.4vw, 2.35rem);
+  font-weight:500;
+  letter-spacing:.04em;
+  color:var(--ink);
+}
+.sec-lead{
+  max-width:38rem;
+  margin:10px auto 0;
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:1.05rem;
+}
+
+/* Heritage Intro */
+.heritage-grid{
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:30px;
+  align-items:start;
+  padding:10px 0 6px;
+}
+.dropcap::first-letter{
+  float:left;
+  font-size:3.85rem;
+  line-height:.82;
+  padding:6px 10px 2px 0;
+  color:var(--oxblood);
+  font-weight:600;
+}
+.heritage-ledger{
+  border:1px solid var(--rule-strong);
+  background:var(--paper-card);
+  padding:18px 20px;
+  box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule);
+}
+.heritage-ledger h3{
+  margin:0 0 12px;
+  font-size:.82rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:8px;
+}
+.ledger-dl{margin:0;font-size:.94rem}
+.ledger-dl dt{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px;
+}
+.ledger-dl dt:first-child{margin-top:0}
+.ledger-dl dd{margin:2px 0 0;color:var(--ink);font-weight:500}
+
+/* Spotlight: A Question of Sport */
+.spotlight{
+  border:1px solid var(--rule-strong);
+  background:linear-gradient(135deg, rgba(248,243,232,.96), rgba(235,224,204,.75));
+  padding:28px;
+  box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(155,120,56,.42), var(--shadow);
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:30px;
+  align-items:center;
+}
+.spotlight-cover{
+  box-shadow:0 16px 32px rgba(20,14,10,.28), -4px 0 0 rgba(20,14,10,.15);
+  border:1px solid rgba(30,25,21,.25);
+  cursor:pointer;
+  transition:transform .2s ease;
+}
+.spotlight-cover:hover{transform:translateY(-3px)}
+.spotlight-tag{
+  display:inline-block;
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--paper);
+  background:var(--oxblood);
+  padding:3px 10px;
+  margin-bottom:10px;
+}
+.spotlight h3{
+  margin:0;
+  font-size:clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight:500;
+  line-height:1.12;
+}
+.spotlight-author{
+  margin:4px 0 14px;
+  font-size:1.12rem;
+  font-style:italic;
+  color:var(--oxblood);
+}
+.spotlight-pillars{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+  margin:18px 0;
+  padding:14px 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.spotlight-pillars div{
+  font-size:.88rem;line-height:1.38;color:var(--ink-soft);
+}
+.spotlight-pillars strong{
+  display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:3px;
+}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  display:inline-block;
+  font-family:var(--serif);
+  font-size:.84rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:10px 18px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .18s, color .18s;
+}
+.btn:hover{background:var(--oxblood);border-color:var(--oxblood);color:var(--paper)}
+.btn--outline{background:transparent;color:var(--ink)}
+.btn--outline:hover{background:var(--ink);color:var(--paper)}
+
+/* Catalogue filters & grid */
+.filter-bar{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  margin:0 0 26px;
+}
+.filter-btn{
+  font-family:var(--serif);
+  font-size:.8rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  padding:7px 14px;
+  background:transparent;
+  border:1px solid var(--rule-strong);
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all .16s;
+}
+.filter-btn:hover,.filter-btn[aria-pressed="true"]{
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+}
+
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px 22px;
+}
+.book-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--paper-card);
+  border:1px solid var(--rule);
+  padding:16px 16px 18px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.book-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+}
+.book-card.is-hidden{display:none}
+
+/* Real & letterpress-overlaid jacket frames */
+.jacket-wrap{
+  position:relative;
+  aspect-ratio:3 / 4;
+  overflow:hidden;
+  margin-bottom:14px;
+  background:#221c17;
+  box-shadow:0 10px 22px rgba(24,18,13,.24), -3px 0 0 rgba(0,0,0,.18);
+  cursor:pointer;
+}
+.jacket-wrap img.jacket-art{
+  width:100%;height:100%;object-fit:cover;
+}
+/* Letterpress jacket overlay for textless vintage cloth illustrations */
+.jacket-type{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:11% 11% 9%;
+  text-align:center;
+  pointer-events:none;
+}
+.jacket-type--dark{
+  background:linear-gradient(180deg, rgba(16,12,10,.68) 0%, rgba(16,12,10,.08) 36%, rgba(16,12,10,.05) 68%, rgba(16,12,10,.76) 100%);
+  color:#f2dfad;
+  text-shadow:0 1px 4px rgba(0,0,0,.75);
+}
+.jacket-type--light{
+  background:linear-gradient(180deg, rgba(244,237,224,.88) 0%, rgba(244,237,224,.06) 34%, rgba(244,237,224,.06) 72%, rgba(244,237,224,.88) 100%);
+  color:#231b14;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+.jacket-title{
+  font-size:.98rem;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  line-height:1.18;
+}
+.jacket-sub{
+  display:block;
+  font-size:.72rem;
+  font-style:italic;
+  letter-spacing:.04em;
+  text-transform:none;
+  margin-top:3px;
+  opacity:.92;
+}
+.jacket-foot{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.jacket-author{
+  font-size:.76rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.jacket-imprint{
+  font-size:max(11px,.62rem);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  opacity:.82;
+}
+
+.nw{white-space:nowrap}
+.book-cat{
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  font-weight:600;
+  margin-bottom:4px;
+}
+.book-card h3{
+  margin:0;
+  font-size:1.22rem;
+  line-height:1.2;
+  font-weight:600;
+}
+.book-author{
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:.95rem;
+  margin:2px 0 8px;
+}
+.book-desc{
+  margin:0 0 12px;
+  font-size:.92rem;
+  line-height:1.48;
+  color:var(--ink-soft);
+  flex:1;
+}
+.book-meta-row{
+  display:flex;flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+  font-size:.76rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.book-detail-link{
+  background:none;border:0;padding:0;
+  font-family:var(--serif);
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+.vulgate-note{
+  margin-top:24px;
+  padding:16px 20px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  background:rgba(235,224,204,.45);
+  font-size:.95rem;
+  font-style:italic;
+  color:var(--ink-soft);
+  text-align:center;
+}
+
+/* From the Editor's Desk: Ossi'van Yellowtail */
+.editor-letter{
+  max-width:740px;
+  margin:0 auto;
+  padding:32px 36px;
+  background:var(--paper-card);
+  border:1px solid var(--rule-strong);
+  box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--rule);
+  position:relative;
+}
+.editor-letter-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:10px;
+  margin-bottom:18px;
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.editor-letter p{margin:0 0 14px;font-size:1.02rem}
+.editor-sig{
+  margin-top:20px;
+  padding-top:12px;
+  border-top:1px dotted var(--rule-strong);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.editor-sig strong{
+  display:block;
+  font-size:1.25rem;
+  font-style:italic;
+  font-weight:500;
+  color:var(--ink);
+}
+.editor-sig span{
+  font-size:.82rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+}
+
+/* Sister Newspaper: Also from 41 Ink Street */
+.news-box{
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  padding:26px 0;
+}
+.news-banner{
+  text-align:center;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule-strong);
+  margin-bottom:22px;
+}
+.news-banner h3{
+  margin:0;
+  font-size:clamp(1.55rem, 3.2vw, 2.2rem);
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.news-banner p{
+  margin:6px auto 0;
+  max-width:40rem;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+.staff-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:18px 26px;
+}
+.staff-card{
+  padding:14px 16px;
+  background:var(--paper-card);
+  border-left:3px solid var(--oxblood);
+  border-top:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.staff-card h4{margin:0;font-size:1.12rem;font-weight:600}
+.staff-role{
+  font-size:.75rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  margin:2px 0 6px;
+}
+.staff-card p{margin:0;font-size:.93rem;color:var(--ink-soft);line-height:1.48}
+
+
+/* Vintage Broadsheet Current Edition */
+.broadsheet-edition{
+  display:grid;
+  grid-template-columns:1.25fr 1fr 1fr;
+  gap:20px;
+  padding:18px 20px;
+  margin-bottom:24px;
+  background:var(--paper-card);
+  border:1px solid var(--rule-strong);
+  box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule);
+}
+.broadsheet-col{
+  border-right:1px solid var(--rule);
+  padding-right:18px;
+}
+.broadsheet-col:last-child{border-right:0;padding-right:0}
+.broadsheet-kicker{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood);font-weight:600;margin-bottom:4px;
+}
+.broadsheet-col h4{
+  margin:0 0 6px;font-size:1.15rem;line-height:1.2;font-weight:600;
+}
+.broadsheet-col p{
+  margin:0;font-size:.9rem;line-height:1.48;color:var(--ink-soft);
+}
+.broadsheet-dateline{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:6px 0;margin-top:10px;
+}
+@media (max-width: 820px){
+  .broadsheet-edition{grid-template-columns:1fr}
+  .broadsheet-col{border-right:0;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:14px}
+  .broadsheet-col:last-child{border-bottom:0;padding-bottom:0}
+}
+
+/* Framed Faelspire Map Plate */
+.map-section{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:28px;
+  align-items:start;
+}
+.map-plate{
+  margin:0;
+  padding:14px;
+  background:var(--paper-card);
+  border:1px solid var(--rule-strong);
+  box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(155,120,56,.45), var(--shadow);
+}
+.map-plate-btn{
+  display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
+}
+.map-plate img{
+  width:100%;
+  border:1px solid var(--rule);
+}
+.map-plate figcaption{
+  margin-top:10px;
+  font-size:.86rem;
+  line-height:1.45;
+  color:var(--ink-soft);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.map-plate figcaption strong{color:var(--ink)}
+.address-card{
+  padding:20px 22px;
+  background:var(--paper-card);
+  border:1px solid var(--rule-strong);
+}
+.address-card h3{
+  margin:0 0 10px;
+  font-size:1.18rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:8px;
+}
+.address-card address{
+  font-style:normal;
+  font-size:1.04rem;
+  line-height:1.5;
+  margin-bottom:14px;
+}
+.address-card ul{
+  margin:0;padding-left:18px;font-size:.92rem;color:var(--ink-soft);
+}
+.address-card li{margin-bottom:6px}
+
+/* Trade, Submissions & Rights */
+.trade-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+}
+.trade-col{
+  padding:18px 20px;
+  background:var(--paper-card);
+  border:1px solid var(--rule);
+}
+.trade-col h3{
+  margin:0 0 8px;
+  font-size:.84rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--oxblood);
+  border-bottom:1px solid var(--rule);
+  padding-bottom:7px;
+}
+.trade-col p{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+
+/* Reader CTA Banner */
+.cta-band{
+  margin-top:40px;
+  padding:26px 28px;
+  text-align:center;
+  border:1px solid var(--rule-strong);
+  background:linear-gradient(180deg, rgba(235,224,204,.6), rgba(248,243,232,.9));
+}
+.cta-band h3{margin:0 0 6px;font-size:1.55rem;font-weight:500}
+.cta-band p{margin:0 auto 16px;max-width:36rem;font-style:italic;color:var(--ink-soft)}
+
+/* Footer */
+footer{
+  margin-top:44px;
+  padding-top:22px;
+  border-top:2px solid var(--ink);
+  text-align:center;
+  font-size:.86rem;
+  color:var(--muted);
+}
+footer .footer-colophon{
+  width:64px;
+  margin:0 auto 10px;
+  mix-blend-mode:multiply;
+  opacity:.85;
+}
+footer p{margin:4px 0}
+
+/* Modal (Book Detail + Map Lightbox) */
+dialog.hb-modal{
+  max-width:760px;
+  width:calc(100% - 28px);
+  padding:0;
+  border:1px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 24px 64px rgba(15,10,6,.45);
+}
+dialog.hb-modal::backdrop{background:rgba(20,15,11,.68)}
+.modal-inner{padding:26px 28px;position:relative}
+.modal-close{
+  position:absolute;top:12px;right:14px;
+  background:none;border:1px solid var(--rule-strong);
+  font-family:var(--serif);font-size:1.1rem;
+  width:34px;height:34px;cursor:pointer;color:var(--ink);
+}
+.modal-close:hover{background:var(--ink);color:var(--paper)}
+.modal-book{
+  display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;
+}
+.modal-book .modal-jacket{margin-bottom:0;cursor:default;container-type:inline-size}
+.modal-jacket .jacket-title{font-size:clamp(11px,7.4cqw,17px)}
+.modal-jacket .jacket-sub{font-size:clamp(9px,5.2cqw,12px)}
+.modal-jacket .jacket-author{font-size:clamp(9px,5.4cqw,12px)}
+.modal-jacket .jacket-imprint{font-size:max(11px,4.6cqw)}
+.modal-close{z-index:5;background:var(--paper)}
+@media (max-width: 820px){.modal-book .modal-jacket{max-width:200px;margin:0 auto;width:100%}}
+.book-cat{text-wrap:balance}
+.modal-book img{width:100%;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.modal-book h3{margin:0 0 4px;font-size:1.6rem;line-height:1.15}
+.modal-meta{
+  margin:12px 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-size:.85rem;color:var(--ink-soft);
+}
+dialog.map-modal{max-width:1120px}
+dialog.map-modal img{width:100%;display:block}
+
+/* Responsive */
+@media (max-width: 1220px){
+  .cat-margin{width:170px;top:24px}
+}
+@media (max-width: 1060px){
+  .cat-margin{display:none}
+  .cat-crest-mobile{display:flex}
+  .masthead-colophon{display:none}
+}
+@media (max-width: 820px){
+  .heritage-grid,.spotlight,.map-section,.modal-book{grid-template-columns:1fr}
+  .spotlight-cover{max-width:240px;margin:0 auto}
+  .spotlight-pillars,.trade-grid,.staff-grid{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:repeat(2, 1fr)}
+}
+@media (max-width: 540px){
+  .sheet{padding:18px 16px 52px}
+  .book-grid{grid-template-columns:1fr}
+  .editor-letter{padding:22px 18px}
+  .spotlight{padding:20px 18px}
+  .top-ledger-inner{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#catalogue">Skip to catalogue</a>
+
+<div class="top-ledger">
+  <div class="top-ledger-inner">
+    <span>41 Ink Street · Lower Commerce · Faelspire 11-385</span>
+    <nav class="top-nav" aria-label="House sections">
+      <a href="#heritage">Heritage</a>
+      <a href="#featured">Featured</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#editor">Editor’s Desk</a>
+      <a href="#newspaper">The Hornblower</a>
+      <a href="#find-us">Find Us</a>
+      <a href="#trade">Submissions &amp; Rights</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page-stage">
+  <!-- Desktop curling skinny trumpet cats -->
+  <img class="cat-margin cat-margin--left" src="img/trumpet-cat-left.webp" alt="Engraved slender cat curling along the left margin, blowing a long brass heraldic trumpet" width="640" height="1137" />
+  <img class="cat-margin cat-margin--right" src="img/trumpet-cat-right.webp" alt="Engraved slender cat curling along the right margin, blowing a long brass heraldic trumpet" width="640" height="1137" />
+
+  <main class="sheet">
+    <header class="masthead">
+      <!-- Compact crest for tablet and phone widths -->
+      <div class="cat-crest-mobile" aria-hidden="true">
+        <img src="img/trumpet-cat-left.webp" alt="" width="640" height="1137" />
+        <img class="colophon-sm" src="img/colophon.webp" alt="" width="480" height="480" />
+        <img src="img/trumpet-cat-right.webp" alt="" width="640" height="1137" />
+      </div>
+
+      <img class="masthead-colophon" src="img/colophon.webp" alt="Hornblower Press colophon: two heraldic cats blowing crossed trumpets above an ink-blotted press" width="480" height="480" />
+      <p class="masthead-kicker">Established Second Era 2198 · Printed in the Realm of Nyandor</p>
+      <h1 class="fe-heading" data-fe="Hornblower Press">Hornblower Press</h1>
+      <p class="masthead-sub"><span class="sub-line">Book Publishers &amp; Proprietors of <em>The Faelspiran Hornblower</em></span><br />— <span class="nw">One House, One Pressroom</span></p>
+      <div class="masthead-meta">
+        <span>124 Years in Lower Commerce</span>
+        <span>41 Ink Street, Faelspire 11-385</span>
+        <span>Catalogue · Second Era 2322</span>
+      </div>
+    </header>
+
+    <hr class="double-rule" />
+
+    <!-- HERITAGE / ABOUT THE HOUSE -->
+    <section id="heritage" aria-labelledby="h-heritage">
+      <div class="sec-head">
+        <span class="sec-kicker">The House on Ink Street</span>
+        <h2 id="h-heritage" class="fe-heading" data-fe="One Hundred and Twenty-Four Years in Faelspire">One Hundred and Twenty-Four Years in Faelspire</h2>
+      </div>
+
+      <div class="heritage-grid">
+        <div>
+          <p class="dropcap">Since Second Era 2198, the presses behind the doorway marked 41 on Ink Street have turned through every High Rise, trade gale, and dynastic season in the eternal Catpital. What began as a two-press broadsheet and pamphlet shop near Barter Crossing now occupies all four stories of its brick-and-iron house in Lower Commerce, crowned by the wrought-iron balcony overlooking the alley.</p>
+          <p>Our list has never bent to a single fashion. On the same ledger where we issue geological surveys of Faelspire before the City Walls, gold-leafed editions of M’orand Puffalax, and Blaize Catwall’s celebrated guide to parlor libations and physical culture, we also set the first Hornblower editions of <em>The Furbidden Voyd</em> and <em>The Divergent Path</em>. Every volume leaves our pressroom sewn, numbered, and printed in the Realm of Nyandor.</p>
+        </div>
+
+        <aside class="heritage-ledger" aria-label="House particulars">
+          <h3>House Particulars</h3>
+          <dl class="ledger-dl">
+            <dt>Founded</dt>
+            <dd>Second Era 2198 (124 years in Faelspire)</dd>
+            <dt>Premises</dt>
+            <dd>41 Ink Street, Lower Commerce, Faelspire 11-385 (four floors, wrought-iron balcony)</dd>
+            <dt>Morning Broadsheet</dt>
+            <dd><em>The Faelspiran Hornblower</em> (published from the same pressroom)</dd>
+            <dt>Editor-in-Chief</dt>
+            <dd>Ossi’van Yellowtail</dd>
+            <dt>House Mark</dt>
+            <dd>The Ink-Blotted Press &amp; Heraldic Trumpets</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- FEATURED SPOTLIGHT: A QUESTION OF SPORT -->
+    <section id="featured" aria-labelledby="h-featured">
+      <div class="sec-head">
+        <span class="sec-kicker">Featured Backlist Triumph · Third Printing</span>
+        <h2 id="h-featured" class="fe-heading" data-fe="A Question of Sport">A Question of Sport</h2>
+      </div>
+
+      <article class="spotlight">
+        <img class="spotlight-cover" src="img/cover-question-of-sport.webp" alt="A Question of Sport by Blaize Catwall — vintage emerald and gold hardcover featuring a tuxedo cat with a coupe glass and athletic racket" width="720" height="960" data-open-book="question-of-sport" />
+        <div>
+          <span class="spotlight-tag">Society, Libations &amp; Physical Culture</span>
+          <h3>A Question of Sport</h3>
+          <p class="spotlight-author">by Blaize Catwall · S.E. 2319 Edition</p>
+          <p>No parlor in Faelspire has remained quite the same since Blaize Catwall committed his lifelong principles to linen cloth and gold foil. Equal parts barman’s ledger, salon playbook, and unapologetic defense of keeping oneself quick-pawed and supple, <em>A Question of Sport</em> remains our briskest seller across Lower Commerce and the upper terraces alike.</p>
+          <div class="spotlight-pillars">
+            <div>
+              <strong>I. The Perfect Pour</strong>
+              Measured ratios, chilled coupes, and why an over-sweetened glass ruins the first hour of any evening.
+            </div>
+            <div>
+              <strong>II. Entering the Room</strong>
+              When to arrive, where to stand near the balcony doors, and how to hold a parlor without raising one’s voice.
+            </div>
+            <div>
+              <strong>III. The Athletic Code</strong>
+              Why stamina, balance, and daily sport are the quiet secret behind effortless social grace.
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" data-open-book="question-of-sport">Inspect Catalogue Plate</button>
+            <a class="btn btn--outline" href="#catalogue">Browse Full Backlist</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- FULL CATALOGUE -->
+    <section id="catalogue" aria-labelledby="h-catalogue">
+      <div class="sec-head">
+        <span class="sec-kicker">Current List, Forthcoming &amp; Heritage Backlist</span>
+        <h2 id="h-catalogue" class="fe-heading" data-fe="The Hornblower Press Catalogue">The Hornblower Press Catalogue</h2>
+        <p class="sec-lead">Twelve representative editions in print and in preparation, from transdimensional chronicles to P’taxx’s best-thumbed hisstories.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter books by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Editions (12)</button>
+        <button class="filter-btn" type="button" data-filter="nyandor" aria-pressed="false">The Gate of Nyandor (4)</button>
+        <button class="filter-btn" type="button" data-filter="society" aria-pressed="false">Society &amp; Crown (3)</button>
+        <button class="filter-btn" type="button" data-filter="hisstory" aria-pressed="false">Hisstory &amp; Classics (3)</button>
+        <button class="filter-btn" type="button" data-filter="scholarship" aria-pressed="false">Theory &amp; Philosophy (2)</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <!-- 1. The Furbidden Voyd -->
+        <article class="book-card" data-cat="nyandor">
+          <div class="jacket-wrap" data-open-book="furbidden-voyd">
+            <img class="jacket-art" src="assets/furbidden-voyd-720.webp" alt="The Furbidden Voyd — Book One of The Gate of Nyandor cover" width="720" height="1152" />
+          </div>
+          <span class="book-cat"><span class="nw">The Gate of Nyandor</span> · <span class="nw">Book One</span></span>
+          <h3>The Furbidden Voyd</h3>
+          <p class="book-author">Patrick Christell</p>
+          <p class="book-desc">First Hornblower Press edition, Forty-Fifth Regulat of S.E. 2321. Cover art by N’ajmew Starstrider Salam; maps by Chartru’el Duskyfur.</p>
+          <div class="book-meta-row">
+            <span>ISBN 979-8-2652-2595-5</span>
+            <button class="book-detail-link" type="button" data-open-book="furbidden-voyd">Details</button>
+          </div>
+        </article>
+
+        <!-- 2. The Divergent Path -->
+        <article class="book-card" data-cat="nyandor">
+          <div class="jacket-wrap" data-open-book="divergent-path">
+            <img class="jacket-art" src="assets/divergent-path-720.webp" alt="The Divergent Path — Book Two of The Gate of Nyandor cover" width="720" height="1152" />
+          </div>
+          <span class="book-cat"><span class="nw">The Gate of Nyandor</span> · <span class="nw">Book Two</span></span>
+          <h3>The Divergent Path</h3>
+          <p class="book-author">Patrick Christell</p>
+          <p class="book-desc">First Hornblower Press edition, Eighteenth Dexulat of S.E. 2322. The second timestream of the transdimensional feline saga.</p>
+          <div class="book-meta-row">
+            <span>ISBN 979-8-2617-3642-4</span>
+            <button class="book-detail-link" type="button" data-open-book="divergent-path">Details</button>
+          </div>
+        </article>
+
+        <!-- 3. The Jeweled Oculory (Forthcoming) -->
+        <article class="book-card" data-cat="nyandor">
+          <div class="jacket-wrap" data-open-book="jeweled-oculory">
+            <img class="jacket-art" src="assets/jeweled-oculory-720.webp" alt="The Jeweled Oculory — Book Three of The Gate of Nyandor forthcoming cover" width="720" height="1127" />
+          </div>
+          <span class="book-cat"><span class="nw">Forthcoming</span> · <span class="nw">Book Three</span></span>
+          <h3>The Jeweled Oculory</h3>
+          <p class="book-author">Patrick Christell</p>
+          <p class="book-desc">In preparation at 41 Ink Street. The continuation of <em>The Divergent Path</em> timestream, with cartography by Chartru’el Duskyfur.</p>
+          <div class="book-meta-row">
+            <span class="nw">Forthcoming</span> · <span class="nw">FSBN Pending</span>
+            <button class="book-detail-link" type="button" data-open-book="jeweled-oculory">Details</button>
+          </div>
+        </article>
+
+        <!-- 4. Wellspring Incatporated (Forthcoming) -->
+        <article class="book-card" data-cat="nyandor">
+          <div class="jacket-wrap" data-open-book="wellspring-incatporated">
+            <img class="jacket-art" src="assets/wellspring-incatporated-720.webp" alt="Wellspring Incatporated — forthcoming sequel to The Furbidden Voyd cover" width="720" height="1115" />
+          </div>
+          <span class="book-cat"><span class="nw">Forthcoming</span> · <span class="nw">Timestream One</span></span>
+          <h3>Wellspring Incatporated</h3>
+          <p class="book-author">Patrick Christell</p>
+          <p class="book-desc">Announced for our forthcoming list. The continuation of <em>The Furbidden Voyd</em> timestream, now in editorial preparation.</p>
+          <div class="book-meta-row">
+            <span class="nw">Forthcoming</span> · <span class="nw">FSBN Pending</span>
+            <button class="book-detail-link" type="button" data-open-book="wellspring-incatporated">Details</button>
+          </div>
+        </article>
+
+        <!-- 5. A Question of Sport -->
+        <article class="book-card" data-cat="society">
+          <div class="jacket-wrap" data-open-book="question-of-sport">
+            <img class="jacket-art" src="img/cover-question-of-sport.webp" alt="A Question of Sport by Blaize Catwall cover" width="720" height="960" />
+          </div>
+          <span class="book-cat">Society &amp; Physical Culture</span>
+          <h3>A Question of Sport</h3>
+          <p class="book-author">Blaize Catwall</p>
+          <p class="book-desc">The indispensable handbook on mixing the perfect drink, arriving at parties with poise, and why athletic vigor is the height of good breeding.</p>
+          <div class="book-meta-row">
+            <span>Third Printing · S.E. 2319</span>
+            <button class="book-detail-link" type="button" data-open-book="question-of-sport">Details</button>
+          </div>
+        </article>
+
+        <!-- 6. Notable Nyandorian Naps: A Compendium -->
+        <article class="book-card" data-cat="society">
+          <div class="jacket-wrap" data-open-book="naps-compendium">
+            <img class="jacket-art" src="img/cover-naps-compendium.webp" alt="Notable Nyandorian Naps: A Compendium vintage cloth cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--light">
+              <div class="jacket-title">Notable Nyandorian Naps<span class="jacket-sub">A Compendium</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">Compiled by the Features Desk</span>
+                <span class="jacket-imprint">Hornblower Press · Faelspire</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Civic Curiosities</span>
+          <h3>Notable Nyandorian Naps: A Compendium</h3>
+          <p class="book-author">Hornblower Editorial Desk</p>
+          <p class="book-desc">Found on Lower Commerce bookshop shelves from Ink Street to P’taxx’s alley: sun-beams, stone sills, and legendary afternoons of undisturbed rest.</p>
+          <div class="book-meta-row">
+            <span>Fifth Printing · S.E. 2316</span>
+            <button class="book-detail-link" type="button" data-open-book="naps-compendium">Details</button>
+          </div>
+        </article>
+
+        <!-- 7. Flattering Bio of King Catophilus Greytail IV -->
+        <article class="book-card" data-cat="society">
+          <div class="jacket-wrap" data-open-book="king-greytail">
+            <img class="jacket-art" src="img/cover-king-greytail.webp" alt="The Iron-Grey Sovereign — Authorized Portrait of His Majesty King Catophilus Greytail IV" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">The Iron-Grey Sovereign<span class="jacket-sub">His Majesty King Catophilus Greytail IV</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">Sir Barnaby Velvetpaw</span>
+                <span class="jacket-imprint">Published by Royal Sanction</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Authorized Royal Biography</span>
+          <h3>The Iron-Grey Sovereign</h3>
+          <p class="book-author">Sir Barnaby Velvetpaw, Court Chronicler</p>
+          <p class="book-desc">Published by Royal Sanction. A glowing, cloth-and-gilt tribute to the imposing stature, table refinement, and sovereign majesty of King Catophilus Greytail IV.</p>
+          <div class="book-meta-row">
+            <span>Royal Edition · S.E. 2320</span>
+            <button class="book-detail-link" type="button" data-open-book="king-greytail">Details</button>
+          </div>
+        </article>
+
+        <!-- 8. M'orand's Fables, Volume I -->
+        <article class="book-card" data-cat="hisstory">
+          <div class="jacket-wrap" data-open-book="morands-fables">
+            <img class="jacket-art" src="img/cover-morands-fables.webp" alt="M'orand's Fables, Volume I by M'orand Puffalax gold-leafed cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">M’orand’s Fables<span class="jacket-sub">Volume I · Gold-Leafed Edition</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">M’orand Puffalax</span>
+                <span class="jacket-imprint">Hornblower Press · Vols. I–VI</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Classic Literature · Six-Volume Set</span>
+          <h3>M’orand’s Fables, Volume I</h3>
+          <p class="book-author">M’orand Puffalax</p>
+          <p class="book-desc">Our heirloom gold-leafed binding, with the perpetually underestimated Moggycat and Queen Ember of the Panthers of Caid. Volumes I through VI kept in print.</p>
+          <div class="book-meta-row">
+            <span>Heirloom Cloth · S.E. 2311</span>
+            <button class="book-detail-link" type="button" data-open-book="morands-fables">Details</button>
+          </div>
+        </article>
+
+        <!-- 9. Faelspire Before the Walls: A Geological Survey -->
+        <article class="book-card" data-cat="hisstory">
+          <div class="jacket-wrap" data-open-book="faelspire-before-walls">
+            <img class="jacket-art" src="img/cover-faelspire-before-walls.webp" alt="Faelspire Before the Walls: A Geological Survey vintage cloth cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">Faelspire Before the Walls<span class="jacket-sub">A Geological Survey</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">With Plates by Chartru’el Duskyfur</span>
+                <span class="jacket-imprint">Hornblower Press · Faelspire</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Hisstory &amp; Topography</span>
+          <h3>Faelspire Before the Walls: A Geological Survey</h3>
+          <p class="book-author">Edited by the Faelspire Civic Survey</p>
+          <p class="book-desc">Strata, escarpments, and the ancient foundations beneath the Royal City and Mount Sylvest, illustrated with engraved cartographic plates.</p>
+          <div class="book-meta-row">
+            <span>Second Printing · S.E. 2314</span>
+            <button class="book-detail-link" type="button" data-open-book="faelspire-before-walls">Details</button>
+          </div>
+        </article>
+
+        <!-- 10. The Minor Dynasties of the Western Reaches -->
+        <article class="book-card" data-cat="hisstory">
+          <div class="jacket-wrap" data-open-book="minor-dynasties">
+            <img class="jacket-art" src="img/cover-minor-dynasties.webp" alt="The Minor Dynasties of the Western Reaches vintage crimson and gold cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">The Minor Dynasties<span class="jacket-sub">of the Western Reaches</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">Archival Hisstory Series</span>
+                <span class="jacket-imprint">Hornblower Press · Faelspire</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Hisstory</span>
+          <h3>The Minor Dynasties of the Western Reaches</h3>
+          <p class="book-author">Hornblower Historical Series</p>
+          <p class="book-desc">A patient reckoning of forgotten houses, border treaties, and succession ledgers across the Western Reaches, prized by collectors of old hisstories.</p>
+          <div class="book-meta-row">
+            <span>Cloth Octavo · S.E. 2309</span>
+            <button class="book-detail-link" type="button" data-open-book="minor-dynasties">Details</button>
+          </div>
+        </article>
+
+        <!-- 11. Purrspectives on Wind Defense -->
+        <article class="book-card" data-cat="scholarship">
+          <div class="jacket-wrap" data-open-book="wind-defense">
+            <img class="jacket-art" src="img/cover-wind-defense.webp" alt="Purrspectives on Wind Defense by Archmage T'renophon vintage cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">Purrspectives on Wind Defense<span class="jacket-sub">A Treatise on Voreathic Theory</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">Archmage T’renophon</span>
+                <span class="jacket-imprint">Hornblower Press · Faelspire</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Voreathic Theory</span>
+          <h3>Purrspectives on Wind Defense</h3>
+          <p class="book-author">Archmage T’renophon</p>
+          <p class="book-desc">The vaunted standard manual on defensive current-shaping and aerodynamic ward geometry, found on every serious laboratory shelf in Faelspire.</p>
+          <div class="book-meta-row">
+            <span>Scholar’s Edition · S.E. 2312</span>
+            <button class="book-detail-link" type="button" data-open-book="wind-defense">Details</button>
+          </div>
+        </article>
+
+        <!-- 12. Ponderings of the Purr -->
+        <article class="book-card" data-cat="scholarship">
+          <div class="jacket-wrap" data-open-book="ponderings-purr">
+            <img class="jacket-art" src="img/cover-ponderings-purr.webp" alt="Ponderings of the Purr vintage olive-sage cloth cover" width="720" height="960" />
+            <div class="jacket-type jacket-type--dark">
+              <div class="jacket-title">Ponderings of the Purr<span class="jacket-sub">Meditations in Cloth</span></div>
+              <div class="jacket-foot">
+                <span class="jacket-author">Collected Faelspiran Essays</span>
+                <span class="jacket-imprint">Hornblower Press · Faelspire</span>
+              </div>
+            </div>
+          </div>
+          <span class="book-cat">Philosophy</span>
+          <h3>Ponderings of the Purr</h3>
+          <p class="book-author">Faelspiran Philosophical Press</p>
+          <p class="book-desc">A handsome, uncommonly heavy library octavo on resonance, stillness, and feline contemplation — admired on the shelf, rarely light enough for a knapsack.</p>
+          <div class="book-meta-row">
+            <span>Heavy Octavo · S.E. 2315</span>
+            <button class="book-detail-link" type="button" data-open-book="ponderings-purr">Details</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="vulgate-note">
+        <strong>Special Library Subscription:</strong> Inquiries for the twenty-four-volume, eighteen-thousand-page <em>Unified Vulgate</em> (half of its pages devoted to exegesis) are handled by appointment through our Head of Research at 41 Ink Street.
+      </p>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- FROM THE EDITOR'S DESK: OSSI'VAN YELLOWTAIL -->
+    <section id="editor" aria-labelledby="h-editor">
+      <div class="sec-head">
+        <span class="sec-kicker">From Behind the Frosted-Glass Door</span>
+        <h2 id="h-editor" class="fe-heading" data-fe="From the Editor’s Desk">From the Editor’s Desk</h2>
+      </div>
+
+      <div class="editor-letter">
+        <div class="editor-letter-header">
+          <span>41 Ink Street · Lower Commerce</span>
+          <span>Second Era 2322</span>
+        </div>
+        <p>Esteemed Reader, and with our deepest gratitude to the Palace Chancery,</p>
+        <p>Before all else, it is my highest privilege as Editor-in-Chief to commend to your library our proudest recent cloth-and-gilt triumph, <em>The Iron-Grey Sovereign</em>. No ink pressed at 41 Ink Street has ever been put to nobler purpose than celebrating the matchless stature, unerring judgment, and refined palate of His Most Gracious Majesty King Catophilus Greytail IV, alongside the serene wisdom of Her Majesty Queen M’areta Greytail. Every quiet morning our presses turn in Lower Commerce is a testament to the Crown’s generous indulgence and enduring peace.</p>
+        <p>A seasoned publisher learns early to keep one eye on the proof sheet, one eye on his pocket watch, and both ears tuned to the proper respect due to the Royal House of Greytail. Downstairs, Maidencoat Spur keeps the presses spotless before dawn; outside my frosted glass door, the Curiosity Bell hangs beside the newsroom frame as a lighthearted reminder that Art Cattinson’s enthusiasm for civic facts is always, of course, guided by the strictest loyalty and good taste.</p>
+        <p>Readers occasionally wonder how one house can balance royal-sanctioned portraiture with old hisstories and scholarly treatises. The answer is plain: prudent stewardship. One serves the truth best when one also remembers, with becoming humility, who keeps the streetlights lit and the pressroom doors open. May we remain worthy of the Crown’s continued favor for another hundred years.</p>
+        <div class="editor-sig">
+          <div>
+            <strong>Ossi’van Yellowtail</strong>
+            <span>Editor-in-Chief, Hornblower Press &amp; The Faelspiran Hornblower</span>
+          </div>
+          <span style="font-size:.82rem;color:var(--muted);font-style:italic">Lower Commerce, Faelspire 11-385</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- THE NEWSPAPER & NEWSROOM: ONE HOUSE AT 41 INK STREET -->
+    <section id="newspaper" aria-labelledby="h-newspaper">
+      <div class="sec-head">
+        <span class="sec-kicker">One House · Books by Day, Morning Broadsheet by Dawn</span>
+        <h2 id="h-newspaper" class="fe-heading" data-fe="The Faelspiran Hornblower">The Faelspiran Hornblower</h2>
+        <p class="sec-lead">Hornblower Press and <em>The Faelspiran Hornblower</em> are one indivisible house — sharing the same four-story building, the same iron presses, and the same Editor-in-Chief.</p>
+      </div>
+
+      <div class="news-box">
+        <div class="news-banner">
+          <h3>The Faelspiran Hornblower</h3>
+          <p>The Royal City’s Morning Paper · Set &amp; Run at 41 Ink Street, Lower Commerce</p>
+          <div class="broadsheet-dateline">
+            <span>Vol. CXXIV · Morning Edition</span>
+            <span>Second Era 2322</span>
+            <span>Price: Two Pendles · Delivered Across Faelspire</span>
+          </div>
+        </div>
+
+        <div class="broadsheet-edition" aria-label="Current edition highlights">
+          <div class="broadsheet-col">
+            <div class="broadsheet-kicker">Features Desk · In Typesetting</div>
+            <h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4>
+            <p>Our Features Desk’s latest walking guide to honest tea counters, second-hand bookstalls, and quiet alleys off East and West Tradewinds, now set in lead for the morning run.</p>
+          </div>
+          <div class="broadsheet-col">
+            <div class="broadsheet-kicker">Commerce &amp; Harbor</div>
+            <h4>High Rise Preparations &amp; Foreleg Strait Packets</h4>
+            <p>Market stalls around Barter Crossing report brisk High Rise trade, while cliffside lookout huts along the Foreleg Strait signal steady morning crossings.</p>
+          </div>
+          <div class="broadsheet-col">
+            <div class="broadsheet-kicker">From the Newsroom Door</div>
+            <h4>The Curiosity Bell</h4>
+            <p>Hung in jest beside the newsroom frame in honor of Beat Reporter Art Cattinson’s relentless eye for a lead. Visitors are kindly asked not to ring it before the morning edition locks.</p>
+          </div>
+        </div>
+
+        <div class="staff-grid">
+          <div class="staff-card">
+            <h4>Ossi’van Yellowtail</h4>
+            <div class="staff-role">Editor-in-Chief · Press &amp; Paper</div>
+            <p>Sharp-eyed pragmatist presiding over both book list and broadsheet from his frosted-glass office at the far end of the newsroom, pocket watch chain glinting from his vest.</p>
+          </div>
+
+          <div class="staff-card">
+            <h4>Art Cattinson</h4>
+            <div class="staff-role">Beat Reporter</div>
+            <p>Hungry for stories with teeth. His relentless curiosity is newsroom legend, memorialized by the Curiosity Bell hung beside the newsroom door.</p>
+          </div>
+
+          <div class="staff-card">
+            <h4>Maidencoat Spur</h4>
+            <div class="staff-role">Typesetter &amp; Cub Reporter</div>
+            <p>Runs the physical presses that print both Hornblower books and the morning paper, while keeping watch over Ink Street from the fourth-floor windows.</p>
+          </div>
+
+          <div class="staff-card">
+            <h4>“Arcane” Arthur Tuftwallow</h4>
+            <div class="staff-role">Head of Research &amp; Features Desk</div>
+            <p>A walking archive with an encyclopedic command of Faelspiran records and an abiding weakness for the murky, disputed annals of First Era hisstory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- FIND US: FRAMED FAELSPIRE MAP PLATE -->
+    <section id="find-us" aria-labelledby="h-find-us">
+      <div class="sec-head">
+        <span class="sec-kicker">Cartographic Plate · Lower Commerce</span>
+        <h2 id="h-find-us" class="fe-heading" data-fe="Find Us in Faelspire">Find Us in Faelspire</h2>
+        <p class="sec-lead">Situated within the Commerce District of the eternal Catpital, a short walk from Barter Crossing and East and West Tradewinds.</p>
+      </div>
+
+      <div class="map-section">
+        <figure class="map-plate">
+          <button class="map-plate-btn" type="button" id="openMapBtn" aria-label="Enlarge Faelspire map plate">
+            <img src="assets/faelspire-map-1600.webp" srcset="assets/faelspire-map-900.webp 900w, assets/faelspire-map-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 560px" alt="Engraved map of Faelspire, the Royal City, showing the Commerce District, Barter Crossing, East and West Tradewinds, the Forest Primeval to the south, the Guild ziggurat to the north, and Mount Sylvest" width="1600" height="1200" />
+          </button>
+          <figcaption>
+            <span><strong>Plate I.</strong> The Royal City of Faelspire — Lower Commerce lies within the Commerce District (East &amp; West Tradewinds, Barter Crossing).</span>
+            <span>Cartography: Chartru’el Duskyfur · Click plate to enlarge</span>
+          </figcaption>
+        </figure>
+
+        <div class="address-card">
+          <h3>Pressroom &amp; Reading Counter</h3>
+          <address>
+            <strong>Hornblower Press</strong><br />
+            41 Ink Street, Lower Commerce<br />
+            Faelspire 11-385<br />
+            The Realm of Nyandor
+          </address>
+          <ul>
+            <li><strong>Entrance:</strong> Look for the doorway marked 41 beneath the wrought-iron balcony.</li>
+            <li><strong>District Landmarks:</strong> Lower Commerce sits inside the Commerce District along East and West Tradewinds near Barter Crossing.</li>
+            <li><strong>City Bearings:</strong> The Forest Primeval wraps the southern walls; the Guild ziggurat rises to the north; Mount Sylvest and the Proving Ground overlook the city.</li>
+            <li><strong>Parcels &amp; Dispatches:</strong> Address morning-paper correspondence <em>c/o The Faelspiran Hornblower</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+
+    <!-- SUBMISSIONS, RIGHTS & TRADE -->
+    <section id="trade" aria-labelledby="h-trade">
+      <div class="sec-head">
+        <span class="sec-kicker">Imprint Desks &amp; Trade Inquiries</span>
+        <h2 id="h-trade" class="fe-heading" data-fe="Submissions, Rights &amp; Booksellers">Submissions, Rights &amp; Booksellers</h2>
+      </div>
+
+      <div class="trade-grid">
+        <div class="trade-col">
+          <h3>Manuscript Submissions</h3>
+          <p>Hornblower Press welcomes clean, bound manuscripts in civic hisstory, natural philosophy, society, and fiction. Deliver parcels to the doorway marked 41 with return postage in pendles. Unsolicited verse exceeding forty folios cannot be returned.</p>
+        </div>
+        <div class="trade-col">
+          <h3>Foreign &amp; Timestream Rights</h3>
+          <p>For translation, cross-strait packet editions, and inter-timestream serialization inquiries concerning <em>The Gate of Nyandor</em> or our backlist, direct correspondence to the Rights Desk, Second Floor, 41 Ink Street.</p>
+        </div>
+        <div class="trade-col">
+          <h3>Booksellers &amp; Trade Orders</h3>
+          <p>Standing trade accounts are supplied weekly across Lower Commerce and the Foreleg Strait packet routes. Readers seeking out-of-print octavos may also inquire at independent bookshops throughout the district.</p>
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <h3>Step Into Both Timestreams</h3>
+        <p>Step through the Voyd into both published timestreams of <em>The Gate of Nyandor</em> — <em>The Furbidden Voyd</em> and <em>The Divergent Path</em> — directly from our main reader portal.</p>
+        <a class="btn" href="https://www.thegateofnyandor.com/">Visit The Gate of Nyandor</a>
+      </div>
+    </section>
+
+    <footer>
+      <img class="footer-colophon" src="img/colophon.webp" alt="Hornblower Press colophon" width="480" height="480" />
+      <p><strong>Hornblower Press®</strong> · 41 Ink Street, Lower Commerce, Faelspire 11-385 · Printed in the Realm of Nyandor</p>
+      <p>Logo &amp; Special Thanks: Nichol Whitepeet L’achen · Maps: Chartru’el Duskyfur · Edition Catalogue S.E. 2322</p>
+      <p><a href="https://www.thegateofnyandor.com/">thegateofnyandor.com</a></p>
+    </footer>
+  </main>
+</div>
+
+<!-- Book Detail Modal -->
+<dialog class="hb-modal" id="bookModal" aria-labelledby="modalTitle">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" id="closeBookModal" aria-label="Close catalogue plate">×</button>
+    <div class="modal-book">
+      <div class="jacket-wrap modal-jacket"><img id="modalCover" class="jacket-art" src="img/colophon.webp" alt="Hornblower Press catalogue plate" /><div id="modalJacketType"></div></div>
+      <div>
+        <span class="book-cat" id="modalCat"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="book-author" id="modalAuthor"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p id="modalDesc"></p>
+        <div class="btn-row" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Map Lightbox Modal -->
+<dialog class="hb-modal map-modal" id="mapModal" aria-label="Enlarged Faelspire Map Plate">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" id="closeMapModal" aria-label="Close map plate">×</button>
+    <h3 style="margin:0 0 12px;font-size:1.3rem">Plate I — The Royal City of Faelspire (Cartography by Chartru’el Duskyfur)</h3>
+    <img src="assets/faelspire-map-1600.webp" alt="Full-size engraved map of Faelspire" width="1600" height="1200" />
+  </div>
+</dialog>
+
+<script>
+(function(){
+  const BOOKS = {
+    "furbidden-voyd": {
+      cat: "The Gate of Nyandor · Book One",
+      title: "The Furbidden Voyd",
+      author: "Patrick Christell",
+      cover: "assets/furbidden-voyd-720.webp",
+      meta: "First Hornblower Press Edition: Forty-Fifth Regulat of S.E. 2321 · ISBN 979-8-2652-2595-5 · Cover art: N’ajmew Starstrider Salam · Maps: Chartru’el Duskyfur",
+      desc: "The opening volume of Patrick Christell’s transdimensional feline saga, printed in the Realm of Nyandor at 41 Ink Street. Available now in paperback and Kindle editions through the reader portal.",
+      ctaLabel: "Read & Order at The Gate of Nyandor",
+      ctaHref: "https://www.thegateofnyandor.com/"
+    },
+    "divergent-path": {
+      cat: "The Gate of Nyandor · Book Two",
+      title: "The Divergent Path",
+      author: "Patrick Christell",
+      cover: "assets/divergent-path-720.webp",
+      meta: "First Hornblower Press Edition: Eighteenth Dexulat of S.E. 2322 · ISBN 979-8-2617-3642-4 · Maps: Chartru’el Duskyfur",
+      desc: "The second timestream of The Gate of Nyandor, continued in The Jeweled Oculory. Meanwhile, the newsroom of The Faelspiran Hornblower begins asking questions of its own.",
+      ctaLabel: "Read & Order at The Gate of Nyandor",
+      ctaHref: "https://www.thegateofnyandor.com/"
+    },
+    "jeweled-oculory": {
+      cat: "The Gate of Nyandor · Book Three (Forthcoming)",
+      title: "The Jeweled Oculory",
+      author: "Patrick Christell",
+      cover: "assets/jeweled-oculory-720.webp",
+      meta: "Forthcoming Hornblower Press Edition · FSBN Pending · Sequel to The Divergent Path",
+      desc: "Now in editorial preparation at 41 Ink Street. Continues the Divergent Path timestream with new plates by Chartru’el Duskyfur.",
+      ctaLabel: "Follow Forthcoming Releases",
+      ctaHref: "https://www.thegateofnyandor.com/"
+    },
+    "wellspring-incatporated": {
+      cat: "The Gate of Nyandor · Forthcoming",
+      title: "Wellspring Incatporated",
+      author: "Patrick Christell",
+      cover: "assets/wellspring-incatporated-720.webp",
+      meta: "Forthcoming Hornblower Press Edition · FSBN Pending · Sequel to The Furbidden Voyd",
+      desc: "Announced for the forthcoming Hornblower list. Continues the Furbidden Voyd timestream.",
+      ctaLabel: "Follow Forthcoming Releases",
+      ctaHref: "https://www.thegateofnyandor.com/"
+    },
+    "question-of-sport": {
+      cat: "Society, Libations & Physical Culture",
+      title: "A Question of Sport",
+      author: "Blaize Catwall",
+      cover: "img/cover-question-of-sport.webp",
+      meta: "Third Printing, S.E. 2319 · Emerald Linen & Gold Foil Octavo · FSBN 11-385-2319-4",
+      desc: "Blaize Catwall’s celebrated manual on the three pillars of a well-lived Faelspiran evening: mixing a dry, balanced drink without theatrical fuss; arriving at parties with effortless presence; and cultivating the athletic discipline that makes grace look natural.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "naps-compendium": {
+      cat: "Civic Curiosities",
+      title: "Notable Nyandorian Naps: A Compendium",
+      author: "Hornblower Editorial Desk",
+      cover: "img/cover-naps-compendium.webp",
+      meta: "Fifth Printing, S.E. 2316 · Illustrated Cream Cloth · FSBN 11-385-2316-8",
+      desc: "Found on Lower Commerce bookshop shelves and parlor side tables, cataloging Faelspire’s sunniest ledges, warmest hearthstones, and most enviable afternoon slumbers.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "king-greytail": {
+      cat: "Authorized Royal Biography",
+      title: "The Iron-Grey Sovereign: An Authorized Portrait of His Majesty King Catophilus Greytail IV",
+      author: "Sir Barnaby Velvetpaw, Court Chronicler",
+      cover: "img/cover-king-greytail.webp",
+      meta: "Royal Sanctioned Edition, S.E. 2320 · Imperial Plum Cloth & Gilt · FSBN 11-385-2320-1",
+      desc: "Issued by Royal Sanction of the Palace Chancery. A sumptuously bound appreciation of His Majesty King Catophilus Greytail IV, Monarch of the Royal House of Greytail, celebrating his unmistakable iron-grey presence, his refined taste for Antidivinian wine, and the regal partnership shared beside Her Majesty Queen M’areta Greytail.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "morands-fables": {
+      cat: "Classic Literature · Six-Volume Set",
+      title: "M’orand’s Fables, Volume I",
+      author: "M’orand Puffalax",
+      cover: "img/cover-morands-fables.webp",
+      meta: "Heirloom Gold-Leafed Edition, S.E. 2311 · Volumes I–VI Available · FSBN 11-385-2311-2",
+      desc: "Our signature gold-leafed printing of M’orand Puffalax’s classic cycle, introducing the perpetually underestimated Moggycat and Queen Ember of the Panthers of Caid.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "faelspire-before-walls": {
+      cat: "Hisstory & Topography",
+      title: "Faelspire Before the Walls: A Geological Survey",
+      author: "Faelspire Civic Survey (Plates by Chartru’el Duskyfur)",
+      cover: "img/cover-faelspire-before-walls.webp",
+      meta: "Second Printing, S.E. 2314 · Slate Linen with Engraved Plates · FSBN 11-385-2314-7",
+      desc: "An authoritative examination of the bedrock, escarpments, and ancient drainage courses beneath Faelspire and Mount Sylvest prior to the raising of the City Walls.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "minor-dynasties": {
+      cat: "Hisstory",
+      title: "The Minor Dynasties of the Western Reaches",
+      author: "Hornblower Historical Series",
+      cover: "img/cover-minor-dynasties.webp",
+      meta: "First Edition, S.E. 2309 · Oxblood Linen Octavo · FSBN 11-385-2309-3",
+      desc: "Compiled from surviving border charters and provincial rolls, tracing the lesser houses that governed the Western Reaches across the early Second Era.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "wind-defense": {
+      cat: "Voreathic Theory",
+      title: "Purrspectives on Wind Defense",
+      author: "Archmage T’renophon",
+      cover: "img/cover-wind-defense.webp",
+      meta: "Scholar’s Edition, S.E. 2312 · Prussian Blue Cloth · FSBN 11-385-2312-9",
+      desc: "The standard treatise on defensive wind theory and aerodynamic ward geometry, cited in laboratories and libraries across the Royal City.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    },
+    "ponderings-purr": {
+      cat: "Philosophy",
+      title: "Ponderings of the Purr",
+      author: "Faelspiran Philosophical Press",
+      cover: "img/cover-ponderings-purr.webp",
+      meta: "Heavy Library Octavo, S.E. 2315 · Olive-Sage Cloth · FSBN 11-385-2315-5",
+      desc: "An admired, uncommonly heavy philosophical volume exploring acoustic resonance, composure, and the contemplative life.",
+      ctaLabel: "Inquire at 41 Ink Street",
+      ctaHref: "#find-us"
+    }
+  };
+
+  // Category filter
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".book-card");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      cards.forEach(c => {
+        const match = cat === "all" || c.dataset.cat === cat;
+        c.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  // Book detail modal
+  const bookModal = document.getElementById("bookModal");
+  const closeBookBtn = document.getElementById("closeBookModal");
+  document.querySelectorAll("[data-open-book]").forEach(el => {
+    el.addEventListener("click", () => {
+      const b = BOOKS[el.dataset.openBook];
+      if (!b || !bookModal) return;
+      document.getElementById("modalCover").src = b.cover;
+      document.getElementById("modalCover").alt = b.title + " cover";
+      const srcType = document.querySelector('#bookGrid .jacket-wrap[data-open-book="' + el.dataset.openBook + '"] .jacket-type');
+      document.getElementById("modalJacketType").innerHTML = srcType ? srcType.outerHTML : "";
+      document.getElementById("modalCat").textContent = b.cat;
+      document.getElementById("modalTitle").textContent = b.title;
+      document.getElementById("modalAuthor").textContent = "by " + b.author;
+      document.getElementById("modalMeta").textContent = b.meta;
+      document.getElementById("modalDesc").textContent = b.desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = b.ctaHref;
+      a.textContent = b.ctaLabel;
+      if (b.ctaHref.startsWith("#")) {
+        a.addEventListener("click", () => bookModal.close());
+      }
+      actions.appendChild(a);
+      bookModal.showModal();
+    });
+  });
+  if (closeBookBtn) closeBookBtn.addEventListener("click", () => bookModal.close());
+  if (bookModal) bookModal.addEventListener("click", e => { if (e.target === bookModal) bookModal.close(); });
+
+  // Map modal
+  const mapModal = document.getElementById("mapModal");
+  const openMapBtn = document.getElementById("openMapBtn");
+  const closeMapBtn = document.getElementById("closeMapModal");
+  if (openMapBtn && mapModal) openMapBtn.addEventListener("click", () => mapModal.showModal());
+  if (closeMapBtn && mapModal) closeMapBtn.addEventListener("click", () => mapModal.close());
+  if (mapModal) mapModal.addEventListener("click", e => { if (e.target === mapModal) mapModal.close(); });
+
+  // Extend the First Era lead-in to every h3 heading
+  document.querySelectorAll("h3").forEach(h => {
+    if (h.id === "modalTitle" || h.classList.contains("fe-heading")) return;
+    h.classList.add("fe-heading");
+    h.dataset.fe = h.textContent.trim();
+  });
+
+  // First Era script lead-in on every header (standing order 10-27)
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const feHeadings = document.querySelectorAll(".fe-heading[data-fe]");
+  function animateFirstEra(el) {
+    if (el.dataset.feDone) return;
+    el.dataset.feDone = "1";
+    const finalTxt = el.dataset.fe || el.textContent || "";
+    if (reduceMotion) {
+      el.textContent = finalTxt;
+      return;
+    }
+    el.setAttribute("aria-label", finalTxt);
+    let idx = 0;
+    const step = Math.max(1, Math.ceil(finalTxt.length / 18));
+    const timer = setInterval(() => {
+      idx += step;
+      if (idx >= finalTxt.length) {
+        clearInterval(timer);
+        el.textContent = finalTxt;
+        return;
+      }
+      const settled = finalTxt.slice(0, idx);
+      const leadLen = Math.min(3, finalTxt.length - idx);
+      const lead = finalTxt.slice(idx, idx + leadLen);
+      el.innerHTML = "";
+      el.appendChild(document.createTextNode(settled));
+      const span = document.createElement("span");
+      span.className = "fe-glyph";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = lead;
+      el.appendChild(span);
+    }, 34);
+  }
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          animateFirstEra(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    feHeadings.forEach(h => io.observe(h));
+  } else {
+    feHeadings.forEach(h => { h.textContent = h.dataset.fe || h.textContent; });
+  }
+})();
+</script>
+</body>
+</html>
