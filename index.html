@@ -953,8 +953,8 @@ html.on-cat{cursor:pointer}
 /* Each timestream has its own mark: the Crown's scalloped seal, and the back of Mother Ertree's coin. See stamps.py */
 .stamp{display:block;width:216px;margin:-84px 18px -26px auto;transform:rotate(-13deg);mix-blend-mode:multiply;pointer-events:none}
 .stamp img{display:block;width:100%;height:auto}
-.stamp--well{transform:rotate(11deg)}
-@media (max-width:640px){.stamp{width:168px;margin:-34px 0 -14px auto}}
+.stamp--well{margin-top:4px;transform:rotate(11deg)} /* clear of the joke in the signature */
+@media (max-width:640px){.stamp{width:168px;margin:-34px 0 -14px auto}.stamp--well{margin-top:4px}}
 .staff-card.empty{background:none;border-style:dashed}
 .map-plate img{aspect-ratio:4/3}
 .signup{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -1142,7 +1142,7 @@ html,body{overscroll-behavior-x:none}
 <form class="signup" id="signup" action="https://app.kit.com/forms/10021835/subscriptions" method="post" target="_blank"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" name="email_address" placeholder="your@email" autocomplete="email" required /><input type="hidden" name="fields[timestream]" value="hornblower" /><button class="btn" type="submit">Subscribe</button></form><p id="signupDone" role="status" style="margin-top:12px"></p></div>
 </section>
 <footer><img class="footer-colophon" src="img/crest.webp" alt="" width="480" height="480" />
-<div><div class="tt " ><div class="tt-l"><p><strong>Hornblower Press®</strong> is a subsidiary of the Royal House of Greytail.</p></div><div class="tt-r"><p><strong>Hornblower Press®</strong> is a subsidiary of Wellspring Incatporated.</p></div></div></div>
+<div><div class="tt " ><div class="tt-l"><p><strong>Hornblower Press</strong> is a subsidiary of the Royal House of Greytail.</p></div><div class="tt-r"><p><strong>Hornblower Press</strong> is a subsidiary of Wellspring Incatporated.</p></div></div></div>
 <p>41 Ink Street, Lower Commerce, Faelspire 11-385 · Printed in the Realm of Nyandor</p><p>Logo &amp; Special Thanks: Nichol Whitepeet L’achen · Maps: Chartru’el Duskyfur · Edition Catalogue S.E. 2322</p><p><a href="https://www.thegateofnyandor.com/">thegateofnyandor.com</a> · © 2026 Patrick Christell</p></footer>
 </main></div>
 <canvas id="bolt" aria-hidden="true"></canvas>
