@@ -1151,7 +1151,7 @@ let peek=still?0:1,peekT=0;
 
 /* ================= THE LIVING MARGINS ================= */
 const vc=$('#vines'),v2=vc.getContext('2d'),cc=$('#cats');
-let trip=0,vel=0,lastY=scrollY,tootAt=-9,rings=[],tip=null;
+let gd=1,odd=0,trip=0,vel=0,lastY=scrollY,tootAt=-9,rings=[],tip=null;
 const VP=.62; // vine parallax against the page
 let vines=[],reach=0;
 function rnd(s){let a=s|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1174,10 +1174,10 @@ function hue(c,wel,t,s){ // calm engraving colours that swim when the page moves
   return 'hsl('+(base+sw)+','+(sat+trip*30)+'%,'+(li+trip*10)+'%)';
 }
 function curlPath(v,t,grow){ // points of one spiral
-  const n=30,ds=v.len/n,out=[];let x=v.x,y=0,a=v.a;const live=still?0:Math.sin(t*.55+v.ph);
+  const n=24,ds=v.len/n,out=[];let x=v.x,y=0,a=v.a;const live=still?0:Math.sin(t*.55+v.ph);
   const m=Math.max(2,Math.ceil(n*grow));
   for(let i=0;i<=m;i++){const u=i/n;out.push([x,y,a,u]);
-    a+=v.k*(.012+v.curl*u*u*.17)*(1+.16*live+.35*trip*Math.sin(t*2+u*6+v.ph))+(1-u)*.012*Math.sin(t*.9+v.ph+u*5);
+    a+=1.25*v.k*(.012+v.curl*u*u*.17)*(1+.16*live+.35*trip*Math.sin(t*2+u*6+v.ph))+(1-u)*.012*Math.sin(t*.9+v.ph+u*5);
     x+=Math.cos(a)*ds;y+=Math.sin(a)*ds}
   return out;
 }
@@ -1221,9 +1221,9 @@ function drawVines(g,wel,t){ // draws the LEFT margin; the right one is its refl
 function ribbonStem(g,pts,w,ink,fill){g.lineJoin='round';const run=(lw,c)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineWidth=lw;g.strokeStyle=c;g.stroke()};run(w+1.8,ink);run(w,fill);run(w*.18,ink)}
 const buf=[document.createElement('canvas'),document.createElement('canvas')];let vd=1;
 function sizeArt(){
-  vd=Math.min(dpr,1.5);vc.width=W*vd;vc.height=H*vd;buildVines();
+  vd=Math.min(dpr,1.25);vc.width=W*vd;vc.height=H*vd;buildVines();
   for(const b of buf){b.width=reach*vd;b.height=H*vd}
-  if(gl){cc.width=W*dpr;cc.height=H*dpr;gl.viewport(0,0,cc.width,cc.height)}
+  if(gl){gd=Math.min(dpr,1.5);cc.width=W*gd;cc.height=H*gd;gl.viewport(0,0,cc.width,cc.height)}
 }
 function paintVines(t){
   const on=rx<W+24,off=rx<-24;
@@ -1280,7 +1280,7 @@ function paintCats(t){
   const a=th*(1-.3*bl)+(still?0:.035*Math.sin(t*1.1))-.08*inh;
   const B=H-34*S+Math.min(bob,14);
   const set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,W,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:1+trip*.8);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('rx',rx);set('dp',dpr);set('glow',Math.sin(t*2));
+  gl.uniform2f(U.V,W,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:1+trip*.8);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('rx',rx);set('dp',gd);set('glow',Math.sin(t*2));
   for(const f of [0,1]){set('fl',f);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
   // where the bell is, so the sound has somewhere to come from
   const r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
@@ -1314,7 +1314,7 @@ function frame(ms){
   if(dirty||scrolled){applyRift();setInert();dirty=false}
   if(!still||scrolled||dirty||!frame.once){
     for(const v of vines){const s=v.y-y*v.par,vis=s<H*(v.late?.8:.92)&&s>-v.len;v.p=still?1:clamp(v.p+(vis?dt*(.42+Math.abs(vel)*.02):-dt*.5),0,1)}
-    paintCats(t);paintVines(t);drawBolt(still?0:t);frame.once=ready}
+    paintCats(t);if((odd^=1)||scrolled||dragging||Math.abs(goal-rx)>.4)paintVines(t);drawBolt(still?0:t);frame.once=ready}
   requestAnimationFrame(frame);
 }
 measure();setInert();
