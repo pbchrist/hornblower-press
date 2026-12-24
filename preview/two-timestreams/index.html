@@ -826,13 +826,14 @@ html.js.r-on .tt>.tt-r{visibility:visible}
 html.l-off .tt>.tt-l{visibility:hidden}
 span.tt{display:inline-grid;text-align:center}
 .tt-r{--oxblood:#5b2d86;--oxblood-dark:#43206a;--brass:#8b5fb0;--paper-card:#f5f1fa;--rule:rgba(48,28,84,.22);--rule-strong:rgba(48,28,84,.46)}
-#r-bg{position:fixed;inset:0;z-index:0;pointer-events:none;visibility:hidden;
-  background:radial-gradient(circle at 70% 12%,rgba(255,255,255,.9),transparent 55%),radial-gradient(circle at 85% 80%,rgba(168,120,220,.22),transparent 60%),#ece6f4}
-#vines,#cats{position:fixed;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#r-bg{position:fixed;inset:0;z-index:0;pointer-events:none;visibility:hidden;overflow:hidden;will-change:transform}
+#r-bg i{position:absolute;inset:0;will-change:transform;background:radial-gradient(circle at 70% 12%,rgba(255,255,255,.9),transparent 55%),radial-gradient(circle at 85% 80%,rgba(168,120,220,.22),transparent 60%),#ece6f4}
+#r-edge{position:fixed;left:0;top:0;width:180px;height:100%;z-index:0;pointer-events:none;will-change:transform}
+.mg{position:fixed;top:0;height:100%;z-index:1;pointer-events:none}#mgL{left:0}#mgR{right:0;transform:scaleX(-1)}
 #bolt{position:fixed;left:0;top:0;width:180px;height:100%;z-index:20;pointer-events:none}
 /* The aperture and chevrons: same sizes and motion as thegateofnyandor.com, in this house's colours */
-.rift-reticle{position:fixed;left:50%;top:64%;z-index:21;display:flex;align-items:center;gap:10px;transform:translate(-50%,-50%) scale(.72);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);will-change:left,top}
-.rift-reticle.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.rift-reticle{position:fixed;left:0;top:0;z-index:21;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .45s ease;will-change:transform}
+.rift-reticle.on{opacity:1}
 .rift-orb{position:relative;width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle,#000 0%,#000 46%,rgba(12,3,24,.96) 62%,rgba(190,140,250,.5) 77%,rgba(255,255,255,.2) 86%,rgba(0,0,0,0) 100%);
   box-shadow:-4px 0 13px 1px rgba(176,96,40,.55),4px 0 13px 1px rgba(126,70,200,.6),0 -5px 11px -1px rgba(255,255,255,.5),0 5px 11px -1px rgba(255,255,255,.5),0 0 22px 4px rgba(20,6,36,.55),inset 0 0 8px 3px #000}
 .rift-orb::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(196,140,60,.6) 52deg,rgba(255,244,220,.6) 88deg,transparent 136deg,transparent 180deg,rgba(140,84,220,.6) 232deg,rgba(236,220,255,.6) 268deg,transparent 316deg);
@@ -1003,8 +1004,8 @@ span.tt{display:inline-grid;text-align:center}
 </head>
 <body>
 <a class="skip-link" href="#catalogue">Skip to catalogue</a>
-<div id="r-bg" aria-hidden="true"></div>
-<canvas id="vines" aria-hidden="true"></canvas><canvas id="cats" aria-hidden="true"></canvas>
+<div id="r-bg" aria-hidden="true"><i></i></div><canvas id="r-edge" aria-hidden="true"></canvas>
+<canvas class="mg" id="mgL" aria-hidden="true"></canvas><canvas class="mg" id="mgR" aria-hidden="true"></canvas>
 <button class="horn-hit horn-hit--l" type="button" aria-label="Sound the horn"></button><button class="horn-hit horn-hit--r" type="button" tabindex="-1" aria-hidden="true"></button>
 <div class="top-ledger"><div class="top-ledger-inner"><nav class="top-nav" aria-label="House sections"><a href="#heritage">Heritage</a><a href="#featured">Featured</a><a href="#catalogue">Catalogue</a><a href="#editor">Editor’s Desk</a><a href="#newspaper">The Hornblower</a><a href="#find-us">Find Us</a><a href="#trade">Submissions &amp; Rights</a><button class="horn-toggle" type="button" id="hornToggle" aria-pressed="false">Horns: silent</button></nav></div></div>
 <div class="page-stage"><main class="sheet">
@@ -1181,7 +1182,7 @@ if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(e
 
 /* ================= THE RIFT =================
    rx is the crossing in viewport pixels: Crown to its left, Wellspring to its right. */
-const orb=$('#riftKey'),rbg=$('#r-bg'),bolt=$('#bolt'),bx=bolt.getContext('2d');
+const orb=$('#riftKey'),rbg=$('#r-bg'),rin=$('#r-bg i'),bolt=$('#bolt'),bx=bolt.getContext('2d'),edgeC=$('#r-edge'),ex=edgeC.getContext('2d');
 let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2),M=0;
 let rx=W+80,goal=rx,dragging=false,boxes=[],dirty=true;
 const STEP=22;
@@ -1191,7 +1192,7 @@ function measure(){
   W=root.clientWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
   boxes=$$('.tt').map(el=>{const r=el.getBoundingClientRect();return{l:el.children[0],r:el.children[1],x:r.left,y:r.top+scrollY,w:r.width,h:r.height,s:''}});
   M=Math.max(0,(W-960)/2);if(W<1061)M=0;
-  bolt.width=180*dpr;bolt.height=H*dpr;dirty=true;sizeArt();
+  bolt.width=180*dpr;bolt.height=H*dpr;edgeC.width=180;edgeC.height=H;dirty=true;sizeArt();
 }
 function poly(x0,y0,h,far,pad){ // jagged edge points for a box, in its own coordinates
   let a='';const top=y0-pad,bot=y0+h+pad;let i0=Math.ceil(top/STEP),i1=Math.floor(bot/STEP);
@@ -1204,7 +1205,12 @@ function applyRift(){
   const sy=scrollY,on=rx<W+24,off=rx<-24;
   root.classList.toggle('r-on',on);root.classList.toggle('l-off',off);
   rbg.style.visibility=on?'visible':'hidden';
-  if(on)rbg.style.clipPath=off?'none':poly(0,sy,H,W+60,30);
+  edgeC.style.visibility=on?'visible':'hidden';
+  if(on){const x=Math.round(rx+60);rbg.style.transform='translate3d('+x+'px,0,0)';rin.style.transform='translate3d('+-x+'px,0,0)';
+    const x0=Math.round(rx-90);edgeC.style.transform='translate3d('+x0+'px,0,0)';ex.setTransform(1,0,0,1,0,0);ex.clearRect(0,0,180,H);ex.save();ex.beginPath();ex.moveTo(151,-30);for(let y=-30;y<=H+30;y+=STEP/2)ex.lineTo(rx-x0+jagAt(y+sy),y);ex.lineTo(151,H+30);ex.closePath();ex.clip();
+    ex.fillStyle='#ece6f4';ex.fillRect(0,0,180,H);ex.translate(-x0,0);
+    const rg=(cx,cy,st,c0,c1)=>{const R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy)),g=ex.createRadialGradient(cx,cy,0,cx,cy,R*st);g.addColorStop(0,c0);g.addColorStop(1,c1);ex.fillStyle=g;ex.fillRect(x0,0,180,H)};
+    rg(W*.85,H*.8,.6,'rgba(168,120,220,.22)','rgba(168,120,220,0)');rg(W*.7,H*.12,.55,'rgba(255,255,255,.9)','rgba(255,255,255,0)');ex.restore()}
   for(const b of boxes){
     if(b.y>sy+H+200||b.y+b.h<sy-200)continue;
     let k=!on?'L':off?'R':'x';
@@ -1265,7 +1271,7 @@ function runRift(t){ if(!armed){if(t-started<1.5)return;strike(t)}
   const dy=Math.min(H-110,H*.64),y=userMoved&&wantY!==null?wantY:dy;ry=ry===null?dy:ry+(y-ry)*(still?1:.14)}
 
 /* ================= THE LIVING MARGINS ================= */
-const vc=$('#vines'),v2=vc.getContext('2d'),cc=$('#cats');
+const mg=[$('#mgL'),$('#mgR')],mx=mg.map(c=>c.getContext('2d')),cc=document.createElement('canvas');
 let gd=1,odd=0,trip=0,vel=0,lastY=scrollY,tootAt=-9,rings=[],tip=null;
 const VP=.62; // vine parallax against the page
 function rnd(s){let a=s|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1276,7 +1282,7 @@ let P=230,XC=90,AM=60;
 const groove=(y,t)=>still?0:Math.sin(t*.7+y*.006);
 function stemX(y,t){return XC+AM*(1+.10*groove(y,t))*Math.sin(Math.PI*y/P)+(still?0:3*scl*Math.sin(t*.5+y*.011))}
 function buildVines(){
-  vines=[];const m=M||34;scl=M?clamp(M/222,.55,1.45):.3;reach=Math.ceil(m+170*scl);
+  vines=[];const m=M||34;scl=M?clamp(M/222,.55,1.45):.3;reach=Math.ceil(M?m+165*scl:m+60);
   P=215*scl;XC=m*.44;AM=Math.min(62*scl,m*.3);
   const end=root.scrollHeight*VP+H,R=rnd(23);
   for(let n=0;n*P<end;n++){
@@ -1328,29 +1334,35 @@ function drawVines(g,wel,t){ // draws the LEFT margin; the right one is its refl
     pearl(g,e[0],e[1],(v.kid?5.4:3.4)*scl*sm(.75,1,gr),ink,hue(v.c,wel,t,v.ph));
   }
 }
-const buf=[document.createElement('canvas'),document.createElement('canvas')];let vd=1;
+const buf=[document.createElement('canvas'),document.createElement('canvas')];let vd=1,turnN=0,seen=[0,0];
 function sizeArt(){
-  vd=Math.min(dpr,1.25);vc.width=W*vd;vc.height=H*vd;buildVines();
-  for(const b of buf){b.width=reach*vd;b.height=H*vd}
-  if(gl){gd=Math.min(dpr,1.5);cc.width=W*gd;cc.height=H*gd;gl.viewport(0,0,cc.width,cc.height)}
+  vd=Math.min(dpr,1.5);buildVines();
+  mg.forEach(c=>{c.width=reach*vd;c.height=H*vd;c.style.width=reach+'px'});for(const b of buf){b.width=reach*vd;b.height=(H+80)*vd}
+  if(gl){cc.width=2*reach*vd;cc.height=H*vd}seen=[0,0];
 }
-let turnN=0;
-function paintVines(t){
-  const on=rx<W+24,off=rx<-24,need=[!off,on];let w=(turnN^=1);if(!need[w])w^=1;
-  for(const k of frame.once?[w]:[0,1]){if(!need[k])continue;const g=buf[k].getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,buf[k].width,buf[k].height);g.setTransform(vd,0,0,vd,0,0);drawVines(g,k,t)}
-  v2.setTransform(vd,0,0,vd,0,0);v2.clearRect(0,0,W,H);
-  [0,1].forEach(w=>{ if(w?!on:off)return;
-    v2.save();if(on&&!off){v2.beginPath();const far=w?W+99:-99;v2.moveTo(far,-30);for(let y=-30;y<=H+30;y+=STEP/2)v2.lineTo(rx+jagAt(y+scrollY),y);v2.lineTo(far,H+30);v2.closePath();v2.clip()}
-    v2.globalAlpha=M?1:.45;v2.drawImage(buf[w],0,0,reach,H);v2.translate(W,0);v2.scale(-1,1);v2.drawImage(buf[w],0,0,reach,H);v2.restore()});
-  // what comes out of the horn
+// Each margin is drawn once, facing right; the right-hand one is the same picture in a mirror.
+// Crown and Wellspring colourings are kept side by side and joined along the Rift.
+function paintMargins(t){
+  const need=[rx>-24,rx<W+24];let w=(turnN^=1);if(!need[w])w^=1;
+  for(const k of seen[0]&&seen[1]?[w]:[0,1]){const g=buf[k].getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,buf[k].width,buf[k].height);g.setTransform(vd,0,0,vd,0,40*vd);drawVines(g,k,t);seen[k]=scrollY+1}
   rings=rings.filter(r=>t-r.t<1.5);
-  if(tip)for(const r of rings){const k=(t-r.t)/1.5;if(k<=0)continue;for(const s of [1,-1]){v2.save();if(s<0){v2.translate(W,0);v2.scale(-1,1)}v2.translate(tip.x,tip.y);v2.rotate(-tip.a);v2.globalAlpha=(1-k)*.85;
-    v2.beginPath();v2.arc(0,0,12+k*120*scl,-.62,.62);v2.lineWidth=2.6*(1-k)+.5;v2.strokeStyle=hue(r.c,(s>0?tip.x:W-tip.x)>rx?1:0,t,r.c*2);v2.stroke();
-    const q=26+k*160*scl,o=Math.sin(r.s*2.4)*44*scl*(.35+k),z=(7-4*k)*scl;v2.beginPath();v2.moveTo(q+z*1.6,o);v2.quadraticCurveTo(q,o,q,o-z*1.6);v2.quadraticCurveTo(q,o,q-z*1.6,o);v2.quadraticCurveTo(q,o,q,o+z*1.6);v2.quadraticCurveTo(q,o,q+z*1.6,o);v2.fillStyle=hue((r.c+1)%3,(s>0?tip.x:W-tip.x)>rx?1:0,t,r.s);v2.fill();v2.lineWidth=.8;v2.strokeStyle=INK[0];v2.stroke();v2.restore()}}
+  for(const s of [0,1]){const g=mx[s];g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,mg[s].width,mg[s].height);
+    const at=s?W-rx:rx,inL=at>-24&&at<reach+24; // the Rift's place in this margin's own coordinates
+    const first=s?1:0;                           // which timestream the outer edge belongs to
+    for(const k of inL?[0,1]:[at>=reach?first:1-first]){
+      g.save();g.setTransform(vd,0,0,vd,0,0);
+      if(inL){const outer=k===first;g.beginPath();const far=outer?-99:reach+99;g.moveTo(far,-30);for(let y=-30;y<=H+30;y+=STEP/2)g.lineTo(at+(s?-1:1)*jagAt(y+scrollY),y);g.lineTo(far,H+30);g.closePath();g.clip()}
+      g.globalAlpha=M?1:.45;g.drawImage(buf[k],0,-40-(scrollY+1-seen[k])*VP,reach,H+80);g.globalAlpha=1;
+      if(M&&ready)g.drawImage(cc,k*reach*vd,0,reach*vd,H*vd,0,0,reach,H);
+      if(tip)for(const q of rings){const u=(t-q.t)/1.5;if(u<=0)continue;g.save();g.translate(tip.x,tip.y);g.rotate(-tip.a);g.globalAlpha=(1-u)*.85;
+        g.beginPath();g.arc(0,0,12+u*110*scl,-.62,.62);g.lineWidth=2.6*(1-u)+.5;g.strokeStyle=hue(q.c,k,t,q.c*2);g.stroke();
+        const d=26+u*140*scl,o=Math.sin(q.s*2.4)*44*scl*(.35+u),z=(7-4*u)*scl;g.beginPath();g.moveTo(d+z*1.6,o);g.quadraticCurveTo(d,o,d,o-z*1.6);g.quadraticCurveTo(d,o,d-z*1.6,o);g.quadraticCurveTo(d,o,d,o+z*1.6);g.quadraticCurveTo(d,o,d+z*1.6,o);g.fillStyle=hue((q.c+1)%3,k,t,q.s);g.fill();g.lineWidth=.8;g.strokeStyle=INK[k];g.stroke();g.restore()}
+      g.restore()}
+  }
 }
 
 /* ---------- the horn cats: one engraving, bent in a shader, and its mirror ---------- */
-const gl=cc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});
+const gl=cc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
 let U={},ready=false,count=0;
 if(gl){
   const vs=`attribute vec2 p;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl;uniform vec2 V;varying vec2 uv;
@@ -1365,8 +1377,8 @@ if(gl){
    q.x+=am*(sin(h*.0052+T*1.1)*26.+sin(h*.011-T*1.7)*8.)*smoothstep(60.,620.,h);
    vec2 s=vec2(X+q.x*S,B-h*S);if(fl>.5)s.x=V.x-s.x;
    gl_Position=vec4(s.x/V.x*2.-1.,1.-s.y/V.y*2.,0.,1.);}`;
-  const fs=`precision mediump float;uniform sampler2D tx;uniform float rx,dp,glow;varying vec2 uv;
-  void main(){vec4 c=texture2D(tx,uv);if(gl_FragCoord.x/dp>rx){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,l*vec3(.86,.80,1.)+vec3(.02,0.,.06)*c.a,.78);c.rgb+=c.a*(1.-smoothstep(.0,.5,l))*vec3(.20,.06,.36)*(.6+.4*glow);}gl_FragColor=c;}`;
+  const fs=`precision mediump float;uniform sampler2D tx;uniform float wel,glow;varying vec2 uv;
+  void main(){vec4 c=texture2D(tx,uv);if(wel>.5){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,l*vec3(.86,.80,1.)+vec3(.02,0.,.06)*c.a,.78);c.rgb+=c.a*(1.-smoothstep(.0,.5,l))*vec3(.20,.06,.36)*(.6+.4*glow);}gl_FragColor=c;}`;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
   const nx=48,ny=96,v=[],id=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v.push(i/nx*720,j/ny*1440);
@@ -1374,7 +1386,7 @@ if(gl){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  'S X B st T am a1 a2 inh tt ear fl V rx dp glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  'S X B st T am a1 a2 inh tt ear fl V wel glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ready=true;dirty=true};im.src='img/horn-cat.webp';
@@ -1390,8 +1402,8 @@ function paintCats(t){
   const a=th*(1-.3*bl)+(still?0:.012*Math.sin(t*.9))-.08*inh;
   const B=H-34*S;
   const set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,W,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('rx',rx);set('dp',gd);set('glow',Math.sin(t*2));
-  for(const f of [0,1]){set('fl',f);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+  gl.uniform2f(U.V,reach,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
+  set('fl',0);for(const f of [0,1]){gl.viewport(f*cc.width/2,0,cc.width/2,cc.height);set('wel',f);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
   // where the bell is, so the sound has somewhere to come from
   const r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
   let q=r(692,153,258,150,a*.62);q=r(q[0],q[1],222,345,a*.38);const h=345+570*st+430-q[1];
@@ -1428,8 +1440,8 @@ function frame(ms){
   if(dirty||scrolled){applyRift();setInert();dirty=false}
   if(!still||scrolled||dirty||!frame.once){
     for(const v of vines){const s=v.y-y*v.par,vis=s<H*(v.late?.8:.92)&&s>-v.len;v.p=still?1:clamp(v.p+(vis?dt*(.42+Math.abs(vel)*.02):-dt*.5),0,1)}
-    paintCats(t);paintVines(t);drawBolt(still?0:t);frame.once=ready}
-  if(armed){ret.style.left=(rx+jagAt(ry+scrollY)).toFixed(1)+'px';ret.style.top=ry.toFixed(1)+'px'}
+    paintCats(t);paintMargins(t);drawBolt(still?0:t);frame.once=ready}
+  if(armed){ret.style.transform='translate3d('+(rx+jagAt(ry+scrollY)).toFixed(1)+'px,'+ry.toFixed(1)+'px,0) translate(-50%,-50%)'}
   requestAnimationFrame(frame);
 }
 measure();setInert();
