@@ -1428,8 +1428,8 @@ function paintPhone(t,dt){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cc.width,cc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   const base=.6+.26*sm(0,armsY+ah*.7,scrollY);for(const c of cats)live(c,t,dt,base,.62);
   const S=ah/1420,ang=c=>1.0-.16*c.bl-.06*c.inh+(still?0:.012*Math.sin(t*.9)),X=2,B=ah-4,set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,aw,ah);set('S',S);set('X',X);set('B',B);set('T',still?0:t);set('am',still?0:.07);set('bd',0);set('lf',1);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
-  for(const f of [0,1]){const c=cats[f],a=ang(c);set('st',c.L);set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('tlx',c.tx*.5);set('tly',c.ty*.5);set('fl',f);set('wel',rx<W/2?1:0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+  gl.uniform2f(U.V,aw,ah);set('S',S);set('X',X);set('B',B);set('T',still?0:t);set('am',still?0:.07);set('lf',1);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
+  for(const f of [0,1]){const c=cats[f],a=ang(c);set('st',c.L);set('sg',taut(c.L));set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('tlx',c.tx*.5);set('tly',c.ty*.5);set('fl',f);set('wel',rx<W/2?1:0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
   ag.setTransform(1,0,0,1,0,0);ag.clearRect(0,0,armsC.width,armsC.height);ag.drawImage(cc,0,0);
   if(rings.length){const rr=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
     for(const m of [0,1]){const a=ang(cats[m]);let q=rr(692,153,258,150,a*.62);q=rr(q[0],q[1],222,345,a*.38);const x=X+q[0]*S,y=B-(345+570*cats[m].L+430-q[1])*S;ag.setTransform(dpr*(m?-1:1),0,0,dpr,m?aw*dpr:0,0);ag.translate(x,y);ag.rotate(-a);sparks(ag,rx<W/2?1:0,t,.62,m)}}
@@ -1440,7 +1440,7 @@ armsB.onclick=e=>{setSound(true);toot(true,e.clientX&&e.clientX>W/2?1:0)};
 const gl=cc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
 let U={},ready=false,count=0;
 if(gl){
-  const vs=`attribute vec2 p;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl,bd,lf,tlx,tly;uniform vec2 V;varying vec2 uv;
+  const vs=`attribute vec2 p;attribute float dv;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl,sg,lf,tlx,tly;uniform vec2 V;varying vec2 uv;
   vec2 rot(vec2 q,vec2 c,float a){q-=c;float s=sin(a),k=cos(a);return vec2(q.x*k+q.y*s,-q.x*s+q.y*k)+c;}
   void main(){uv=p/vec2(720.,1440.);vec2 q=p;
    float w=exp(-pow((q.y-345.)/120.,2.));if(q.x<330.)q.x+=(q.x-238.)*w*(.022*sin(T*1.5)+.2*inh);
@@ -1450,7 +1450,7 @@ if(gl){
    q=rot(q,vec2(258.,150.),a2*smoothstep(232.,305.,p.x)*smoothstep(330.,205.,p.y));
    q=rot(q,vec2(222.,345.),a1*smoothstep(470.,190.,p.y));
    float h=q.y>1000.?(1345.-q.y)*lf:q.y>430.?345.*lf+(1000.-q.y)*st:345.*lf+570.*st+(430.-q.y);
-   float u=clamp((1000.-q.y)/570.,0.,1.);q.x-=bd*4.*u*(1.-u)*sin(12.566*u);
+   q.x-=sg*dv;
    q.x+=am*(sin(h*.0052+T*1.1)*26.+sin(h*.011-T*1.7)*8.)*smoothstep(60.,620.,h);
    vec2 s=vec2(X+q.x*S,B-h*S);if(fl>.5)s.x=V.x-s.x;
    gl_Position=vec4(s.x/V.x*2.-1.,1.-s.y/V.y*2.,0.,1.);}`;
@@ -1458,12 +1458,17 @@ if(gl){
   void main(){vec4 c=texture2D(tx,uv);if(wel>.5){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,l*vec3(.86,.80,1.)+vec3(.02,0.,.06)*c.a,.78);c.rgb+=c.a*(1.-smoothstep(.0,.5,l))*vec3(.20,.06,.36)*(.6+.4*glow);}gl_FragColor=c;}`;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-  const nx=48,ny=96,v=[],id=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v.push(i/nx*720,j/ny*1440);
+  // how far the drawn spine strays from a straight line, by height in the engraving; the longer the cat, the more of it is taken out
+  const SP=[[430,0],[475,-2],[510,-10],[545,-23],[580,-38],[615,-48],[650,-53],[685,-51],[720,-42],[755,-30],[790,-16],[825,-1],[860,8],[895,11],[930,8],[965,14],[1000,6],[1035,-5],[1070,-19],[1105,-28],[1140,-24],[1180,-12],[1230,-3],[1280,0]];
+  const stray=y=>{if(y<=430||y>=1280)return 0;let i=1;while(SP[i][0]<y)i++;const a=SP[i-1],b=SP[i];return mix(a[1],b[1],(y-a[0])/(b[0]-a[0]))};
+  const soft=y=>{let n=0;for(let k=-2;k<=2;k++)n+=stray(y+k*14);return n/5};
+  const nx=48,ny=96,v=[],id=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)v.push(i/nx*720,j/ny*1440,soft(j/ny*1440));
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;id.push(a,a+1,b,b,a+1,b+1)}count=id.length;
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW);
-  const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  'S X B st T am a1 a2 inh tt ear fl bd lf tlx tly V wel glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,12,0);
+  const ld=gl.getAttribLocation(pr,'dv');gl.enableVertexAttribArray(ld);gl.vertexAttribPointer(ld,1,gl.FLOAT,false,12,8);
+  'S X B st T am a1 a2 inh tt ear fl sg lf tlx tly V wel glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ready=true;dirty=true};im.crossOrigin='anonymous';im.src='img/horn-cat.webp';
@@ -1472,6 +1477,7 @@ if(gl){
    for as long as the note is held, and it settles back a little longer than it was. */
 const cats=[0,1].map(()=>({L:.58,v:0,rest:.58,more:0,inh:0,bl:0,tx:0,tv:0,ty:0,play:null,tip:null}));
 let pg=0;
+const taut=L=>clamp((L-.58)/.95,0,1);   // 0 as drawn, 1 pulled straight
 const want=p=>.58+.86*(1-Math.pow(1-p,1.9))+.24*sm(.93,1,p);   // quick to start; a last push at the foot of the page
 function live(c,t,dt,to,room=1){
   if(still){c.L=c.rest=to;return}
@@ -1498,12 +1504,12 @@ function paintCats(t,dt){
   const set=(n,v)=>gl.uniform1f(U[n],v),r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
   gl.uniform2f(U.V,reach,H);set('S',S);set('X',X);set('B',B);set('T',still?0:t);set('am',still?0:.07);set('fl',0);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
   for(const s of [0,1]){const c=cats[s];live(c,t,dt,want(pg));
-    const g=clamp((c.L-.58)/1.1,0,1.2),lf=1+.1*g,a=th*(1-.3*c.bl)+(still?0:.012*Math.sin(t*.9+s*1.3))-.08*c.inh;
-    set('st',c.L);set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('lf',lf);set('bd',46*g);set('tlx',c.tx);set('tly',c.ty);
+    const g=clamp((c.L-.58)/1.1,0,1.2),sway=still?0:.07*(1-.8*taut(c.L)),lf=1+.1*g,a=th*(1-.3*c.bl)+(still?0:.012*Math.sin(t*.9+s*1.3))-.08*c.inh;
+    set('st',c.L);set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('lf',lf);set('sg',taut(c.L));set('am',sway);set('tlx',c.tx);set('tly',c.ty);
     for(const k of sideOf(s).ks){gl.viewport((s*2+k)*cc.width/4,0,cc.width/4,cc.height);set('wel',k);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
     // where the mouth and the bell are, so the sound has somewhere to come from and a paw has something to press
     const at=(x,y,b)=>{let q=b?r(x,y,258,150,a*.62):[x,y];q=r(q[0],q[1],222,345,a*.38);const h=345*lf+570*c.L+430-q[1];
-      return[X+(q[0]+(still?0:.07*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8)))*S,B-h*S]};
+      return[X+(q[0]+sway*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8))*S,B-h*S]};
     const m=at(258,150),b=at(692,153,true),neck=at(222,345);
     c.tip={x:b[0],y:b[1],a};c.body={m,b,neck,foot:[X+215*S,B],S}}
 }
