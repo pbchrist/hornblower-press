@@ -861,14 +861,76 @@ span.tt{display:inline-grid;text-align:center}
 .spines i.gone{background:none;box-shadow:inset 0 0 0 1px var(--rule);color:transparent;height:93%}
 .blank-jacket{aspect-ratio:3/4;margin-bottom:14px;border:1px dashed var(--rule-strong);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-style:italic;color:var(--muted)}
 
-/* Engraved advertisements */
-.ad{display:flex;flex-direction:column;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;background:#fffdf8;padding:20px 18px;text-align:center}
-.ad img{width:100%;height:0;flex:1 1 230px;min-height:230px;object-fit:contain;mix-blend-mode:multiply;margin:0 0 12px}
-.ad b{display:block;font-size:1.42rem;line-height:1.08;font-weight:600;letter-spacing:.03em}
-.ad p{margin:8px 0 0;font-size:.95rem;line-height:1.4;color:var(--ink-soft)}
-.ad small{display:block;margin-top:8px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--oxblood)}
+/* Advertisements: set like advertisements, each by a different printer */
+@font-face{font-family:Pf;src:url(assets/fonts/playfair-900i.woff2);font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:Abril;src:url(assets/fonts/abril.woff2);font-display:swap}
+@font-face{font-family:Bebas;src:url(assets/fonts/bebas.woff2);font-display:swap}
+@font-face{font-family:Ultra;src:url(assets/fonts/ultra.woff2);font-display:swap}
+.span3{grid-column:1/-1}.span2{grid-column:span 2}
+.adx{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;height:100%;line-height:1.2}
+.adx p,.adx h4,.adx ul{margin:0}
+.adx img{mix-blend-mode:multiply;object-fit:contain}
+.adx .art{position:relative}
+.adx .art img{position:absolute;inset:0;width:100%;height:100%}
+.adv{position:absolute;right:10px;top:7px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;z-index:3}
+.seal{position:absolute;display:grid;place-items:center;text-align:center;z-index:2}
+.seal>*{grid-area:1/1}.seal .burst{width:100%;height:100%}
+.seal span{font:400 1.25rem/1 Abril,serif}
+/* Diaphanous Purr: a scent advertisement */
+.ad-purr{display:grid;grid-template-columns:44% 56%;min-height:430px;background:linear-gradient(90deg,#f3d9cd 44%,#5e1414 44%);color:#f8e4d4}
+.ad-purr .art{margin:20px 10px 16px 16px}
+.ad-purr .say{padding:44px 40px 30px;align-self:center}
+.ad-purr .q{font:italic 400 1.65rem/1.15 var(--serif)}
+.ad-purr .ans{font:italic 400 1.65rem/1.3 var(--serif);text-align:right;margin-right:16%}
+.ad-purr h4{font:italic 900 clamp(2.4rem,7.9cqw,4.5rem)/.92 Pf,serif;margin:20px 0 18px;color:#f6c9a0}
+.ad-purr .fine{max-width:22rem;font-size:1.05rem;line-height:1.4}
+.ad-purr .where{margin-top:14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#f6c9a0}
+.ad-purr .seal{width:122px;height:122px;left:14px;top:18px;color:#5e1414;transform:rotate(-9deg)}.ad-purr .burst{fill:#f0bf62}
+/* Magicell: the future, for sale */
+.ad-magi{display:grid;grid-template-columns:52% 48%;min-height:430px;background:repeating-conic-gradient(from 0deg at 76% 46%,#fff 0 7.5deg,#e5d5fa 7.5deg 15deg);color:#fff}
+.ad-magi .say{background:#1a0b30;padding:32px 34px 26px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.ad-magi .q{font:400 clamp(2.6rem,8.4cqw,4.6rem)/.86 Bebas,sans-serif}.ad-magi .q.b{color:#c99bff;font-size:clamp(3.6rem,13cqw,7.2rem)}
+.ad-magi h4{font:400 clamp(1.5rem,4cqw,2.2rem)/1 Bebas,sans-serif;letter-spacing:.08em;margin:14px 12% 10px 0;border-top:3px solid #f0bf62;padding-top:12px;color:#f0bf62}.ad-magi h4 i{color:#fff;font-style:normal}
+.ad-magi ul{list-style:none;padding:0;font-size:1.02rem;line-height:1.42}.ad-magi li::before{content:"✦ ";color:#c99bff}
+.ad-magi .where{margin-top:12px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.6;opacity:.85}
+.ad-magi .art{margin:16px 26px 12px 0}
+.ad-magi .seal{width:128px;height:128px;right:14px;top:30px;color:#1a0b30;transform:rotate(11deg)}.ad-magi .burst{fill:#f0bf62}
+/* Diamond Loaves: a street bill in wood type */
+.ad-loaf{display:flex;flex-direction:column;background:#f2c14e;color:#241208;padding:26px 26px 20px;text-align:center}
+.ad-loaf .hot{display:flex;justify-content:space-between;font:400 clamp(1.7rem,8.4cqw,3.3rem)/1 Ultra,serif;color:#a3200f}.ad-loaf .hot span:nth-child(2){transform:translateY(7px)}
+.ad-loaf h4{font:400 clamp(1.4rem,7.6cqw,3.1rem)/1 Ultra,serif;letter-spacing:-.03em;background:#241208;color:#f2c14e;margin:16px -26px 10px;padding:12px 6px 15px;white-space:nowrap}
+.ad-loaf .art{flex:1 1 270px;min-height:270px}
+.ad-loaf .q{font:400 clamp(1.05rem,4.1cqw,1.6rem)/1.15 Abril,serif;margin-top:12px;color:#a3200f}
+.ad-loaf .where{font-size:1rem;margin-top:8px;border-top:3px double #241208;padding-top:9px}
+.ad-loaf .seal{width:122px;height:122px;left:16px;top:172px;color:#f2c14e;transform:rotate(-12deg)}.ad-loaf .burst{fill:#a3200f}
+/* The Hoverlitter: a travel poster */
+.ad-hov{display:flex;flex-direction:column;background:linear-gradient(#f9b36a 0,#f7d9b8 34%,#fff 58%);color:#2a1450;padding:26px 26px 0;text-align:center}
+.ad-hov .q{font:italic 900 clamp(2.8rem,14.5cqw,5.6rem)/.95 Pf,serif}
+.ad-hov .art{flex:1 1 270px;min-height:270px;margin:0 -10px 10px}
+.ad-hov .foot{background:#2a1450;color:#fff;margin:0 -26px;padding:16px 24px 20px}
+.ad-hov h4{font:400 clamp(1.9rem,8.4cqw,3.3rem)/1 Bebas,sans-serif;letter-spacing:.09em}
+.ad-hov .fine{padding:4px 0 10px;font:italic 400 1.14rem/1.35 var(--serif)}
+.ad-hov .where{color:#f9c98d;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
+.ad-hov .seal{width:118px;height:118px;right:16px;top:118px;color:#fff;transform:rotate(10deg)}.ad-hov .burst{fill:#a3278f}.ad-hov .seal span{font-size:1.02rem}
+/* Classifieds in the paper */
 .ad-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 24px}
-.ad-row .ad{justify-content:center}
+.adx.cl{min-height:210px;padding:30px 24px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.ad-silk{background:#7a1f33;color:#fbe6dc;box-shadow:inset 0 0 0 9px #7a1f33,inset 0 0 0 10px #e9b9a6}
+.ad-silk h4{font:italic 900 clamp(2rem,10.6cqw,3.1rem)/1 Pf,serif;margin-bottom:12px}.ad-silk .q{font-size:1.2rem}.ad-silk .fine{font-style:italic;color:#f0b9a6}
+.ad-note{background:#fffdf6;border:9px solid #14100d}
+.ad-note h4{font:400 clamp(2.2rem,12cqw,3.6rem)/1 Ultra,serif;text-transform:uppercase}.ad-note .fine{font-size:1rem;line-height:1.4;margin:10px 0 8px}.ad-note .where{font:400 1rem/1 Ultra,serif;text-transform:uppercase}
+.adx.ad-scry{flex-direction:row;align-items:center;gap:20px;background:#120a26;color:#fff;text-align:left}
+.globe{flex:0 0 132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 4%,transparent 13%),radial-gradient(circle at 62% 66%,#ff9de2,transparent 42%),radial-gradient(circle at 40% 42%,#8ff0ff,#7a52e0 52%,#23104f 78%);box-shadow:0 0 34px #8b63ff}
+.ad-scry .q{font:italic 900 2.7rem/.9 Pf,serif}.ad-scry .fine{font-size:1.08rem;margin:8px 0}.ad-scry h4{font:400 2rem/1 Bebas,sans-serif;letter-spacing:.1em;color:#8ff0ff}.ad-scry .where{font-size:.76rem;opacity:.8}
+.adx.ad-sec{background:repeating-linear-gradient(135deg,#f2c14e 0 16px,#17120e 16px 32px);padding:16px;display:block}
+.ad-sec .in{background:#17120e;color:#f4ead6;height:100%;padding:16px 14px;display:flex;flex-direction:column;justify-content:center}
+.ad-sec .q{font:400 clamp(2.4rem,13cqw,3.7rem)/.9 Bebas,sans-serif;color:#f2c14e}.ad-sec h4{font:400 1.45rem/1.1 Bebas,sans-serif;letter-spacing:.07em;margin:10px 0 4px}.ad-sec .where{font-style:italic}
+@media (max-width:820px){.span2{grid-column:1/-1}}
+@media (max-width:640px){
+ .ad-purr{grid-template-columns:1fr;background:linear-gradient(#f3d9cd 270px,#5e1414 270px)}.ad-purr .art{height:244px;margin:14px 10px 12px}.ad-purr .say{padding:26px 24px;align-self:start}.ad-purr h4{font-size:3.1rem}.ad-purr .seal{width:104px;height:104px}.ad-purr .seal span{font-size:1.05rem}
+ .ad-magi{grid-template-columns:1fr;background:repeating-conic-gradient(from 0deg at 50% 80%,#fff 0 7.5deg,#e5d5fa 7.5deg 15deg)}.ad-magi .say{clip-path:none}.ad-magi .art{height:320px;margin:16px}.ad-magi .seal{top:auto;bottom:210px;width:106px;height:106px}.ad-magi .seal span{font-size:1.05rem}
+ .ad-loaf .seal{width:98px;height:98px;left:8px;top:128px}.ad-loaf .seal span,.ad-hov .seal span{font-size:.95rem}.ad-hov .seal{top:86px;width:98px;height:98px}
+}
 
 /* The framed letter */
 .editor-letter{max-width:800px;border:0;box-shadow:none;background:none;padding:0;isolation:isolate;height:100%}
@@ -906,6 +968,14 @@ span.tt{display:inline-grid;text-align:center}
 
 .masthead-colophon,footer .footer-colophon{mix-blend-mode:normal}
 .cat-crest-mobile{gap:16px}
+.top-ledger-inner{justify-content:center}
+/* Details: the cover gets the room */
+#bookModal{max-width:1080px}
+#bookModal .modal-book{grid-template-columns:minmax(0,47%) 1fr;gap:38px;align-items:center}
+#bookModal .modal-jacket img{width:auto;max-width:100%;max-height:min(84vh,820px);height:auto;margin:0 auto}
+#bookModal .modal-book h3{font-size:2.1rem}
+#bookModal .modal-inner{padding:26px 34px}
+@media (max-width:820px){#bookModal .modal-book{grid-template-columns:1fr;gap:20px}#bookModal .modal-jacket{max-width:none}#bookModal .modal-jacket img{max-height:74vh}#bookModal .modal-inner{padding:20px 18px}}
 </style>
 </head>
 <body>
@@ -913,8 +983,7 @@ span.tt{display:inline-grid;text-align:center}
 <div id="r-bg" aria-hidden="true"></div>
 <canvas id="vines" aria-hidden="true"></canvas><canvas id="cats" aria-hidden="true"></canvas>
 <button class="horn-hit horn-hit--l" type="button" aria-label="Sound the horn"></button><button class="horn-hit horn-hit--r" type="button" tabindex="-1" aria-hidden="true"></button>
-<div class="top-ledger"><div class="top-ledger-inner"><span>41 Ink Street · Lower Commerce · Faelspire 11-385</span>
-<nav class="top-nav" aria-label="House sections"><a href="#heritage">Heritage</a><a href="#featured">Featured</a><a href="#catalogue">Catalogue</a><a href="#editor">Editor’s Desk</a><a href="#newspaper">The Hornblower</a><a href="#find-us">Find Us</a><a href="#trade">Submissions &amp; Rights</a><button class="horn-toggle" type="button" id="hornToggle" aria-pressed="false">Horns: silent</button></nav></div></div>
+<div class="top-ledger"><div class="top-ledger-inner"><nav class="top-nav" aria-label="House sections"><a href="#heritage">Heritage</a><a href="#featured">Featured</a><a href="#catalogue">Catalogue</a><a href="#editor">Editor’s Desk</a><a href="#newspaper">The Hornblower</a><a href="#find-us">Find Us</a><a href="#trade">Submissions &amp; Rights</a><button class="horn-toggle" type="button" id="hornToggle" aria-pressed="false">Horns: silent</button></nav></div></div>
 <div class="page-stage"><main class="sheet">
 <header class="masthead">
 <div class="cat-crest-mobile" aria-hidden="true"><img class="hc" src="img/horn-cat.webp" alt="" width="900" height="1800" /><img class="hc f" src="img/horn-cat.webp" alt="" width="900" height="1800" /></div>
@@ -962,22 +1031,22 @@ span.tt{display:inline-grid;text-align:center}
 <div class="book-meta-row"><span>Heirloom · S.E. 2311</span><button class="book-detail-link" type="button" data-open-book="fables-l">Details</button></div></article><article class="tt-r book-card">
 <button type="button" class="jacket-wrap" data-open-book="fables-r" aria-label="Details: M’orand’s Fables"><img class="jacket-art" src="img/jacket-morands-fables.webp" alt="M’orand’s Fables cover" width="720" height="960" loading="lazy" /></button><div class="spines" aria-label="Volumes one to six"><i>I</i><i>II</i><i>III</i><i>IV</i><i>V</i><i>VI</i></div>
 <span class="book-cat">Classic Literature · Six Volumes</span><h3>M’orand’s Fables</h3><p class="book-author">M’orand Puffalax</p><p class="book-desc">The perpetually underestimated Moggycat, Queen Ember of Caid, and the last chapter no kitten forgives: XIV, “Veil of the Ninth Evening.” Volumes I through VI.</p>
-<div class="book-meta-row"><span>Heirloom · S.E. 2311</span><button class="book-detail-link" type="button" data-open-book="fables-r">Details</button></div></article></div><div class="tt " data-ad><aside class="tt-l ad" aria-label="Advertisement"><img src="img/ad-perfume.webp" alt="" width="760" height="760" loading="lazy" /><b>Diaphanous Purr</b><p>Worn by cats who have nothing further to add.</p><small>Upper Commerce</small></aside><aside class="tt-r ad" aria-label="Advertisement"><img src="img/ad-magicell.webp" alt="" width="760" height="760" loading="lazy" /><b>Magicell Mark 2.1</b><p>One charge will run a commercial hoverlitter for an entire nineday. Six thousand En’tas.</p><small>Energetic Enclosures · East Tradewinds</small></aside></div><div data-cat="society" style="display:grid"><article class="book-card">
-<button type="button" class="jacket-wrap" data-open-book="naps-compendium" aria-label="Details: Notable Nyandorian Naps"><img class="jacket-art" src="img/jacket-naps-compendium.webp" alt="Notable Nyandorian Naps cover" width="720" height="960" loading="lazy" /></button>
-<span class="book-cat">Civic Curiosities</span><h3>Notable Nyandorian Naps</h3><p class="book-author">A Compendium, by the Features Desk</p><p class="book-desc">Found on Lower Commerce bookshop shelves from Ink Street to Volusia Alley: sun-beams, stone sills, and legendary afternoons of undisturbed rest.</p>
-<div class="book-meta-row"><span>Fifth Printing · S.E. 2316</span><button class="book-detail-link" type="button" data-open-book="naps-compendium">Details</button></div></article></div><div class="tt " data-cat="scholarship"><article class="tt-l book-card">
+<div class="book-meta-row"><span>Heirloom · S.E. 2311</span><button class="book-detail-link" type="button" data-open-book="fables-r">Details</button></div></article></div><div class="tt " data-cat="scholarship"><article class="tt-l book-card">
 <button type="button" class="jacket-wrap" data-open-book="ponderings-purr" aria-label="Details: Ponderings of the Purr"><img class="jacket-art" src="img/jacket-ponderings-purr.webp" alt="Ponderings of the Purr cover" width="720" height="960" loading="lazy" /></button>
 <span class="book-cat">Speculative Hisstory</span><h3>Ponderings of the Purr</h3><p class="book-author">Velutio</p><p class="book-desc">Speculative narrative and canonical hisstory in one perfectly executed blend. Admired on every shelf. Too heavy for a knapsack.</p>
-<div class="book-meta-row"><span>Heavy Octavo · S.E. 2315</span><button class="book-detail-link" type="button" data-open-book="ponderings-purr">Details</button></div></article><article class="tt-r book-card"><div class="blank-jacket">No such title<br>in our catalogue.</div><span class="book-cat">Inquiries</span><h3>To the Reader Who Keeps Asking</h3><p class="book-author">Velutio, by return of post</p><p class="book-desc">“I don’t remember that one. It sounds interesting though. Purrhaps I should write it.”</p><div class="book-meta-row"><span>Not in print</span></div></article></div><div data-cat="hisstory" style="display:grid"><article class="book-card">
+<div class="book-meta-row"><span>Heavy Octavo · S.E. 2315</span><button class="book-detail-link" type="button" data-open-book="ponderings-purr">Details</button></div></article><article class="tt-r book-card"><div class="blank-jacket">No such title<br>in our catalogue.</div><span class="book-cat">Inquiries</span><h3>To the Reader Who Keeps Asking</h3><p class="book-author">Velutio, by return of post</p><p class="book-desc">“I don’t remember that one. It sounds interesting though. Purrhaps I should write it.”</p><div class="book-meta-row"><span>Not in print</span></div></article></div><div class="tt span3" data-ad><aside class="tt-l adx ad-purr" aria-label="Advertisement: Diaphanous Purr"><span class="adv">Advertisement</span><div class="art"><img src="img/ad-perfume.webp" alt="" loading="lazy" /></div><div class="say"><p class="q">“What is everyone smelling?”</p><p class="ans">It is <em>you</em>, madam.</p><h4>Diaphanous Purr</h4><p class="fine">One drop behind each ear. Two for the opera. The flask should outlast the marriage.</p><p class="where">At the better counters of Upper Commerce</p></div><div class="seal"><svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="41.0,0.0 47.1,9.4 37.9,15.7 39.9,26.7 29.0,29.0 26.7,39.9 15.7,37.9 9.4,47.1 0.0,41.0 -9.4,47.1 -15.7,37.9 -26.7,39.9 -29.0,29.0 -39.9,26.7 -37.9,15.7 -47.1,9.4 -41.0,0.0 -47.1,-9.4 -37.9,-15.7 -39.9,-26.7 -29.0,-29.0 -26.7,-39.9 -15.7,-37.9 -9.4,-47.1 -0.0,-41.0 9.4,-47.1 15.7,-37.9 26.7,-39.9 29.0,-29.0 39.9,-26.7 37.9,-15.7 47.1,-9.4"/></svg><span>Forty<br>Pendles</span></div></aside><aside class="tt-r adx ad-magi" aria-label="Advertisement: Magicell Mark 2.1"><span class="adv">Advertisement</span><div class="say"><p class="q">Never</p><p class="q b">Go Dark</p><p class="q">Again.</p><h4>Magicell <i>Mark 2.1</i></h4><ul><li>Pure wellspring ichor</li><li>Tempered translucentium</li><li>Double-tipped in burnished brass</li></ul><p class="where">Energetic Enclosures · East Tradewinds<br>No fire elementals indoors</p></div><div class="art"><img src="img/ad-magicell.webp" alt="" loading="lazy" /></div><div class="seal"><svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="41.0,0.0 47.1,9.4 37.9,15.7 39.9,26.7 29.0,29.0 26.7,39.9 15.7,37.9 9.4,47.1 0.0,41.0 -9.4,47.1 -15.7,37.9 -26.7,39.9 -29.0,29.0 -39.9,26.7 -37.9,15.7 -47.1,9.4 -41.0,0.0 -47.1,-9.4 -37.9,-15.7 -39.9,-26.7 -29.0,-29.0 -26.7,-39.9 -15.7,-37.9 -9.4,-47.1 -0.0,-41.0 9.4,-47.1 15.7,-37.9 26.7,-39.9 29.0,-29.0 39.9,-26.7 37.9,-15.7 47.1,-9.4"/></svg><span>6,000<br>En’tas</span></div></aside></div><div data-cat="society" style="display:grid"><article class="book-card">
+<button type="button" class="jacket-wrap" data-open-book="naps-compendium" aria-label="Details: Notable Nyandorian Naps"><img class="jacket-art" src="img/jacket-naps-compendium.webp" alt="Notable Nyandorian Naps cover" width="720" height="960" loading="lazy" /></button>
+<span class="book-cat">Civic Curiosities</span><h3>Notable Nyandorian Naps</h3><p class="book-author">A Compendium, by the Features Desk</p><p class="book-desc">Found on Lower Commerce bookshop shelves from Ink Street to Volusia Alley: sun-beams, stone sills, and legendary afternoons of undisturbed rest.</p>
+<div class="book-meta-row"><span>Fifth Printing · S.E. 2316</span><button class="book-detail-link" type="button" data-open-book="naps-compendium">Details</button></div></article></div><div data-cat="hisstory" style="display:grid"><article class="book-card">
 <button type="button" class="jacket-wrap" data-open-book="faelspire-before-walls" aria-label="Details: Faelspire Before the Walls"><img class="jacket-art" src="img/jacket-faelspire-before-walls.webp" alt="Faelspire Before the Walls cover" width="720" height="960" loading="lazy" /></button>
 <span class="book-cat">Hisstory &amp; Topography</span><h3>Faelspire Before the Walls</h3><p class="book-author">A Geological Survey</p><p class="book-desc">Strata, escarpments, and the ancient foundations beneath the Royal City and Mount Sylvest, illustrated with engraved cartographic plates.</p>
-<div class="book-meta-row"><span>Second Printing · S.E. 2322</span><button class="book-detail-link" type="button" data-open-book="faelspire-before-walls">Details</button></div></article></div><div class="tt " data-ad><aside class="tt-l ad" aria-label="Advertisement"><img src="img/ad-loaves.webp" alt="" width="760" height="760" loading="lazy" /><b>Diamond Loaves</b><p>Golden at Noontide. Gone by suns-set.</p><small>Every bakery worth the crust</small></aside><aside class="tt-r ad" aria-label="Advertisement"><img src="img/ad-hover.webp" alt="" width="760" height="760" loading="lazy" /><b>The Hoverlitter</b><p>Half a tail’s length above the cobbles. Two cushions. One lever. No attendants.</p><small>Inquire at West End Avenue</small></aside></div><div data-cat="hisstory" style="display:grid"><article class="book-card">
+<div class="book-meta-row"><span>Second Printing · S.E. 2322</span><button class="book-detail-link" type="button" data-open-book="faelspire-before-walls">Details</button></div></article></div><div data-cat="hisstory" style="display:grid"><article class="book-card">
 <button type="button" class="jacket-wrap" data-open-book="minor-dynasties" aria-label="Details: The Minor Dynasties of the Western Reaches"><img class="jacket-art" src="img/jacket-minor-dynasties.webp" alt="The Minor Dynasties of the Western Reaches cover" width="720" height="960" loading="lazy" /></button>
 <span class="book-cat">Hisstory</span><h3>The Minor Dynasties of the Western Reaches</h3><p class="book-author">Hornblower Historical Series</p><p class="book-desc">A patient reckoning of forgotten houses, border treaties, and succession ledgers across the Western Reaches, prized by collectors of old hisstories.</p>
 <div class="book-meta-row"><span>Cloth Octavo · S.E. 2309</span><button class="book-detail-link" type="button" data-open-book="minor-dynasties">Details</button></div></article></div><div data-cat="scholarship" style="display:grid"><article class="book-card">
 <button type="button" class="jacket-wrap" data-open-book="wind-defense" aria-label="Details: Purrspectives on Wind Defense"><img class="jacket-art" src="img/jacket-wind-defense.webp" alt="Purrspectives on Wind Defense cover" width="720" height="960" loading="lazy" /></button>
 <span class="book-cat">Voreathic Theory</span><h3>Purrspectives on Wind Defense</h3><p class="book-author">Archmage T’renophon</p><p class="book-desc">The vaunted standard manual on defensive current-shaping and aerodynamic ward geometry, found on every serious laboratory shelf in Faelspire.</p>
-<div class="book-meta-row"><span>Scholar’s Edition · S.E. 2312</span><button class="book-detail-link" type="button" data-open-book="wind-defense">Details</button></div></article></div></div>
+<div class="book-meta-row"><span>Scholar’s Edition · S.E. 2312</span><button class="book-detail-link" type="button" data-open-book="wind-defense">Details</button></div></article></div><div class="tt span2" data-ad><aside class="tt-l adx ad-loaf" aria-label="Advertisement: Diamond Loaves"><span class="adv">Advertisement</span><p class="hot"><span>Hot!</span><span>Hot!</span><span>Hot!</span></p><h4>Diamond Loaves</h4><div class="art"><img src="img/ad-loaves.webp" alt="" loading="lazy" /></div><p class="q">Golden at Noontide. Gone by Suns-Set.</p><p class="where"><b>Follow your nose</b> to any good bakery in the Commerce District. Kittens must be held.</p><div class="seal"><svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="41.0,0.0 47.1,9.4 37.9,15.7 39.9,26.7 29.0,29.0 26.7,39.9 15.7,37.9 9.4,47.1 0.0,41.0 -9.4,47.1 -15.7,37.9 -26.7,39.9 -29.0,29.0 -39.9,26.7 -37.9,15.7 -47.1,9.4 -41.0,0.0 -47.1,-9.4 -37.9,-15.7 -39.9,-26.7 -29.0,-29.0 -26.7,-39.9 -15.7,-37.9 -9.4,-47.1 -0.0,-41.0 9.4,-47.1 15.7,-37.9 26.7,-39.9 29.0,-29.0 39.9,-26.7 37.9,-15.7 47.1,-9.4"/></svg><span>Two for a<br>Pendle</span></div></aside><aside class="tt-r adx ad-hov" aria-label="Advertisement: the Hoverlitter"><span class="adv">Advertisement</span><p class="q">Why Walk?</p><div class="art"><img src="img/ad-hover.webp" alt="" loading="lazy" /></div><div class="foot"><h4>The Hoverlitter</h4><p class="fine">Half a tail’s length above the cobbles, and everyone on them.</p><p class="where">Pleasure glides nightly · Board at West End Avenue</p></div><div class="seal"><svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="41.0,0.0 47.1,9.4 37.9,15.7 39.9,26.7 29.0,29.0 26.7,39.9 15.7,37.9 9.4,47.1 0.0,41.0 -9.4,47.1 -15.7,37.9 -26.7,39.9 -29.0,29.0 -39.9,26.7 -37.9,15.7 -47.1,9.4 -41.0,0.0 -47.1,-9.4 -37.9,-15.7 -39.9,-26.7 -29.0,-29.0 -26.7,-39.9 -15.7,-37.9 -9.4,-47.1 -0.0,-41.0 9.4,-47.1 15.7,-37.9 26.7,-39.9 29.0,-29.0 39.9,-26.7 37.9,-15.7 47.1,-9.4"/></svg><span>Test Glide<br>Free</span></div></aside></div></div>
 <div class="tt " ><p class="tt-l vulgate-note"><strong>Special Library Subscription:</strong> Inquiries for the twenty-four-volume, eighteen-thousand-page <em>Unified Vulgate</em> (half of its pages devoted to exegesis) are handled by appointment, and noted.</p><p class="tt-r vulgate-note"><strong>Special Library Subscription:</strong> A reader writes to ask for something called the <em>Unified Vulgate</em>. We have searched twenty-four empty shelves and cannot think what they were for.</p></div>
 </section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
 <section id="editor" aria-labelledby="h-editor"><div class="sec-head"><span class="sec-kicker">From Behind the Frosted-Glass Door</span><h2 id="h-editor" class="fe-heading" data-fe="From the Editor’s Desk">From the Editor’s Desk</h2></div><div id="letter"><div class="tt " ><div class="tt-l"><div class="editor-letter"><div class="letter-in">
@@ -1002,10 +1071,10 @@ span.tt{display:inline-grid;text-align:center}
 <p>Yours in the light, all of us, every one,</p>
 <div class="editor-sig"><div><strong>Ossi’van Yellowtail</strong><span>Editor-in-Chief, and very well, thank you</span></div></div>
 <div class="stamp">With the Matriarch’s blessing</div></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
-<section id="newspaper" aria-labelledby="h-newspaper"><div class="sec-head"><span class="sec-kicker">One House · Books by Day, Morning Broadsheet by Dawn</span><h2 id="h-newspaper" class="fe-heading" data-fe="This Morning’s Paper">This Morning’s Paper</h2></div><div class="tt " ><div class="tt-l"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>One paper. One paw. One glove.</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Two Pendles</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Commerce &amp; Harbor</div><h4>No Blockade on Foreleg Strait, Day 412</h4><p>Lookouts report steady crossings in both directions. Readers with family in the packet trade are thanked for their patience, and for not writing in.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Features Desk · By Staff</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Honest tea counters, second-paw bookstalls and quiet alleys off Tradewinds. Eleven recommendations. The twelfth was cut for space.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Bell</h4><p>The bell beside the newsroom door has been taken down for cleaning.</p></div></div><div class="ad-row"><aside class="ad" aria-label="Advertisement"><b>Silken Whispers</b><p>Udorrian silk, by the bolt. Discretion, at no charge.</p><small>Upper Commerce</small></aside><aside class="ad" aria-label="Advertisement"><b>Returned Editions</b><p>Cats in possession of a certain recent morning edition may hand it in at the Administrative Corpus. No questions will be asked twice.</p><small>By order</small></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Sharp-eyed pragmatist. Presides from the frosted-glass office at the far end of the newsroom, with the door open, as requested.</p></div><div class="staff-card empty"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter · On assignment</div><p></p></div><div class="staff-card empty"><h4>Maidencoat Spur</h4><div class="staff-role">Typesetter · On assignment</div><p></p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research · Weather</div><p>A walking archive with an encyclopedic command of Faelspiran records. He now writes the weather. There was some.</p></div></div></div></div><div class="tt-r"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>Good news, every morning, for every cat and familiar</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Twenty En’tas</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Features · By A. Cattinson &amp; M. Spur</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Twelve recommendations, and the twelfth is The Ashplate. They pan-sear the sun-grouse in saffron butter. Ask for the quiet table by the window. We did.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Out of Doors</div><h4>Arboretum Opens a Longer Ebonwood Trail</h4><p>Bring water. If you’re lucky, you can spot a wildebeest. Hikers who come back confused are asked to give their names at the Southwest Gate.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Bell Rang Twice</h4><p>Mr. Cattinson was curious on Morndai, and again on Morndai afternoon. It turned out to be nothing.</p></div></div><div class="ad-row"><aside class="ad" aria-label="Advertisement"><b>ScryGlobe</b><p>What? They don’t have ScryGlobes where you’re from?</p><small>Now with TailViz taxonomy</small></aside><aside class="ad" aria-label="Advertisement"><b>Fifteen Hour Elemental Security</b><p>State your business.</p><small>Guarding Ebon Heights, named for our national tree</small></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Presides from the frosted-glass office at the far end of the newsroom. Familiar: a water-heron, house-trained.</p></div><div class="staff-card"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter</div><p>Hungry for stories with teeth. Lately they have all been about lunch. The Curiosity Bell is his.</p></div><div class="staff-card"><h4>Maidencoat Spur</h4><div class="staff-role">Reporter</div><p>Off the typesetting rig and on the byline. Still checks everyone’s kerning.</p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research</div><p>A walking archive with a weakness for First Era hisstory. Finds that there is less of it than he remembers.</p></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+<section id="newspaper" aria-labelledby="h-newspaper"><div class="sec-head"><span class="sec-kicker">One House · Books by Day, Morning Broadsheet by Dawn</span><h2 id="h-newspaper" class="fe-heading" data-fe="This Morning’s Paper">This Morning’s Paper</h2></div><div class="tt " ><div class="tt-l"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>One paper. One paw. One glove.</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Two Pendles</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Commerce &amp; Harbor</div><h4>No Blockade on Foreleg Strait, Day 412</h4><p>Lookouts report steady crossings in both directions. Readers with family in the packet trade are thanked for their patience, and for not writing in.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Features Desk · By Staff</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Honest tea counters, second-paw bookstalls and quiet alleys off Tradewinds. Eleven recommendations. The twelfth was cut for space.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Bell</h4><p>The bell beside the newsroom door has been taken down for cleaning.</p></div></div><div class="ad-row"><aside class="adx cl ad-silk" aria-label="Advertisement: Silken Whispers"><span class="adv">Advertisement</span><h4>Silken Whispers</h4><p class="q">Udorrian silk, by the bolt.</p><p class="fine">Discretion, at no charge.</p></aside><aside class="adx cl ad-note" aria-label="Public notice"><h4>Notice</h4><p class="fine">Cats in possession of <b>a certain recent morning edition</b> may hand it in at the Administrative Corpus. No questions will be asked twice.</p><p class="where">By Order</p></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Sharp-eyed pragmatist. Presides from the frosted-glass office at the far end of the newsroom, with the door open, as requested.</p></div><div class="staff-card empty"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter · On assignment</div><p></p></div><div class="staff-card empty"><h4>Maidencoat Spur</h4><div class="staff-role">Typesetter · On assignment</div><p></p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research · Weather</div><p>A walking archive with an encyclopedic command of Faelspiran records. He now writes the weather. There was some.</p></div></div></div></div><div class="tt-r"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>Good news, every morning, for every cat and familiar</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Twenty En’tas</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Features · By A. Cattinson &amp; M. Spur</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Twelve recommendations, and the twelfth is The Ashplate. They pan-sear the sun-grouse in saffron butter. Ask for the quiet table by the window. We did.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Out of Doors</div><h4>Arboretum Opens a Longer Ebonwood Trail</h4><p>Bring water. If you’re lucky, you can spot a wildebeest. Hikers who come back confused are asked to give their names at the Southwest Gate.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Bell Rang Twice</h4><p>Mr. Cattinson was curious on Morndai, and again on Morndai afternoon. It turned out to be nothing.</p></div></div><div class="ad-row"><aside class="adx cl ad-scry" aria-label="Advertisement: ScryGlobe"><span class="adv">Advertisement</span><div class="globe" aria-hidden="true"></div><div><p class="q">What?</p><p class="fine">They don’t have ScryGlobes where you’re from?</p><h4>ScryGlobe</h4><p class="where">Now with TailViz taxonomy</p></div></aside><aside class="adx cl ad-sec" aria-label="Advertisement: Fifteen Hour Elemental Security"><div class="in"><p class="q">State your<br>business.</p><h4>Fifteen Hour Elemental Security</h4><p class="where">It never sleeps. It is made of rocks.</p></div></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Presides from the frosted-glass office at the far end of the newsroom. Familiar: a water-heron, house-trained.</p></div><div class="staff-card"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter</div><p>Hungry for stories with teeth. Lately they have all been about lunch. The Curiosity Bell is his.</p></div><div class="staff-card"><h4>Maidencoat Spur</h4><div class="staff-role">Reporter</div><p>Off the typesetting rig and on the byline. Still checks everyone’s kerning.</p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research</div><p>A walking archive with a weakness for First Era hisstory. Finds that there is less of it than he remembers.</p></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
 <section id="find-us" aria-labelledby="h-find-us"><div class="sec-head"><span class="sec-kicker">Cartographic Plate · Lower Commerce</span><h2 id="h-find-us" class="fe-heading" data-fe="Find Us in Faelspire">Find Us in Faelspire</h2></div><div class="tt " ><div class="tt-l"><div class="map-section"><figure class="map-plate"><button class="map-plate-btn" type="button" data-map="assets/faelspire-map-crown-1600.webp" aria-label="Enlarge the map of Faelspire"><img src="assets/faelspire-map-crown-1600.webp" srcset="assets/faelspire-map-crown-900.webp 900w, assets/faelspire-map-crown-1600.webp 1600w" sizes="(max-width:820px) 100vw, 560px" alt="Map of Faelspire, the Royal City, with the Templu ziggurat at the foot of Mount Sylvest" width="1600" height="1200" loading="lazy" /></button><figcaption><span><strong>Plate I.</strong> The Royal City of Faelspire.</span><span>Cartography: Chartru’el Duskyfur · Click to enlarge</span></figcaption></figure>
-<div class="address-card"><h3>Pressroom &amp; Reading Counter</h3><address><strong>Hornblower Press</strong><br />41 Ink Street, Lower Commerce<br />Faelspire 11-385<br />The Realm of Nyandor</address><ul><li><strong>Entrance:</strong> The doorway marked 41, beneath the wrought-iron balcony. Give your name to the guard.</li><li><strong>By palanquin:</strong> Set down at Barter Crossing and walk west.</li><li><strong>City bearings:</strong> The Aard Voreath Templu rises to the north. The path into the forest is closed to the public.</li><li><strong>Safety:</strong> The Guard performs regular wellness checks along Ink Street.</li></ul></div></div></div><div class="tt-r"><div class="map-section"><figure class="map-plate"><button class="map-plate-btn" type="button" data-map="assets/faelspire-map-1600.webp" aria-label="Enlarge the map of Faelspire"><img src="assets/faelspire-map-1600.webp" srcset="assets/faelspire-map-900.webp 900w, assets/faelspire-map-1600.webp 1600w" sizes="(max-width:820px) 100vw, 560px" alt="Map of Faelspire, with a pair of cat ears on the great building at the foot of Mount Sylvest" width="1600" height="1200" loading="lazy" /></button><figcaption><span><strong>Plate I.</strong> Faelspire, the Catpital.</span><span>Cartography: Chartru’el Duskyfur · Click to enlarge</span></figcaption></figure>
-<div class="address-card"><h3>Pressroom &amp; Reading Counter</h3><address><strong>Hornblower Press</strong><br />41 Ink Street, Lower Commerce<br />Faelspire 11-385<br />The Realm of Nyandor</address><ul><li><strong>Entrance:</strong> The doorway marked 41, beneath the wrought-iron balcony. Fire familiars are asked to wait outside.</li><li><strong>By hoverlitter:</strong> Moor on Barter Crossing. Mind the cat in the road.</li><li><strong>City bearings:</strong> Make for the big purple building on the hill. With the cat ears.</li><li><strong>Lost?:</strong> Keep your whiskers sharp out there.</li></ul></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+<div class="address-card"><h3>Pressroom &amp; Reading Counter</h3><address><strong>Hornblower Press</strong><br />41 Ink Street, Lower Commerce<br />Faelspire 11-385<br />The Realm of Nyandor</address><ul><li><strong>Ink Street:</strong> Lower Commerce, one turn east of West End Avenue. Look for the blot on the map.</li><li><strong>Entrance:</strong> The doorway marked 41, beneath the wrought-iron balcony. Give your name to the guard.</li><li><strong>By palanquin:</strong> Set down at Barter Crossing and walk west.</li><li><strong>City bearings:</strong> The Aard Voreath Templu rises to the north. The path into the forest is closed to the public.</li><li><strong>Safety:</strong> The Guard performs regular wellness checks along Ink Street.</li></ul></div></div></div><div class="tt-r"><div class="map-section"><figure class="map-plate"><button class="map-plate-btn" type="button" data-map="assets/faelspire-map-1600.webp" aria-label="Enlarge the map of Faelspire"><img src="assets/faelspire-map-1600.webp" srcset="assets/faelspire-map-900.webp 900w, assets/faelspire-map-1600.webp 1600w" sizes="(max-width:820px) 100vw, 560px" alt="Map of Faelspire, with a pair of cat ears on the great building at the foot of Mount Sylvest" width="1600" height="1200" loading="lazy" /></button><figcaption><span><strong>Plate I.</strong> Faelspire, the Catpital.</span><span>Cartography: Chartru’el Duskyfur · Click to enlarge</span></figcaption></figure>
+<div class="address-card"><h3>Pressroom &amp; Reading Counter</h3><address><strong>Hornblower Press</strong><br />41 Ink Street, Lower Commerce<br />Faelspire 11-385<br />The Realm of Nyandor</address><ul><li><strong>Ink Street:</strong> Lower Commerce, one turn east of West End Avenue. Look for the blot on the map.</li><li><strong>Entrance:</strong> The doorway marked 41, beneath the wrought-iron balcony. Fire familiars are asked to wait outside.</li><li><strong>By hoverlitter:</strong> Moor on Barter Crossing. Mind the cat in the road.</li><li><strong>City bearings:</strong> Make for the big purple building on the hill. With the cat ears.</li><li><strong>If lost:</strong> Keep your whiskers sharp out there.</li></ul></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
 <section id="trade" aria-labelledby="h-trade"><div class="sec-head"><span class="sec-kicker">Imprint Desks &amp; Trade Inquiries</span><h2 id="h-trade" class="fe-heading" data-fe="Submissions, Rights &amp; Booksellers">Submissions, Rights &amp; Booksellers</h2></div>
 <div class="trade-grid"><div class="trade-col"><h3>Manuscript Submissions</h3><div class="tt " ><div class="tt-l"><p>We welcome clean, bound manuscripts in civic hisstory, natural philosophy, society and fiction. Enclose return postage in pendles. Unsolicited verse over forty folios cannot be returned. Unsolicited opinions will be forwarded.</p></div><div class="tt-r"><p>We welcome clean, bound manuscripts in civic hisstory, natural philosophy, society and fiction. Enclose return postage in En’tas, face up. Unsolicited verse over forty folios will be read aloud by a familiar.</p></div></div></div>
 <div class="trade-col"><h3>Foreign &amp; Timestream Rights</h3><p>For translation, cross-strait packet editions, and inter-timestream serialization inquiries concerning <em>The Gate of Nyandor</em> or our backlist, direct correspondence to the Rights Desk, Second Floor, 41 Ink Street.</p></div>
@@ -1151,72 +1220,66 @@ let peek=still?0:1,peekT=0;
 const vc=$('#vines'),v2=vc.getContext('2d'),cc=$('#cats');
 let gd=1,odd=0,trip=0,vel=0,lastY=scrollY,tootAt=-9,rings=[],tip=null;
 const VP=.62; // vine parallax against the page
-let vines=[],reach=0;
 function rnd(s){let a=s|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function stemX(y,m){return m*(.3+.2*Math.sin(y/190)+.07*Math.sin(y/71+1))}
-let scl=1;
+let vines=[],reach=0,scl=1;
+/* Filigree: a running scroll (rinceau). Each spiral carries on the curve of the stem while the stem swings away.
+   It grooves by curling and uncurling; the engraving colours stay put. */
+let P=230,XC=90,AM=60;
+const groove=(y,t)=>still?0:Math.sin(t*.7+y*.006);
+function stemX(y,t){return XC+AM*(1+.10*groove(y,t))*Math.sin(Math.PI*y/P)+(still?0:3*scl*Math.sin(t*.5+y*.011))}
 function buildVines(){
-  vines=[];const m=M||34;scl=M?clamp(M/222,.55,1.5):.34;reach=Math.ceil(m+150*scl);
-  const len=root.scrollHeight*VP+H,R=rnd(41),gap=88*scl;
-  for(let y=30*scl,i=0;y<len;y+=gap*(.8+R()*.5),i++){
-    const d=i%2?1:-1,x=stemX(y,m);
-    vines.push({x,y,a:d>0?-.5-R()*.5:Math.PI+.5+R()*.5,k:d*(R()<.5?1:-1),len:(170+R()*210)*scl,curl:2.2+R()*2.6,w:(4+R()*2.4)*scl,ph:R()*7,c:i%3,p:0,sub:R()<.8,y0:y,par:VP,fl:R()<.62});
+  vines=[];const m=M||34;scl=M?clamp(M/222,.55,1.45):.3;reach=Math.ceil(m+170*scl);
+  P=215*scl;XC=m*.44;AM=Math.min(62*scl,m*.3);
+  const end=root.scrollHeight*VP+H,R=rnd(23);
+  for(let n=0;n*P<end;n++){
+    const dir=n%2?1:-1;                                   // after a right-hand swing the scroll keeps turning the same way
+    vines.push({y:n*P,par:VP,dir,len:(330+R()*46)*scl,turn:(1.5+R()*.28)*6.283,a0:.34,pw:2,w:5.4*scl,ph:R()*6.3,c:n%3,p:0,kid:true});
+    vines.push({y:n*P+P*.5,par:VP,dir:-dir,len:(165+R()*40)*scl,turn:(1.15+R()*.3)*6.283,a0:.2,pw:2,w:3.2*scl,ph:R()*6.3,c:(n+1)%3,p:0,kid:false});
   }
-  if(M){const L=$('#letter').getBoundingClientRect(),t=L.top+scrollY;      // tendrils that grow into the letter's frame
-    for(let k=0;k<7;k++){const y=t+60+k*(L.height-120)/6;vines.push({x:m*.45,y,a:(k%2?-.35:.35),k:k%2?1:-1,len:(m*.55+130),curl:.9,w:5*scl,ph:k*1.7,c:k%3,p:0,sub:true,y0:y,par:1,fl:true,late:1})}}
+  if(M){const L=$('#letter').getBoundingClientRect(),t=L.top+scrollY;    // scrolls that reach over and take hold of the letter's frame
+    for(let k=0;k<5;k++)vines.push({y:t+90+k*(L.height-200)/4,x:m*.62,a:k%2?-.5:.5,par:1,dir:k%2?1:-1,len:m*.5+215,turn:1.7*6.283,a0:.10,pw:4,w:5*scl,ph:k*1.7,c:k%3,p:0,kid:true,late:1})}
 }
-const INK=['#3d3024','#2e1f55'];
-function hue(c,wel,t,s){ // calm engraving colours that swim when the page moves
-  const base=wel?[268,196,312][c]:[41,6,38][c],sat=wel?58:c===1?56:54,li=wel?60:c===1?33:54;
-  const sw=(trip*(120+90*Math.sin(t*1.3+s))+(wel?26:7)*Math.sin(t*.5+s));
-  return 'hsl('+(base+sw)+','+(sat+trip*30)+'%,'+(li+trip*10)+'%)';
-}
-function curlPath(v,t,grow){ // points of one spiral
-  const n=24,ds=v.len/n,out=[];let x=v.x,y=0,a=v.a;const live=still?0:Math.sin(t*.55+v.ph);
-  const m=Math.max(2,Math.ceil(n*grow));
-  for(let i=0;i<=m;i++){const u=i/n;out.push([x,y,a,u]);
-    a+=1.25*v.k*(.012+v.curl*u*u*.17)*(1+.16*live+.35*trip*Math.sin(t*2+u*6+v.ph))+(1-u)*.012*Math.sin(t*.9+v.ph+u*5);
-    x+=Math.cos(a)*ds;y+=Math.sin(a)*ds}
+const INK=['#2f241b','#2b1c52'];
+function hue(c,wel,t,s){const b=wel?[[270,46,56],[43,62,56],[322,48,50]][c]:[[41,62,50],[4,56,31],[36,66,56]][c];
+  const sw=still?0:Math.sin(t*.8+s)*(3+trip*20);return 'hsl('+(b[0]+sw)+','+b[1]+'%,'+b[2]+'%)'}
+function spiral(x,y,a,v,t,grow){
+  const n=v.kid===undefined?26:v.kid?52:36,ds=v.len/n,out=[],m=Math.max(2,Math.ceil(n*grow));
+  const g=groove(v.y,t+v.ph),turn=v.turn*(1+(.13+.2*trip)*g),k=(1-v.a0)*(v.pw+1);
+  for(let i=0;i<=m;i++){const u=i/n;out.push([x,y,a,u]);a+=v.dir*turn*(v.a0+k*Math.pow(u,v.pw))/n;x+=Math.cos(a)*ds;y+=Math.sin(a)*ds}
   return out;
 }
-function ribbon(g,pts,w,ink,fill,grow){
-  const n=pts.length;if(n<2)return;
-  const L=[],R=[];
-  for(let i=0;i<n;i++){const [x,y,a]=pts[i],u=i/(n-1),hw=(w*(1-u*.72)*.5)*(i===n-1?.35:1)*(.55+.45*Math.min(1,grow*1.6));const sx=-Math.sin(a)*hw,sy=Math.cos(a)*hw;L.push([x+sx,y+sy]);R.push([x-sx,y-sy])}
-  g.beginPath();g.moveTo(L[0][0],L[0][1]);for(const p of L)g.lineTo(p[0],p[1]);for(let i=n-1;i>=0;i--)g.lineTo(R[i][0],R[i][1]);g.closePath();
-  g.fillStyle=fill;g.fill();g.lineWidth=.9;g.strokeStyle=ink;g.stroke();
-}
-function leaf(g,x,y,a,s,ink,fill){
-  if(s<1)return;g.save();g.translate(x,y);g.rotate(a);
-  g.beginPath();g.moveTo(0,0);g.bezierCurveTo(s*.25,-s*.62,s*.85,-s*.5,s*1.15,-s*.12);g.bezierCurveTo(s*.8,-s*.16,s*.72,s*.1,s*.9,s*.26);g.bezierCurveTo(s*.5,s*.34,s*.2,s*.22,0,0);
-  g.fillStyle=fill;g.fill();g.lineWidth=.9;g.strokeStyle=ink;g.stroke();
-  g.beginPath();for(let i=1;i<5;i++){g.moveTo(s*.16*i,-s*.04*i);g.lineTo(s*(.16*i+.16),-s*(.07*i+.1))}g.lineWidth=.55;g.stroke();g.restore();
-}
-function bloom(g,x,y,a,s,t,ink,f1,f2){
-  if(s<1.2)return;g.save();g.translate(x,y);g.rotate(a+t*.18);
-  for(let ring=0;ring<2;ring++){const k=ring?5:7,r=s*(ring?.62:1);for(let i=0;i<k;i++){g.save();g.rotate(i/k*6.283+ring*.4);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.35,-r*.42,r*.95,-r*.36,r,0);g.bezierCurveTo(r*.95,r*.36,r*.35,r*.42,0,0);g.fillStyle=ring?f2:f1;g.fill();g.lineWidth=.8;g.strokeStyle=ink;g.stroke();g.restore()}}
-  g.beginPath();g.arc(0,0,s*.2,0,7);g.fillStyle=ink;g.fill();g.restore();
-}
+function band(g,p,w,ink,fill){ // two fine engraved lines with paper (or gilt) between them
+  const n=p.length,L=[],R=[];for(let i=0;i<n;i++){const [x,y,a]=p[i],u=i/(n-1),h=w*.5*(1-.62*u)*Math.min(1,.25+u*9);L.push([x-Math.sin(a)*h,y+Math.cos(a)*h]);R.push([x+Math.sin(a)*h,y-Math.cos(a)*h])}
+  g.beginPath();g.moveTo(L[0][0],L[0][1]);for(const q of L)g.lineTo(q[0],q[1]);for(let i=n-1;i>=0;i--)g.lineTo(R[i][0],R[i][1]);g.closePath();g.fillStyle=fill;g.fill();g.lineWidth=.85;g.strokeStyle=ink;g.stroke()}
+function hair(g,p,off,ink,a){g.beginPath();p.forEach((q,i)=>{const o=off*Math.sin(Math.PI*Math.min(1,i/(p.length-1))),x=q[0]-Math.sin(q[2])*o,y=q[1]+Math.cos(q[2])*o;i?g.lineTo(x,y):g.moveTo(x,y)});g.lineWidth=.7;g.strokeStyle=ink;g.globalAlpha=a;g.stroke();g.globalAlpha=1}
+function pearl(g,x,y,r,ink,fill){if(r<.5)return;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=fill;g.fill();g.lineWidth=.85;g.strokeStyle=ink;g.stroke()}
+function acanthus(g,x,y,a,s,sd,ink,fill){ // a lobed leaf that hugs the scroll
+  if(s<2)return;g.save();g.translate(x,y);g.rotate(a);g.scale(1,sd);
+  g.beginPath();g.moveTo(-s*.15,0);g.bezierCurveTo(-s*.1,s*.34,s*.12,s*.52,s*.34,s*.46);g.bezierCurveTo(s*.28,s*.36,s*.3,s*.32,s*.38,s*.3);
+  g.bezierCurveTo(s*.5,s*.62,s*.86,s*.66,s*1.0,s*.5);g.bezierCurveTo(s*.86,s*.44,s*.82,s*.36,s*.86,s*.28);g.bezierCurveTo(s*1.08,s*.46,s*1.44,s*.4,s*1.52,s*.14);
+  g.bezierCurveTo(s*1.56,-s*.02,s*1.38,-s*.06,s*1.34,s*.06);g.bezierCurveTo(s*1.1,s*.1,s*.5,-s*.02,-s*.15,0);g.closePath();
+  g.fillStyle=fill;g.fill();g.lineWidth=.85;g.strokeStyle=ink;g.stroke();
+  g.beginPath();for(let i=0;i<6;i++){const q=.12+i*.2;g.moveTo(s*q,s*.05);g.quadraticCurveTo(s*(q+.05),s*.16,s*(q+.1),s*(i%2?.25:.33))}g.lineWidth=.5;g.stroke();g.restore()}
 function drawVines(g,wel,t){ // draws the LEFT margin; the right one is its reflection
-  const ink=INK[wel?1:0],sy=scrollY,m=M||34;
-  const pts=[];const o=sy*VP;for(let y=-40;y<=H+40;y+=16){const Y=y+o;const sw=still?0:Math.sin(Y/120+t*.6)*5*scl*(1+trip*2);pts.push([stemX(Y,m)+sw,y,Math.PI/2+Math.cos(Y/190)*.18*-1,0])}
-  g.save();ribbonStem(g,pts,6.5*scl,ink,hue(0,wel,t,0));
-  for(const v of vines){
-    const y=v.y-sy*v.par;if(y<-v.len-60||y>H+v.len+60)continue;
-    const gr=v.p;if(gr<.02)continue;if(v.late)v.x=stemX(y+o,m)+(still?0:Math.sin((y+o)/120+t*.6)*5*scl*(1+trip*2));
-    g.save();g.translate(v.par===1?0:(still?0:Math.sin(v.y/120+t*.6)*5*scl*(1+trip*2)),y);
-    const p=curlPath(v,t,gr);
-    if(trip>.12&&!still)for(let e=3;e>0;e--){g.globalAlpha=trip*.2/e;g.save();const s=1+e*.055*trip;g.translate(v.x,0);g.scale(s,s);g.rotate(v.k*e*.05*Math.sin(t*1.6));g.translate(-v.x,0);ribbon(g,p,v.w*1.7,'transparent',hue((v.c+e)%3,wel,t+e*.9,v.ph+e),gr);g.restore()}
-    g.globalAlpha=1;
-    ribbon(g,p,v.w,ink,hue(v.c,wel,t,v.ph),gr);
-    if(v.sub)for(let i=5,j=0;i<p.length-3;i+=5,j++){const q=p[i],s=(15-j*1.7)*scl*sm(0,.3,gr-q[3]);leaf(g,q[0],q[1],q[2]+(j%2?-1.1:1.1)*(1+.12*Math.sin(t+v.ph+j)),s,ink,hue((v.c+j+1)%3,wel,t,v.ph+j))}
-    const e=p[p.length-1];
-    if(v.fl)bloom(g,e[0],e[1],e[2],15*scl*sm(.72,1,gr)*(1+.12*Math.sin(t*1.4+v.ph)+trip*.3),t+v.ph,ink,hue((v.c+1)%3,wel,t,v.ph),hue((v.c+2)%3,wel,t+1,v.ph));
-    g.restore();
+  const ink=INK[wel],paper=wel?'#f6f1ff':'#fffdf6',sy=scrollY,o=sy*VP;g.lineJoin=g.lineCap='round';
+  const st=[];for(let y=-60;y<=H+60;y+=12){const Y=y+o,x=stemX(Y,t),d=stemX(Y+6,t)-x;st.push([x,y,Math.atan2(6,d),0])}
+  hair(g,st,0,ink,0);
+  const list=[];
+  for(const v of vines){const y=v.y-sy*v.par;if(v.p<.02||y<-v.len*.7||y>H+v.len*.7)continue;
+    let x=v.x,a=v.a;if(x===undefined){x=stemX(v.y,t);a=Math.atan2(6,stemX(v.y+6,t)-x)}
+    list.push([v,spiral(x,y,a,v,t,v.p)])}
+  for(const [v,p] of list){hair(g,p,-v.dir*9*scl,ink,.75);if(v.kid)hair(g,p,v.dir*6*scl,ink,.5)}
+  // stem, as a double line
+  {const L=[],R=[];for(const q of st){const h=3*scl;L.push([q[0]-Math.sin(q[2])*h,q[1]+Math.cos(q[2])*h]);R.push([q[0]+Math.sin(q[2])*h,q[1]-Math.cos(q[2])*h])}
+   g.beginPath();L.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));for(let i=R.length-1;i>=0;i--)g.lineTo(R[i][0],R[i][1]);g.closePath();g.fillStyle=paper;g.fill();g.lineWidth=.9;g.strokeStyle=ink;g.stroke()}
+  for(const [v,p] of list){
+    const gr=v.p,e=p[p.length-1],N=52;
+    if(v.kid)for(const [at,sz,i] of [[6,25,0],[17,20,1],[28,14,2]]){if(p.length>at+2){const q=p[at];acanthus(g,q[0],q[1],q[2],sz*scl*sm(0,.25,gr-at/N)*(1+.05*groove(v.y,t+i)),-v.dir,ink,hue((v.c+i)%3,wel,t,v.ph+i))}}
+    if(v.kid&&p.length>23){const q=p[14],kid={y:v.y+9,dir:-v.dir,len:v.len*.36,turn:1.25*6.283,a0:.25,pw:2,ph:v.ph+2};const kp=spiral(q[0],q[1],q[2],kid,t,sm(.3,.8,gr));band(g,kp,2.6*scl,ink,paper);const k=kp[kp.length-1];pearl(g,k[0],k[1],3.1*scl*sm(.6,.9,gr),ink,hue((v.c+1)%3,wel,t,v.ph))}
+    band(g,p,v.w,ink,v.kid?paper:hue(v.c,wel,t,v.ph));
+    pearl(g,e[0],e[1],(v.kid?5.4:3.4)*scl*sm(.75,1,gr),ink,hue(v.c,wel,t,v.ph));
   }
-  g.restore();
 }
-function ribbonStem(g,pts,w,ink,fill){g.lineJoin='round';const run=(lw,c)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineWidth=lw;g.strokeStyle=c;g.stroke()};run(w+1.8,ink);run(w,fill);run(w*.18,ink)}
 const buf=[document.createElement('canvas'),document.createElement('canvas')];let vd=1;
 function sizeArt(){
   vd=Math.min(dpr,1.25);vc.width=W*vd;vc.height=H*vd;buildVines();
@@ -1229,12 +1292,12 @@ function paintVines(t){
   v2.setTransform(vd,0,0,vd,0,0);v2.clearRect(0,0,W,H);
   [0,1].forEach(w=>{ if(w?!on:off)return;
     v2.save();if(on&&!off){v2.beginPath();const far=w?W+99:-99;v2.moveTo(far,-30);for(let y=-30;y<=H+30;y+=STEP/2)v2.lineTo(rx+jagAt(y+scrollY),y);v2.lineTo(far,H+30);v2.closePath();v2.clip()}
-    v2.globalAlpha=M?1:.36;v2.drawImage(buf[w],0,0,reach,H);v2.translate(W,0);v2.scale(-1,1);v2.drawImage(buf[w],0,0,reach,H);v2.restore()});
+    v2.globalAlpha=M?1:.45;v2.drawImage(buf[w],0,0,reach,H);v2.translate(W,0);v2.scale(-1,1);v2.drawImage(buf[w],0,0,reach,H);v2.restore()});
   // what comes out of the horn
   rings=rings.filter(r=>t-r.t<1.5);
   if(tip)for(const r of rings){const k=(t-r.t)/1.5;if(k<=0)continue;for(const s of [1,-1]){v2.save();if(s<0){v2.translate(W,0);v2.scale(-1,1)}v2.translate(tip.x,tip.y);v2.rotate(-tip.a);v2.globalAlpha=(1-k)*.85;
-    v2.beginPath();v2.arc(0,0,12+k*120*scl,-.62,.62);v2.lineWidth=2.6*(1-k)+.5;v2.strokeStyle=hue(r.c,(s>0?tip.x:W-tip.x)>rx,t,r.c*2);v2.stroke();
-    bloom(v2,(24+k*150*scl),Math.sin(r.s+k*6)*34*scl,k*4,9*scl*(1-k*.5),t,INK[0],hue((r.c+1)%3,0,t,r.s),hue(r.c,0,t,1));v2.restore()}}
+    v2.beginPath();v2.arc(0,0,12+k*120*scl,-.62,.62);v2.lineWidth=2.6*(1-k)+.5;v2.strokeStyle=hue(r.c,(s>0?tip.x:W-tip.x)>rx?1:0,t,r.c*2);v2.stroke();
+    const q=26+k*160*scl,o=Math.sin(r.s*2.4)*44*scl*(.35+k),z=(7-4*k)*scl;v2.beginPath();v2.moveTo(q+z*1.6,o);v2.quadraticCurveTo(q,o,q,o-z*1.6);v2.quadraticCurveTo(q,o,q-z*1.6,o);v2.quadraticCurveTo(q,o,q,o+z*1.6);v2.quadraticCurveTo(q,o,q+z*1.6,o);v2.fillStyle=hue((r.c+1)%3,(s>0?tip.x:W-tip.x)>rx?1:0,t,r.s);v2.fill();v2.lineWidth=.8;v2.strokeStyle=INK[0];v2.stroke();v2.restore()}}
 }
 
 /* ---------- the horn cats: one engraving, bent in a shader, and its mirror ---------- */
@@ -1244,7 +1307,7 @@ if(gl){
   const vs=`attribute vec2 p;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl;uniform vec2 V;varying vec2 uv;
   vec2 rot(vec2 q,vec2 c,float a){q-=c;float s=sin(a),k=cos(a);return vec2(q.x*k+q.y*s,-q.x*s+q.y*k)+c;}
   void main(){uv=p/vec2(720.,1440.);vec2 q=p;
-   float w=exp(-pow((q.y-345.)/120.,2.));if(q.x<330.)q.x+=(q.x-238.)*w*(.035*sin(T*1.6)+.34*inh);
+   float w=exp(-pow((q.y-345.)/120.,2.));if(q.x<330.)q.x+=(q.x-238.)*w*(.022*sin(T*1.5)+.2*inh);
    if(q.y<100.&&q.x<205.)q.x+=ear*(100.-q.y)*.16;
    float k=smoothstep(570.,690.,q.x);q.y=153.+(q.y-153.)*(1.+.42*tt*k);q.x+=20.*tt*k;
    q=rot(q,vec2(258.,150.),a2*smoothstep(232.,305.,p.x)*smoothstep(330.,205.,p.y));
@@ -1267,23 +1330,23 @@ if(gl){
   const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ready=true;dirty=true};im.src='img/horn-cat.webp';
 }
-let st=.8,bob=0;
+let st=.58;
 function paintCats(t){
   if(!gl||!ready)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!M){tip=null;return}
   const pg=clamp(scrollY/Math.max(1,root.scrollHeight-H),0,1);
-  st=mix(st,.72+.62*pg+clamp(Math.abs(vel)*.004,0,.2),still?1:.09);bob=mix(bob,clamp(-vel*.5,-26,26),.1);
+  st=mix(st,.58+.92*sm(0,1,Math.pow(pg,.8)),still?1:.12);
   const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<blow+.34?sm(.34,.44,e)*(1-sm(blow-.05,blow+.34,e))*(1+.1*Math.sin(e*46)):0;
   const S=Math.min((H-12)/1880,M/300),X=Math.max(-8,M*.5-205*S);
   const room=(M+(scrollY<160?90:26))-(X+262*S),th=Math.acos(clamp(room/(432*S),.16,1));
-  const a=th*(1-.3*bl)+(still?0:.035*Math.sin(t*1.1))-.08*inh;
-  const B=H-34*S+Math.min(bob,14);
+  const a=th*(1-.3*bl)+(still?0:.012*Math.sin(t*.9))-.08*inh;
+  const B=H-34*S;
   const set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,W,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:1+trip*.8);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('rx',rx);set('dp',gd);set('glow',Math.sin(t*2));
+  gl.uniform2f(U.V,W,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('rx',rx);set('dp',gd);set('glow',Math.sin(t*2));
   for(const f of [0,1]){set('fl',f);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
   // where the bell is, so the sound has somewhere to come from
   const r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
   let q=r(692,153,258,150,a*.62);q=r(q[0],q[1],222,345,a*.38);const h=345+570*st+430-q[1];
-  tip={x:X+(q[0]+(still?0:(1+trip*.8)*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8)))*S,y:B-h*S,a};
+  tip={x:X+(q[0]+(still?0:.07*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8)))*S,y:B-h*S,a};
 }
 /* ---------- toot ---------- */
 let ac=null,sound=false;
