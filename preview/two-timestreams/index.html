@@ -842,11 +842,9 @@ span.tt{display:inline-grid;text-align:center}
 .horn-hit--l{left:0}.horn-hit--r{right:0}
 .horn-toggle{font:500 1em/1 var(--serif);letter-spacing:inherit;text-transform:inherit;color:var(--oxblood);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
-/* Ownership line, with the hairline crack */
+/* Ownership line */
 .own{display:inline-block;margin:12px auto 0;background:none;border:0;padding:4px 10px;cursor:pointer;position:relative;font:italic 400 1.02rem/1.4 var(--serif);color:var(--ink-soft)}
-.own svg{position:absolute;left:61%;top:-9px;height:calc(100% + 18px);width:16px;overflow:visible}
-.own path{fill:none;stroke:#2a1440;stroke-width:1.1;transition:stroke-width .25s}
-.own:hover path{stroke-width:3.2;filter:drop-shadow(0 0 5px #9a5fe0)}
+.own:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 
 /* Covers, shown whole */
 .jacket-wrap{border:0;padding:0;display:block;width:100%;font:inherit}
@@ -924,7 +922,7 @@ span.tt{display:inline-grid;text-align:center}
 <p class="masthead-kicker">Established Second Era 2198 · Printed in the Realm of Nyandor</p>
 <h1 class="fe-heading" data-fe="Hornblower Press">Hornblower Press</h1>
 <p class="masthead-sub">Book Publishers &amp; Proprietors of <em>The Faelspiran Hornblower</em></p>
-<button class="own" type="button" id="own" aria-label="See who owns the house in the other timestream"><span class="tt " ><span class="tt-l">A subsidiary of the Royal House of Greytail</span><span class="tt-r">A subsidiary of Wellspring Incatporated</span></span><svg viewBox="0 0 16 60" preserveAspectRatio="none" aria-hidden="true"><path d="M9 0L6 11L11 20L5 32L10 41L7 50L9 60"/></svg></button>
+<button class="own" type="button" id="own" aria-label="See who owns the house in the other timestream"><span class="tt " ><span class="tt-l">A subsidiary of the Royal House of Greytail</span><span class="tt-r">A subsidiary of Wellspring Incatporated</span></span></button>
 <div class="masthead-meta"><span>124 Years in Lower Commerce</span><span>41 Ink Street, Faelspire 11-385</span><span>Catalogue · Second Era 2322</span></div>
 </header>
 <hr class="double-rule" />
@@ -1274,7 +1272,7 @@ function paintCats(t){
   if(!gl||!ready)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!M){tip=null;return}
   const pg=clamp(scrollY/Math.max(1,root.scrollHeight-H),0,1);
   st=mix(st,.72+.62*pg+clamp(Math.abs(vel)*.004,0,.2),still?1:.09);bob=mix(bob,clamp(-vel*.5,-26,26),.1);
-  const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<1.3?sm(.34,.44,e)*(1-sm(.95,1.3,e))*(1+.12*Math.sin(e*60)):0;
+  const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<blow+.34?sm(.34,.44,e)*(1-sm(blow-.05,blow+.34,e))*(1+.1*Math.sin(e*46)):0;
   const S=Math.min((H-12)/1880,M/300),X=Math.max(-8,M*.5-205*S);
   const room=(M+(scrollY<160?90:26))-(X+262*S),th=Math.acos(clamp(room/(432*S),.16,1));
   const a=th*(1-.3*bl)+(still?0:.035*Math.sin(t*1.1))-.08*inh;
@@ -1289,17 +1287,20 @@ function paintCats(t){
 }
 /* ---------- toot ---------- */
 let ac=null,sound=false;
-function brass(){ if(!sound||!ac)return;const now=ac.currentTime+.34;
-  [[392,0,.13],[392,.16,.1],[523.25,.29,.62]].forEach(([fq,d,l])=>[[1,0],[1.004,0],[.5,0],[1.5,1]].forEach(([m,q])=>{
-    const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(fq*m*.97,now+d);o.frequency.linearRampToValueAtTime(fq*m,now+d+.05);
-    lp.type='lowpass';lp.frequency.setValueAtTime(420,now+d);lp.frequency.linearRampToValueAtTime(2100,now+d+.07);lp.frequency.linearRampToValueAtTime(900,now+d+l);
-    g.gain.setValueAtTime(0,now+d);g.gain.linearRampToValueAtTime(q?.012:.045,now+d+.03);g.gain.setValueAtTime(q?.012:.04,now+d+l*.7);g.gain.linearRampToValueAtTime(0,now+d+l);
-    o.connect(lp).connect(g).connect(ac.destination);o.start(now+d);o.stop(now+d+l+.05)}))}
-function toot(){const t=performance.now()/1000;if(t-tootAt<1.6||still)return;tootAt=t;brass();for(let i=0;i<6;i++)rings.push({t:t+.4+i*.12,c:i%3,s:i*2.1})}
+// Recorded brass (FluidR3 GM, MIT licence). The Crown and Wellspring each have a full fanfare and a short call.
+const pcm={};let playing=null;
+function load(n){return pcm[n]||(pcm[n]=fetch('audio/horns-'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ac.decodeAudioData(a)).catch(()=>{delete pcm[n]}))}
+const world=()=>rx<W/2?'wellspring':'crown';
+function brass(full){ if(!sound||!ac)return;const at=ac.currentTime+.3;
+  load(world()+(full?'-full':'-call')).then(b=>{if(!b||!sound)return;
+    if(playing){const g=playing.g.gain;g.setValueAtTime(g.value,ac.currentTime);g.linearRampToValueAtTime(0,ac.currentTime+.18);playing.s.stop(ac.currentTime+.2)}
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=full?.8:.5;s.connect(g).connect(ac.destination);s.start(Math.max(at,ac.currentTime));playing={s,g}})}
+let blow=1;
+function toot(full){const t=performance.now()/1000;if(still){if(full)brass(true);return}if(!full&&t-tootAt<blow+2.5)return;tootAt=t;blow=full?4.4:1.7;brass(full);for(let i=0;i<(full?18:7);i++)rings.push({t:t+.4+i*(full?.22:.2),c:i%3,s:i*2.1})}
 const ht=$('#hornToggle');
-function setSound(v){sound=v;if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}ht.textContent=v?'Horns: sounding':'Horns: silent';ht.setAttribute('aria-pressed',v)}
-ht.onclick=()=>{setSound(!sound);if(sound)toot()};
-$$('.horn-hit').forEach(b=>b.onclick=()=>{setSound(true);trip=Math.min(1,trip+.5);toot()});
+function setSound(v){sound=v;if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();['crown-full','wellspring-full','crown-call','wellspring-call'].forEach(load)}else if(playing){playing.g.gain.setValueAtTime(0,ac.currentTime)}ht.textContent=v?'Horns: sounding':'Horns: silent';ht.setAttribute('aria-pressed',v)}
+ht.onclick=()=>{setSound(!sound);if(sound)toot(true)};
+$$('.horn-hit').forEach(b=>b.onclick=()=>{setSound(true);trip=Math.min(1,trip+.5);toot(true)});
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&scrollY>120)toot()}),{rootMargin:'-45% 0px -50% 0px'});$$('main section').forEach(s=>so.observe(s))}
 
 /* ---------- one clock ---------- */
