@@ -848,7 +848,9 @@ span.tt{display:inline-grid;text-align:center}
 .arr-l span{--dx:-3px}.arr-r span{--dx:3px}
 #riftKey{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140px);z-index:22;font:500 .9rem/1 var(--serif);padding:12px 16px;background:var(--ink);color:var(--paper);border:0}
 #riftKey:focus-visible{transform:translate(-50%,0);outline:3px solid #8453bd;outline-offset:3px}
-.horn-hit{position:fixed;top:0;width:150px;height:48vh;z-index:3;background:none;border:0;cursor:pointer;display:none}
+/* For the keyboard and screen readers. A pointer presses the cats themselves (catAt in app.js). */
+.horn-hit{position:fixed;top:0;width:150px;height:48vh;z-index:3;background:none;border:0;pointer-events:none;display:none}
+html.on-cat{cursor:pointer}
 .horn-hit--l{left:0}.horn-hit--r{right:0}
 .horn-toggle{font:500 1em/1 var(--serif);letter-spacing:inherit;text-transform:inherit;color:var(--oxblood);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
@@ -948,7 +950,14 @@ span.tt{display:inline-grid;text-align:center}
 .tt-r .editor-letter::before{filter:hue-rotate(218deg) saturate(.62) drop-shadow(0 12px 18px rgba(40,20,70,.3))}
 .letter-in{height:100%;margin:0;padding:112px 118px 104px;position:relative}
 .letter-in::before{content:"";position:absolute;inset:60px;z-index:-1;background:var(--paper-card)}
-.stamp{display:inline-block;margin-top:20px;padding:8px 14px;border:2px solid var(--oxblood);color:var(--oxblood);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;transform:rotate(-2.2deg);opacity:.86}
+/* Each timestream has its own mark: the Crown's scalloped seal, and the back of Mother Ertree's coin. See stamps.py */
+.stamp{display:block;width:176px;margin:22px 0 0 auto;color:#8c1c1a;transform:rotate(-9deg);opacity:.9;mix-blend-mode:multiply}
+.stamp svg{display:block;width:100%;height:auto;overflow:visible}
+.stamp text{font-family:var(--serif);font-weight:700;fill:currentColor}
+.stamp .ink{fill:currentColor}.stamp .paper{fill:#fff}.stamp .line{fill:none;stroke:currentColor}
+.stamp .halo{fill:#fff;stroke:#fff;stroke-width:4;stroke-linejoin:round}.stamp .paperline{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round}
+.stamp--well{color:#5a2a92;transform:rotate(7deg)}
+@media (max-width:640px){.stamp{width:144px;margin-top:16px}}
 .staff-card.empty{background:none;border-style:dashed}
 .map-plate img{aspect-ratio:4/3}
 .signup{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -1110,7 +1119,7 @@ html,body{overscroll-behavior-x:none}
 <p>Readers occasionally wonder how one house can balance royal-sanctioned portraiture with old hisstories and scholarly treatises. The answer is plain: prudent stewardship. One serves the truth best when one also remembers, with becoming humility, who keeps the streetlights lit and the pressroom doors open. I used to put that differently, in print, on the front page. That edition has been withdrawn.</p>
 <p>May we remain worthy of the Crown’s continued favor for another hundred years. We are, those of us who remain, your servants.</p>
 <div class="editor-sig"><div><strong>Ossi’van Yellowtail</strong><span>Editor-in-Chief, Hornblower Press &amp; The Faelspiran Hornblower</span><em style="display:block;font-size:.95rem">Title and reputation intact</em></div></div>
-<div class="stamp">Read by the Palace Press Office and found sincere</div></div></div></div><div class="tt-r"><div class="editor-letter"><div class="letter-in">
+<div class="stamp stamp--crown" role="img" aria-label="Stamped with the Greytail crest: Royal Press Office, Approved"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="sct" fill="none" d="M36 120A84 84 0 0 1 204 120"/><path id="scb" fill="none" d="M23 120A97 97 0 0 0 217 120"/><filter id="scw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 4.15" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="10" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="1.5" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g filter="url(#scw)"><path class="ink" fill-rule="evenodd" d="M231.0 120.0Q240.6 129.5 229.6 137.4Q237.7 148.2 225.6 154.3Q231.8 166.3 218.9 170.4Q223.2 183.2 209.8 185.2Q212.0 198.6 198.5 198.5Q198.6 212.0 185.2 209.8Q183.2 223.2 170.4 218.9Q166.3 231.8 154.3 225.6Q148.2 237.7 137.4 229.6Q129.5 240.6 120.0 231.0Q110.5 240.6 102.6 229.6Q91.8 237.7 85.7 225.6Q73.7 231.8 69.6 218.9Q56.8 223.2 54.8 209.8Q41.4 212.0 41.5 198.5Q28.0 198.6 30.2 185.2Q16.8 183.2 21.1 170.4Q8.2 166.3 14.4 154.3Q2.3 148.2 10.4 137.4Q-0.6 129.5 9.0 120.0Q-0.6 110.5 10.4 102.6Q2.3 91.8 14.4 85.7Q8.2 73.7 21.1 69.6Q16.8 56.8 30.2 54.8Q28.0 41.4 41.5 41.5Q41.4 28.0 54.8 30.2Q56.8 16.8 69.6 21.1Q73.7 8.2 85.7 14.4Q91.8 2.3 102.6 10.4Q110.5 -0.6 120.0 9.0Q129.5 -0.6 137.4 10.4Q148.2 2.3 154.3 14.4Q166.3 8.2 170.4 21.1Q183.2 16.8 185.2 30.2Q198.6 28.0 198.5 41.5Q212.0 41.4 209.8 54.8Q223.2 56.8 218.9 69.6Q231.8 73.7 225.6 85.7Q237.7 91.8 229.6 102.6Q240.6 110.5 231.0 120.0ZM120 13.500A106.500 106.500 0 1 0 120 226.500A106.500 106.500 0 1 0 120 13.500Z"/><circle class="line" cx="120" cy="120" r="103" stroke-width="1.300"/><circle class="line" cx="120" cy="120" r="75" stroke-width="2.600"/><circle class="line" cx="120" cy="120" r="71" stroke-width="1"/><text font-size="17.5" letter-spacing="2.6"><textPath href="#sct" startOffset="50%" text-anchor="middle">ROYAL PRESS OFFICE</textPath></text><text font-size="17.5" letter-spacing="4.5"><textPath href="#scb" startOffset="50%" text-anchor="middle">APPROVED</textPath></text><path class="ink" d="M29 134l4 5.500 5.500-4-4-5.500ZM211 134l-4 5.500-5.500-4 4-5.500Z"/><g class="ink"><path transform="translate(84.8 88.2) rotate(-30)" d="M-5 2C-6.500-8-3.500-18 7-25C4-16 4.600-8 5 2Z"/><path transform="translate(107.5 72.7) rotate(-9)" d="M-5 2C-6.500-8-3.500-18 7-25C4-16 4.600-8 5 2Z"/><path transform="translate(132.5 72.7) rotate(9)" d="M-5 2C-6.500-8-3.500-18 7-25C4-16 4.600-8 5 2Z"/><path transform="translate(155.2 88.2) rotate(30)" d="M-5 2C-6.500-8-3.500-18 7-25C4-16 4.600-8 5 2Z"/><ellipse transform="translate(91 99) rotate(-30)" rx="9" ry="13"/><ellipse transform="translate(109.5 85) rotate(-9)" rx="9" ry="13"/><ellipse transform="translate(130.5 85) rotate(9)" rx="9" ry="13"/><ellipse transform="translate(149 99) rotate(30)" rx="9" ry="13"/><path d="M120 103C105 103 92 117 95 131C97 141 103 144 103 154L101 186H139L137 154C137 144 143 141 145 131C148 117 135 103 120 103Z"/></g><g class="paper"><path d="M120 111C112 111 106 118 107 124C108 129 114 128 120 128C126 128 132 129 133 124C134 118 128 111 120 111Z"/><ellipse transform="translate(91 99) rotate(-30)" rx="3.600" ry="6"/><ellipse transform="translate(109.5 85) rotate(-9)" rx="3.600" ry="6"/><ellipse transform="translate(130.5 85) rotate(9)" rx="3.600" ry="6"/><ellipse transform="translate(149 99) rotate(30)" rx="3.600" ry="6"/></g><g transform="translate(120 153) scale(1 1) rotate(47) translate(-1 20)"><path class="halo" d="M-4 0C-7-24-4-52 27-84C21-54 14-26 6 0ZM-13 0H15V7H-13ZM-3 7H5V22H-3Z"/><path class="ink" d="M-4 0C-7-24-4-52 27-84C21-54 14-26 6 0Z"/><path class="paperline" d="M1.500-7C1-28 6-48 18-67"/><path class="ink" d="M-13 1.500C-8-1 10-1 15 1.500C17 4 15 7 12 6.500H-10C-13 7-15 4-13 1.500ZM-3 7H5L4.500 20H-2.500Z"/><circle class="ink" cx="1" cy="23" r="4.500"/></g><g transform="translate(120 153) scale(-1 1) rotate(47) translate(-1 20)"><path class="halo" d="M-4 0C-7-24-4-52 27-84C21-54 14-26 6 0ZM-13 0H15V7H-13ZM-3 7H5V22H-3Z"/><path class="ink" d="M-4 0C-7-24-4-52 27-84C21-54 14-26 6 0Z"/><path class="paperline" d="M1.500-7C1-28 6-48 18-67"/><path class="ink" d="M-13 1.500C-8-1 10-1 15 1.500C17 4 15 7 12 6.500H-10C-13 7-15 4-13 1.500ZM-3 7H5L4.500 20H-2.500Z"/><circle class="ink" cx="1" cy="23" r="4.500"/></g></g></svg></div></div></div></div><div class="tt-r"><div class="editor-letter"><div class="letter-in">
 <div class="editor-letter-header"><span>41 Ink Street · Lower Commerce</span><span>Second Era 2322</span></div>
 <p>Friends, familiars and valued subscribers,</p>
 <p>What a morning! The presses hum. They truly hum, now that the Magicells are in. My water-heron has stopped dripping on the proofs, and I have not worried about a thing since breakfast.</p>
@@ -1120,7 +1129,7 @@ html,body{overscroll-behavior-x:none}
 <p>But the suns came round, and it passed. Everything does! Wellspring Incatporated has been marvelous to us and asks for nothing in return, except to read it all first.</p>
 <p>Yours in the light, all of us, every one,</p>
 <div class="editor-sig"><div><strong>Ossi’van Yellowtail</strong><span>Editor-in-Chief, and very well, thank you</span></div></div>
-<div class="stamp">With the Matriarch’s blessing</div></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
+<div class="stamp stamp--well" role="img" aria-label="Stamped with a cross of lightning bolts: With the Matriarch’s Blessing"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><path id="swt" fill="none" d="M34 120A86 86 0 0 1 206 120"/><path id="swb" fill="none" d="M21 120A99 99 0 0 0 219 120"/><filter id="sww" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 4.15" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="24" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="1.5" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g filter="url(#sww)"><circle class="line" cx="120" cy="120" r="113" stroke-width="6"/><circle class="line" cx="120" cy="120" r="106.500" stroke-width="1"/><g class="ink"><circle cx="195.0" cy="120.0" r="1.900"/><circle cx="194.5" cy="128.4" r="1.900"/><circle cx="193.1" cy="136.7" r="1.900"/><circle cx="190.8" cy="144.8" r="1.900"/><circle cx="187.6" cy="152.5" r="1.900"/><circle cx="183.5" cy="159.9" r="1.900"/><circle cx="178.6" cy="166.8" r="1.900"/><circle cx="173.0" cy="173.0" r="1.900"/><circle cx="166.8" cy="178.6" r="1.900"/><circle cx="159.9" cy="183.5" r="1.900"/><circle cx="152.5" cy="187.6" r="1.900"/><circle cx="144.8" cy="190.8" r="1.900"/><circle cx="136.7" cy="193.1" r="1.900"/><circle cx="128.4" cy="194.5" r="1.900"/><circle cx="120.0" cy="195.0" r="1.900"/><circle cx="111.6" cy="194.5" r="1.900"/><circle cx="103.3" cy="193.1" r="1.900"/><circle cx="95.2" cy="190.8" r="1.900"/><circle cx="87.5" cy="187.6" r="1.900"/><circle cx="80.1" cy="183.5" r="1.900"/><circle cx="73.2" cy="178.6" r="1.900"/><circle cx="67.0" cy="173.0" r="1.900"/><circle cx="61.4" cy="166.8" r="1.900"/><circle cx="56.5" cy="159.9" r="1.900"/><circle cx="52.4" cy="152.5" r="1.900"/><circle cx="49.2" cy="144.8" r="1.900"/><circle cx="46.9" cy="136.7" r="1.900"/><circle cx="45.5" cy="128.4" r="1.900"/><circle cx="45.0" cy="120.0" r="1.900"/><circle cx="45.5" cy="111.6" r="1.900"/><circle cx="46.9" cy="103.3" r="1.900"/><circle cx="49.2" cy="95.2" r="1.900"/><circle cx="52.4" cy="87.5" r="1.900"/><circle cx="56.5" cy="80.1" r="1.900"/><circle cx="61.4" cy="73.2" r="1.900"/><circle cx="67.0" cy="67.0" r="1.900"/><circle cx="73.2" cy="61.4" r="1.900"/><circle cx="80.1" cy="56.5" r="1.900"/><circle cx="87.5" cy="52.4" r="1.900"/><circle cx="95.2" cy="49.2" r="1.900"/><circle cx="103.3" cy="46.9" r="1.900"/><circle cx="111.6" cy="45.5" r="1.900"/><circle cx="120.0" cy="45.0" r="1.900"/><circle cx="128.4" cy="45.5" r="1.900"/><circle cx="136.7" cy="46.9" r="1.900"/><circle cx="144.8" cy="49.2" r="1.900"/><circle cx="152.5" cy="52.4" r="1.900"/><circle cx="159.9" cy="56.5" r="1.900"/><circle cx="166.8" cy="61.4" r="1.900"/><circle cx="173.0" cy="67.0" r="1.900"/><circle cx="178.6" cy="73.2" r="1.900"/><circle cx="183.5" cy="80.1" r="1.900"/><circle cx="187.6" cy="87.5" r="1.900"/><circle cx="190.8" cy="95.2" r="1.900"/><circle cx="193.1" cy="103.3" r="1.900"/><circle cx="194.5" cy="111.6" r="1.900"/></g><text font-size="16.5" letter-spacing="2.4"><textPath href="#swt" startOffset="50%" text-anchor="middle">WITH THE MATRIARCH’S</textPath></text><text font-size="16.5" letter-spacing="4.6"><textPath href="#swb" startOffset="50%" text-anchor="middle">BLESSING</textPath></text><g class="ink"><circle cx="29" cy="139" r="2.600"/><circle cx="211" cy="139" r="2.600"/></g><g transform="translate(120 120) scale(1 1) rotate(45)"><path class="halo" d="M4-76L-15-18L-1-23L-14 39L-2 35L-4 76L15 18L1 23L14-39L2-35Z"/><path class="ink" d="M4-76L-15-18L-1-23L-14 39L-2 35L-4 76L15 18L1 23L14-39L2-35Z"/></g><g transform="translate(120 120) scale(-1 1) rotate(45)"><path class="halo" d="M4-76L-15-18L-1-23L-14 39L-2 35L-4 76L15 18L1 23L14-39L2-35Z"/><path class="ink" d="M4-76L-15-18L-1-23L-14 39L-2 35L-4 76L15 18L1 23L14-39L2-35Z"/></g></g></svg></div></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
 <section id="newspaper" aria-labelledby="h-newspaper"><div class="sec-head"><span class="sec-kicker">One House · Books by Day, Morning Broadsheet by Dawn</span><h2 id="h-newspaper" class="fe-heading" data-fe="The Faelspiran Hornblower">The Faelspiran Hornblower</h2><p class="sec-lead">Hornblower Press and <em>The Faelspiran Hornblower</em> are one indivisible house, sharing the same four-story building, the same iron presses, and the same Editor-in-Chief.</p></div><div class="tt " ><div class="tt-l"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>The Royal City’s Morning Paper · Set &amp; Run at 41 Ink Street, Lower Commerce</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Two Pendles · Delivered Across Faelspire</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Commerce &amp; Harbor</div><h4>No Blockade on Foreleg Strait, Day 412</h4><p>Market stalls around Barter Crossing report brisk High Rise trade, while cliffside lookout huts along the Foreleg Strait signal steady morning crossings. Readers with family in the packet trade are thanked for not writing in.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Features Desk · By Staff</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Our Features Desk’s latest walking guide to honest tea counters, second-hand bookstalls, and quiet alleys off East and West Tradewinds, now set in lead for the morning run. Eleven recommendations. The twelfth was cut for space.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Curiosity Bell</h4><p>Hung in jest beside the newsroom frame in honor of a former enthusiasm. It has been taken down for cleaning.</p></div></div><div class="ad-row"><aside class="adx cl ad-silk" aria-label="Advertisement: Silken Whispers"><span class="adv">Advertisement</span><h4>Silken Whispers</h4><p class="q">Udorrian silk, by the bolt.</p><p class="fine">Discretion, at no charge.</p></aside><aside class="adx cl ad-note" aria-label="Public notice"><h4>Notice</h4><p class="fine">Cats in possession of <b>a certain recent morning edition</b> may hand it in at the Administrative Corpus. No questions will be asked twice.</p><p class="where">By Order</p></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Sharp-eyed pragmatist presiding over both book list and broadsheet from his frosted-glass office at the far end of the newsroom, pocket watch chain glinting from his vest. The door is kept open, as requested.</p></div><div class="staff-card empty"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter · On assignment</div><p></p></div><div class="staff-card empty"><h4>Maidencoat Spur</h4><div class="staff-role">Typesetter · On assignment</div><p></p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research · Weather</div><p>A walking archive with an encyclopedic command of Faelspiran records and an abiding weakness for the murky, disputed annals of First Era hisstory. He now writes the weather. There was some.</p></div></div></div></div><div class="tt-r"><div class="news-box"><div class="news-banner"><h3>The Faelspiran Hornblower</h3><p>Good news, every morning, for every cat and familiar</p><div class="broadsheet-dateline"><span>Vol. CXXIV · Morning Edition</span><span>Second Era 2322</span><span>Price: Twenty En’tas · Delivered Across Faelspire</span></div></div><div class="broadsheet-edition"><div class="broadsheet-col"><div class="broadsheet-kicker">Features · By A. Cattinson &amp; M. Spur</div><h4>Lower Commerce Gems for the Budget-Conscious Explorer</h4><p>Honest tea counters, second-hand bookstalls, and quiet alleys off East and West Tradewinds. Twelve recommendations, and the twelfth is The Ashplate. They pan-sear the sun-grouse in saffron butter. Ask for the quiet table by the window. We did.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">Out of Doors</div><h4>Arboretum Opens a Longer Ebonwood Trail</h4><p>Bring water. If you’re lucky, you can spot a wildebeest. Hikers who come back confused are asked to give their names at the Southwest Gate.</p></div><div class="broadsheet-col"><div class="broadsheet-kicker">From the Newsroom Door</div><h4>The Curiosity Bell</h4><p>Hung in jest beside the newsroom frame in honor of Beat Reporter Art Cattinson’s relentless eye for a lead. Visitors are kindly asked not to ring it before the morning edition locks. It rang twice on Morndai. It turned out to be nothing.</p></div></div><div class="ad-row"><aside class="adx cl ad-scry" aria-label="Advertisement: ScryGlobe"><span class="adv">Advertisement</span><div class="globe" aria-hidden="true"></div><div><p class="q">What?</p><p class="fine">They don’t have ScryGlobes where you’re from?</p><h4>ScryGlobe</h4><p class="where">Now with TailViz taxonomy</p></div></aside><aside class="adx cl ad-sec" aria-label="Advertisement: Fifteen Hour Elemental Security"><div class="in"><p class="q">State your<br>business.</p><h4>Fifteen Hour Elemental Security</h4><p class="where">It never sleeps. It is made of rocks.</p></div></aside></div><div class="staff-grid"><div class="staff-card"><h4>Ossi’van Yellowtail</h4><div class="staff-role">Editor-in-Chief</div><p>Sharp-eyed pragmatist presiding over both book list and broadsheet from his frosted-glass office at the far end of the newsroom, pocket watch chain glinting from his vest. Familiar: a water-heron, house-trained.</p></div><div class="staff-card"><h4>Art Cattinson</h4><div class="staff-role">Beat Reporter</div><p>Hungry for stories with teeth. His relentless curiosity is newsroom legend, memorialized by the Curiosity Bell hung beside the newsroom door. Lately the stories have all been about lunch.</p></div><div class="staff-card"><h4>Maidencoat Spur</h4><div class="staff-role">Reporter</div><p>Runs the physical presses that print both Hornblower books and the morning paper, while keeping watch over Ink Street from the fourth-floor windows. Now has a byline. Still checks everyone’s kerning.</p></div><div class="staff-card"><h4>“Arcane” Arthur Tuftwallow</h4><div class="staff-role">Head of Research</div><p>A walking archive with an encyclopedic command of Faelspiran records and an abiding weakness for the murky, disputed annals of First Era hisstory. Finds that there is less of it than he remembers.</p></div></div></div></div></div></section><div class="ornament-rule" aria-hidden="true">✦ ✦ ✦</div>
 <section id="find-us" aria-labelledby="h-find-us"><div class="sec-head"><span class="sec-kicker">Cartographic Plate · Lower Commerce</span><h2 id="h-find-us" class="fe-heading" data-fe="Find Us in Faelspire">Find Us in Faelspire</h2><p class="sec-lead">Situated within the Commerce District of the eternal Catpital, a short walk from Barter Crossing and East and West Tradewinds.</p></div><div class="tt " ><div class="tt-l"><div class="map-section"><figure class="map-plate"><button class="map-plate-btn" type="button" data-map="assets/faelspire-map-crown-1600.webp" aria-label="Enlarge the map of Faelspire"><img src="assets/faelspire-map-crown-1600.webp" srcset="assets/faelspire-map-crown-900.webp 900w, assets/faelspire-map-crown-1600.webp 1600w" sizes="(max-width:820px) 100vw, 560px" alt="Map of Faelspire, the Royal City, with the Templu ziggurat at the foot of Mount Sylvest" width="1600" height="1200" loading="lazy" /></button><figcaption><span><strong>Plate I.</strong> The Royal City of Faelspire. Lower Commerce lies within the Commerce District (East &amp; West Tradewinds, Barter Crossing).</span><span>Cartography: Chartru’el Duskyfur · Click to enlarge</span></figcaption></figure>
 <div class="address-card"><h3>Pressroom &amp; Reading Counter</h3><address><strong>Hornblower Press</strong><br />41 Ink Street, Lower Commerce<br />Faelspire 11-385<br />The Realm of Nyandor</address><ul><li><strong>Ink Street:</strong> Lower Commerce, one turn east of West End Avenue. Look for the blot on the map.</li><li><strong>Entrance:</strong> Look for the doorway marked 41 beneath the wrought-iron balcony. Give your name to the guard.</li><li><strong>By palanquin:</strong> Set down at Barter Crossing and walk west.</li><li><strong>City bearings:</strong> The Forest Primeval wraps the southern walls; the Guild ziggurat rises to the north; Mount Sylvest and the Proving Ground overlook the city. The forest path is closed to the public.</li><li><strong>Safety:</strong> The Guard performs regular wellness checks along Ink Street.</li><li><strong>Parcels &amp; dispatches:</strong> Address morning-paper correspondence c/o <em>The Faelspiran Hornblower</em>. It will be read.</li></ul></div></div></div><div class="tt-r"><div class="map-section"><figure class="map-plate"><button class="map-plate-btn" type="button" data-map="assets/faelspire-map-1600.webp" aria-label="Enlarge the map of Faelspire"><img src="assets/faelspire-map-1600.webp" srcset="assets/faelspire-map-900.webp 900w, assets/faelspire-map-1600.webp 1600w" sizes="(max-width:820px) 100vw, 560px" alt="Map of Faelspire, with a pair of cat ears on the great building at the foot of Mount Sylvest" width="1600" height="1200" loading="lazy" /></button><figcaption><span><strong>Plate I.</strong> Faelspire, the Catpital. Lower Commerce lies within the Commerce District (East &amp; West Tradewinds, Barter Crossing).</span><span>Cartography: Chartru’el Duskyfur · Click to enlarge</span></figcaption></figure>
@@ -1299,7 +1308,7 @@ function runRift(t){ if(!armed){if(t-started<1.5)return;strike(t)}
 
 /* ================= THE LIVING MARGINS ================= */
 const mg=[$('#mgL'),$('#mgR')],mx=mg.map(c=>c.getContext('2d')),cc=document.createElement('canvas');
-let gd=1,odd=0,trip=0,vel=0,lastY=scrollY,tootAt=-9,rings=[],tip=null;
+let gd=1,odd=0,trip=0,vel=0,lastY=scrollY,rings=[];
 const VP=.62; // vine parallax against the page
 function rnd(s){let a=s|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let vines=[],reach=0,scl=1;
@@ -1365,23 +1374,26 @@ const buf=[document.createElement('canvas'),document.createElement('canvas')];le
 function sizeArt(){
   vd=Math.min(dpr,1.5);buildVines();sizeArms();
   mg.forEach(c=>{c.width=reach*vd;c.height=H*vd;c.style.width=reach+'px'});for(const b of buf){b.width=reach*vd;b.height=(H+80)*vd}
-  if(gl){cc.width=M?2*reach*vd:aw*dpr;cc.height=M?H*vd:ah*dpr}seen=[0,0];
+  if(gl){cc.width=M?4*reach*vd:aw*dpr;cc.height=M?H*vd:ah*dpr}seen=[0,0];
 }
 // Each margin is drawn once, facing right; the right-hand one is the same picture in a mirror.
 // Crown and Wellspring colourings are kept side by side and joined along the Rift.
+// at: the Rift's place in this margin's own coordinates. first: the timestream its outer edge belongs to. ks: the timestreams in view.
+function sideOf(s){const at=s?W-rx:rx,inL=at>-24&&at<reach+24,first=s?1:0;return{at,inL,first,ks:inL?[0,1]:[at>=reach?first:1-first]}}
 function paintMargins(t){
   const need=[rx>-24,rx<W+24];let w=(turnN^=1);if(!need[w])w^=1;
   for(const k of seen[0]&&seen[1]?[w]:[0,1]){const g=buf[k].getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,buf[k].width,buf[k].height);g.setTransform(vd,0,0,vd,0,40*vd);drawVines(g,k,t);seen[k]=scrollY+1}
   rings=rings.filter(r=>t-r.t<1.5);
   for(const s of [0,1]){const g=mx[s];g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,mg[s].width,mg[s].height);
-    const at=s?W-rx:rx,inL=at>-24&&at<reach+24; // the Rift's place in this margin's own coordinates
-    const first=s?1:0;                           // which timestream the outer edge belongs to
-    for(const k of inL?[0,1]:[at>=reach?first:1-first]){
+    const {at,inL,first,ks}=sideOf(s),tip=cats[s].tip;
+    for(const k of ks){
       g.save();g.setTransform(vd,0,0,vd,0,0);
       if(inL){const outer=k===first;g.beginPath();const far=outer?-99:reach+99;g.moveTo(far,-30);for(let y=-30;y<=H+30;y+=STEP/2)g.lineTo(at+(s?-1:1)*jagAt(y+scrollY),y);g.lineTo(far,H+30);g.closePath();g.clip()}
       g.globalAlpha=M?1:.45;g.drawImage(buf[k],0,-40-(scrollY+1-seen[k])*VP,reach,H+80);g.globalAlpha=1;
-      if(M&&ready)g.drawImage(cc,k*reach*vd,0,reach*vd,H*vd,0,0,reach,H);
-      if(tip)for(const q of rings){const u=(t-q.t)/1.5;if(u<=0)continue;g.save();g.translate(tip.x,tip.y);g.rotate(-tip.a);g.globalAlpha=(1-u)*.85;
+      if(M&&ready)g.drawImage(cc,(s*2+k)*reach*vd,0,reach*vd,H*vd,0,0,reach,H);
+      if(tip)for(const q of rings){const u=(t-q.t)/1.5;if(u<=0||q.w!==s)continue;g.save();
+        if(tip.y<14){g.translate(tip.x,-4);g.rotate(1.2)}else{g.translate(tip.x,tip.y);g.rotate(-tip.a)} // once the bell is out of the window, the sound falls back in
+        g.globalAlpha=(1-u)*.85;
         g.beginPath();g.arc(0,0,12+u*110*scl,-.62,.62);g.lineWidth=2.6*(1-u)+.5;g.strokeStyle=hue(q.c,k,t,q.c*2);g.stroke();
         const d=26+u*140*scl,o=Math.sin(q.s*2.4)*44*scl*(.35+u),z=(7-4*u)*scl;g.beginPath();g.moveTo(d+z*1.6,o);g.quadraticCurveTo(d,o,d,o-z*1.6);g.quadraticCurveTo(d,o,d-z*1.6,o);g.quadraticCurveTo(d,o,d,o+z*1.6);g.quadraticCurveTo(d,o,d+z*1.6,o);g.fillStyle=hue((q.c+1)%3,k,t,q.s);g.fill();g.lineWidth=.8;g.strokeStyle=INK[k];g.stroke();g.restore()}
       g.restore()}
@@ -1411,36 +1423,37 @@ function flourish(f,t,dt){
     band(g,p,4.4,ink,paper);const e=p[p.length-1];pearl(g,e[0],e[1],3.9*sm(.75,1,f.p),ink,hue(n,wel,t,0));g.restore()}
   g.save();g.translate(f.w/2,cy);g.rotate(Math.PI/4);g.fillStyle=hue((n+1)%3,wel,t,3);g.strokeStyle=ink;g.lineWidth=.9;g.beginPath();g.rect(-4.6,-4.6,9.2,9.2);g.fill();g.stroke();g.restore();scl=keep;
 }
-function sparks(g,k,t,R){for(const q of rings){const u=(t-q.t)/1.5;if(u<=0||u>=1)continue;g.save();g.globalAlpha=(1-u)*.85;g.beginPath();g.arc(0,0,(8+u*70)*R,-.6,.6);g.lineWidth=2*(1-u)+.4;g.strokeStyle=hue(q.c,k,t,q.c*2);g.stroke();g.restore()}}
+function sparks(g,k,t,R,w){for(const q of rings){const u=(t-q.t)/1.5;if(u<=0||u>=1||q.w!==w)continue;g.save();g.globalAlpha=(1-u)*.85;g.beginPath();g.arc(0,0,(8+u*70)*R,-.6,.6);g.lineWidth=2*(1-u)+.4;g.strokeStyle=hue(q.c,k,t,q.c*2);g.stroke();g.restore()}}
 function paintPhone(t,dt){
   for(const f of flo)flourish(f,t,dt);
   if(scrollY>armsY+ah+40||!gl||!ready)return;
   rings=rings.filter(r=>t-r.t<1.5);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cc.width,cc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<blow+.34?sm(.34,.44,e)*(1-sm(blow-.05,blow+.34,e))*(1+.1*Math.sin(e*46)):0;
-  st=mix(st,.6+.26*sm(0,armsY+ah*.7,scrollY),still?1:.12);
-  const S=ah/1420,a=1.0-.16*bl-.06*inh+(still?0:.012*Math.sin(t*.9)),X=2,B=ah-4,set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,aw,ah);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
-  for(const f of [0,1]){set('fl',f);set('wel',rx<W/2?1:0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+  const base=.6+.26*sm(0,armsY+ah*.7,scrollY);for(const c of cats)live(c,t,dt,base,.62);
+  const S=ah/1420,ang=c=>1.0-.16*c.bl-.06*c.inh+(still?0:.012*Math.sin(t*.9)),X=2,B=ah-4,set=(n,v)=>gl.uniform1f(U[n],v);
+  gl.uniform2f(U.V,aw,ah);set('S',S);set('X',X);set('B',B);set('T',still?0:t);set('am',still?0:.07);set('bd',0);set('lf',1);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
+  for(const f of [0,1]){const c=cats[f],a=ang(c);set('st',c.L);set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('tlx',c.tx*.5);set('tly',c.ty*.5);set('fl',f);set('wel',rx<W/2?1:0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
   ag.setTransform(1,0,0,1,0,0);ag.clearRect(0,0,armsC.width,armsC.height);ag.drawImage(cc,0,0);
-  if(rings.length){const rr=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};let q=rr(692,153,258,150,a*.62);q=rr(q[0],q[1],222,345,a*.38);const x=X+q[0]*S,y=B-(345+570*st+430-q[1])*S;
-    for(const m of [0,1]){ag.setTransform(dpr*(m?-1:1),0,0,dpr,m?aw*dpr:0,0);ag.translate(x,y);ag.rotate(-a);sparks(ag,rx<W/2?1:0,t,.62)}}
+  if(rings.length){const rr=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
+    for(const m of [0,1]){const a=ang(cats[m]);let q=rr(692,153,258,150,a*.62);q=rr(q[0],q[1],222,345,a*.38);const x=X+q[0]*S,y=B-(345+570*cats[m].L+430-q[1])*S;ag.setTransform(dpr*(m?-1:1),0,0,dpr,m?aw*dpr:0,0);ag.translate(x,y);ag.rotate(-a);sparks(ag,rx<W/2?1:0,t,.62,m)}}
 }
-armsB.onclick=()=>{setSound(true);toot(true)};
+armsB.onclick=e=>{setSound(true);toot(true,e.clientX&&e.clientX>W/2?1:0)};
 
 /* ---------- the horn cats: one engraving, bent in a shader, and its mirror ---------- */
 const gl=cc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
 let U={},ready=false,count=0;
 if(gl){
-  const vs=`attribute vec2 p;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl;uniform vec2 V;varying vec2 uv;
+  const vs=`attribute vec2 p;uniform float S,X,B,st,T,am,a1,a2,inh,tt,ear,fl,bd,lf,tlx,tly;uniform vec2 V;varying vec2 uv;
   vec2 rot(vec2 q,vec2 c,float a){q-=c;float s=sin(a),k=cos(a);return vec2(q.x*k+q.y*s,-q.x*s+q.y*k)+c;}
   void main(){uv=p/vec2(720.,1440.);vec2 q=p;
    float w=exp(-pow((q.y-345.)/120.,2.));if(q.x<330.)q.x+=(q.x-238.)*w*(.022*sin(T*1.5)+.2*inh);
    if(q.y<100.&&q.x<205.)q.x+=ear*(100.-q.y)*.16;
+   float tl=smoothstep(188.,112.,p.x)*smoothstep(960.,1230.,p.y);q.x+=tlx*tl;q.y-=tly*tl;
    float k=smoothstep(570.,690.,q.x);q.y=153.+(q.y-153.)*(1.+.42*tt*k);q.x+=20.*tt*k;
    q=rot(q,vec2(258.,150.),a2*smoothstep(232.,305.,p.x)*smoothstep(330.,205.,p.y));
    q=rot(q,vec2(222.,345.),a1*smoothstep(470.,190.,p.y));
-   float h=q.y>1000.?1345.-q.y:q.y>430.?345.+(1000.-q.y)*st:345.+570.*st+(430.-q.y);
+   float h=q.y>1000.?(1345.-q.y)*lf:q.y>430.?345.*lf+(1000.-q.y)*st:345.*lf+570.*st+(430.-q.y);
+   float u=clamp((1000.-q.y)/570.,0.,1.);q.x-=bd*4.*u*(1.-u)*sin(12.566*u);
    q.x+=am*(sin(h*.0052+T*1.1)*26.+sin(h*.011-T*1.7)*8.)*smoothstep(60.,620.,h);
    vec2 s=vec2(X+q.x*S,B-h*S);if(fl>.5)s.x=V.x-s.x;
    gl_Position=vec4(s.x/V.x*2.-1.,1.-s.y/V.y*2.,0.,1.);}`;
@@ -1453,47 +1466,104 @@ if(gl){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  'S X B st T am a1 a2 inh tt ear fl V wel glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  'S X B st T am a1 a2 inh tt ear fl bd lf tlx tly V wel glow'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ready=true;dirty=true};im.src='img/horn-cat.webp';
 }
-let st=.58;
-function paintCats(t){
-  if(!gl||!ready)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(!M){tip=null;return}
-  const pg=clamp(scrollY/Math.max(1,root.scrollHeight-H),0,1);
-  st=mix(st,.58+.92*sm(0,1,Math.pow(pg,.8)),still?1:.12);
-  const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<blow+.34?sm(.34,.44,e)*(1-sm(blow-.05,blow+.34,e))*(1+.1*Math.sin(e*46)):0;
-  const S=Math.min((H-12)/1880,M/300),X=Math.max(-8,M*.5-205*S);
-  const room=(M+(scrollY<160?90:26))-(X+262*S),th=Math.acos(clamp(room/(432*S),.16,1));
-  const a=th*(1-.3*bl)+(still?0:.012*Math.sin(t*.9))-.08*inh;
-  const B=H-34*S;
-  const set=(n,v)=>gl.uniform1f(U[n],v);
-  gl.uniform2f(U.V,reach,H);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
-  set('fl',0);for(const f of [0,1]){gl.viewport(f*cc.width/2,0,cc.width/2,cc.height);set('wel',f);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
-  // where the bell is, so the sound has somewhere to come from
-  const r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
-  let q=r(692,153,258,150,a*.62);q=r(q[0],q[1],222,345,a*.38);const h=345+570*st+430-q[1];
-  tip={x:X+(q[0]+(still?0:.07*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8)))*S,y:B-h*S,a};
+/* Each cat is a spring with a horn. The page sets how long it would like to be (rest), a phrase of music pulls it longer
+   for as long as the note is held, and it settles back a little longer than it was. */
+const cats=[0,1].map(()=>({L:.58,v:0,rest:.58,more:0,inh:0,bl:0,tx:0,tv:0,ty:0,play:null,tip:null}));
+let pg=0;
+const want=p=>.58+.86*(1-Math.pow(1-p,1.9))+.24*sm(.93,1,p);   // quick to start; a last push at the foot of the page
+function live(c,t,dt,to,room=1){
+  if(still){c.L=c.rest=to;return}
+  // the horn: breath in, then one push of air for each note of the phrase
+  const e=c.play?t-c.play.at:99,N=c.play?SEG[c.play.g].n:[];let inh=0,bl=0,air=0;
+  if(e<0&&e>-.34)inh=sm(-.34,0,e);else if(e>=0&&e<.16)inh=1-sm(0,.16,e);
+  if(show&&show.at===null&&show.parts[0].who.includes(cats.indexOf(c)))inh=Math.max(inh,sm(0,.34,t-show.ask));
+  for(const [s,d] of N)if(e>=s&&e<s+d+.14){const k=Math.min(1,(e-s)/.05)*(1-sm(d,d+.14,e-s));bl=Math.max(bl,k*(1+.08*Math.sin(e*46)));air=Math.max(air,k*(.4+.6*sm(0,.9,e-s)))}
+  c.inh=inh;c.bl=bl;
+  c.rest+=(to-c.rest)*(1-Math.exp(-dt/(air>.2?.3:.85)));
+  c.more*=Math.exp(-dt/30);
+  const goal=c.rest+(c.more+.17*air-.075*inh)*room;
+  c.v+=clamp(vel,-90,90)*dt*.2*room;                           // a fast scroll tugs
+  for(let i=0;i<2;i++){const h=dt/2;c.v+=(121*(goal-c.L)-8.2*c.v)*h;c.L+=c.v*h}
+  c.L=clamp(c.L,.44,2);
+  // the tail trails behind whatever the body has just done
+  c.tv+=(70*(clamp(-c.v*26,-20,26)+7*Math.sin(t*.8)-c.tx)-6.5*c.tv)*dt;c.tx+=c.tv*dt;
+  c.ty=mix(c.ty,26*air+6*Math.sin(t*.55),1-Math.exp(-dt*6));
 }
-/* ---------- toot ---------- */
+function paintCats(t,dt){
+  if(!gl||!ready)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  const S=Math.min((H-12)/1880,M/300),X=Math.max(-8,M*.5-205*S),B=H-34*S;
+  const room=(M+(scrollY<160?90:26))-(X+262*S),th=Math.max(Math.acos(clamp(room/(432*S),.16,1)),1.08*sm(.93,1,pg)); // at the foot of the page every horn goes up, however wide the window
+  const set=(n,v)=>gl.uniform1f(U[n],v),r=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};
+  gl.uniform2f(U.V,reach,H);set('S',S);set('X',X);set('B',B);set('T',still?0:t);set('am',still?0:.07);set('fl',0);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
+  for(const s of [0,1]){const c=cats[s];live(c,t,dt,want(pg));
+    const g=clamp((c.L-.58)/1.1,0,1.2),lf=1+.1*g,a=th*(1-.3*c.bl)+(still?0:.012*Math.sin(t*.9+s*1.3))-.08*c.inh;
+    set('st',c.L);set('a1',a*.38);set('a2',a*.62);set('inh',c.inh);set('tt',c.bl);set('lf',lf);set('bd',46*g);set('tlx',c.tx);set('tly',c.ty);
+    for(const k of sideOf(s).ks){gl.viewport((s*2+k)*cc.width/4,0,cc.width/4,cc.height);set('wel',k);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+    // where the mouth and the bell are, so the sound has somewhere to come from and a paw has something to press
+    const at=(x,y,b)=>{let q=b?r(x,y,258,150,a*.62):[x,y];q=r(q[0],q[1],222,345,a*.38);const h=345*lf+570*c.L+430-q[1];
+      return[X+(q[0]+(still?0:.07*(Math.sin(h*.0052+t*1.1)*26+Math.sin(h*.011-t*1.7)*8)))*S,B-h*S]};
+    const m=at(258,150),b=at(692,153,true),neck=at(222,345);
+    c.tip={x:b[0],y:b[1],a};c.body={m,b,neck,foot:[X+215*S,B],S}}
+}
+// Is this point on a cat, or on its horn?
+function catAt(x,y){
+  if(!M)return -1;const s=x>W/2?1:0,b=cats[s].body;if(s)x=W-x;if(!b||x>M+(scrollY<160?96:34))return -1;
+  const near=(p,q,d)=>{const vx=q[0]-p[0],vy=q[1]-p[1],u=clamp(((x-p[0])*vx+(y-p[1])*vy)/(vx*vx+vy*vy),0,1);return Math.hypot(x-p[0]-vx*u,y-p[1]-vy*u)<d};
+  return near(b.m,b.b,34*b.S+16)||near(b.neck,b.foot,105*b.S)||near(b.neck,b.m,95*b.S)?s:-1;
+}
+/* ---------- the music ---------- */
 let ac=null,sound=false;
-// Recorded brass and timpani (FluidR3 GM, MIT licence). A click sounds the full fanfare. Scrolling sounds a call,
-// and each blowing cycle further down the page is a new figure in a higher key.
-const pcm={};let playing=null,lastTootY=0;
-function load(n){return pcm[n]||(pcm[n]=fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ac.decodeAudioData(a)).catch(()=>{delete pcm[n]}))}
-const world=()=>rx<W/2?'wellspring':'crown',level=()=>Math.round(clamp(scrollY/Math.max(1,root.scrollHeight-H),0,1)*7);
-function brass(full){ if(!sound||!ac)return;const at=ac.currentTime+.3,l=level(),w=world();
-  load(full?'fanfare-'+w:'call-'+w+'-'+l).then(b=>{if(!b||!sound)return;
-    if(playing){const g=playing.g.gain;g.setValueAtTime(g.value,ac.currentTime);g.linearRampToValueAtTime(0,ac.currentTime+.25);playing.s.stop(ac.currentTime+.3)}
-    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=full?.85:.6;s.connect(g).connect(ac.destination);s.start(Math.max(at,ac.currentTime));playing={s,g}});
-  if(l<7)load('call-'+w+'-'+(l+1))}
-let blow=1;
-function toot(full){const t=performance.now()/1000;if(still){if(full)brass(true);return}if(!full&&t-tootAt<blow+1.6)return;tootAt=t;lastTootY=scrollY;blow=full?9.2:2.5;brass(full);for(let i=0;i<(full?34:10);i++)rings.push({t:t+.4+i*.25,c:i%3,s:i*2.1})}
+// Recorded brass, timpani and glass (FluidR3 GM, MIT licence); see art/hornblower/horns.py in the source repo.
+// A fanfare is put together as it plays: a call from one cat, a reply from the other, a cadence from both. Every phrase exists
+// in eight rising keys, and in both timestreams note for note, so the two run side by side and the Rift decides which you hear.
+const SEG={c0:{d:2.5,n:[[0,0.469],[0.469,0.156],[0.625,0.469],[1.094,0.156],[1.25,1.062]]},c1:{d:2.5,n:[[0,0.206],[0.206,0.206],[0.419,0.206],[0.625,0.625],[1.25,1.062]]},c2:{d:2.5,n:[[0,0.625],[0.625,0.312],[0.938,0.312],[1.25,1.062]]},c3:{d:2.5,n:[[0,0.469],[0.469,0.156],[0.625,0.206],[0.831,0.206],[1.044,0.206],[1.25,1.062]]},r0:{d:2.5,n:[[0,0.469],[0.469,0.156],[0.625,0.469],[1.094,0.156],[1.25,1.062]]},r1:{d:2.5,n:[[0,0.312],[0.312,0.312],[0.625,0.312],[0.938,0.312],[1.25,1.062]]},r2:{d:2.5,n:[[0,0.206],[0.206,0.206],[0.419,0.206],[0.625,0.625],[1.25,1.062]]},r3:{d:2.5,n:[[0,0.625],[0.625,0.312],[0.938,0.312],[1.25,1.062]]},f0:{d:5,n:[[0,0.469],[0.469,0.156],[0.625,0.625],[1.25,0.469],[1.719,0.156],[1.875,0.625],[2.5,2.25]]},f1:{d:5,n:[[0,0.625],[0.625,0.625],[1.25,0.625],[1.875,0.312],[2.188,0.312],[2.5,2.25]]},f2:{d:5,n:[[0,0.206],[0.206,0.206],[0.419,0.206],[0.625,0.625],[1.25,0.312],[1.562,0.312],[1.875,0.625],[2.5,2.25]]}};
+const bufs={},asked={},WORLDS=['crown','wellspring'];
+function load(n){return asked[n]||(asked[n]=fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ac.decodeAudioData(a)).then(b=>{bufs[n]=b}).catch(()=>{delete asked[n]}))}
+const level=()=>Math.round(pg*7),fetchPhrase=(g,l)=>WORLDS.forEach(w=>load(w+'-'+g+'-'+l)),have=(g,l)=>WORLDS.every(w=>bufs[w+'-'+g+'-'+l]);
+let show=null,playing=[],turn=0,lastTootY=0,atFoot=false;const last={};
+function pick(k,n){let i=Math.floor(Math.random()*(last[k]===undefined?n:n-1));if(last[k]!==undefined&&i>=last[k])i++;last[k]=i;return k+i}
+const leaning=()=>{const u=still?+(rx<W/2):1-sm(.38,.62,rx/W);return[Math.cos(u*Math.PI/2),Math.sin(u*Math.PI/2)]}; // how much of each timestream is in the air
+function hush(fade){for(const p of playing){p.out.gain.cancelScheduledValues(ac.currentTime);p.out.gain.setTargetAtTime(0,ac.currentTime,fade/3);p.src.forEach(s=>{try{s.stop(ac.currentTime+fade*2)}catch(e){}})}playing=[]}
+function fire(part,l,at,t){
+  const when=ac.currentTime+Math.max(0,at-t),out=ac.createGain(),lean=leaning(),src=[],mixG=[];out.gain.value=part.who.length>1?.9:.72;
+  let to=out;if(ac.createStereoPanner){to=ac.createStereoPanner();to.pan.value=part.who.length>1?0:part.who[0]?.72:-.72;to.connect(out)}out.connect(ac.destination);
+  WORLDS.forEach((w,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufs[w+'-'+part.g+'-'+l];g.gain.value=lean[i];s.connect(g).connect(to);s.start(when);src.push(s);mixG.push(g)});
+  const p={out,src,mixG};playing.push(p);src[0].onended=()=>{playing=playing.filter(q=>q!==p)};
+}
+function toot(full,side=turn){
+  const t=performance.now()/1000;if(!full&&show)return;
+  if(ac)hush(.18);cats.forEach(c=>{c.play=null});turn=1-side;
+  const parts=[{g:pick('c',4),who:[side]},{g:pick('r',4),who:[1-side]}];if(full)parts.push({g:pick('f',3),who:[0,1]});
+  show={parts,i:0,at:null,ask:t,lvl:level()};lastTootY=scrollY;
+  if(sound)parts.forEach(p=>fetchPhrase(p.g,show.lvl));
+}
+function conduct(t){
+  if(playing.length){const l=leaning();for(const p of playing)p.mixG.forEach((g,i)=>g.gain.setTargetAtTime(l[i],ac.currentTime,.06))}
+  if(!show)return;const p=show.parts[show.i],l=level();
+  if(!p){if(t>show.at+.5)show=null;return}
+  if(sound&&l!==show.seen){show.seen=l;show.parts.slice(show.i).forEach(q=>fetchPhrase(q.g,l))}    // the next phrase follows you down the page
+  if(show.at===null){if(t-show.ask<.3||(sound&&!have(p.g,show.lvl)&&t-show.ask<2.5))return;show.at=t+.1}
+  if(t<show.at-.35&&show.i)return;
+  if(t>show.at+.25){show=null;return}                                                               // came back from another tab: let it go
+  const key=have(p.g,l)?l:show.lvl;if(sound&&ac.state==='running'&&have(p.g,key)){fire(p,key,show.at,t);show.lvl=key}
+  if(!still)for(const w of p.who){cats[w].play={g:p.g,at:show.at};cats[w].more=Math.min(.1,cats[w].more+.02);
+    SEG[p.g].n.forEach(([s,d],i)=>{for(let k=0;k<Math.max(1,d/.28);k++)rings.push({t:show.at+s+k*.28,c:(i+k)%3,s:(i+k)*2.1,w})})}
+  show.at+=SEG[p.g].d;show.i++;
+}
 const ht=$('#hornToggle');
-function setSound(v){sound=v;if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();['fanfare-crown','fanfare-wellspring','call-'+world()+'-'+level()].forEach(load)}else if(playing){playing.g.gain.setValueAtTime(0,ac.currentTime)}ht.textContent=v?'Horns: sounding':'Horns: silent';ht.setAttribute('aria-pressed',v)}
+function setSound(v){sound=v;if(v){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}else if(ac)hush(.05);ht.textContent=v?'Horns: sounding':'Horns: silent';ht.setAttribute('aria-pressed',v)}
+function press(side){setSound(true);trip=Math.min(1,trip+.5);toot(true,side)}
 ht.onclick=()=>{setSound(!sound);if(sound)toot(true)};
-$$('.horn-hit').forEach(b=>b.onclick=()=>{setSound(true);trip=Math.min(1,trip+.5);toot(true)});
+$$('.horn-hit').forEach(b=>b.onclick=()=>press(turn));
+// the whole cat, and the whole horn, can be pressed
+const taken='a,button,input,label,dialog,[role=slider]';
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest(taken)||bm.open||mm.open)return;const s=catAt(e.clientX,e.clientY);if(s>=0)press(s)});
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')root.classList.toggle('on-cat',!(e.target.closest&&e.target.closest(taken))&&catAt(e.clientX,e.clientY)>=0)},{passive:true});
 
 /* ---------- one clock ---------- */
 let prev=0,started=performance.now()/1000;
@@ -1502,12 +1572,16 @@ function frame(ms){
   const y=scrollY;vel=mix(vel,(y-lastY),.3);const scrolled=y!==lastY;lastY=y;
   trip=clamp(trip+Math.abs(vel)*.0011-dt*.28,0,1);
   runRift(t);
-  if(Math.abs(y-lastTootY)>H*.95)toot();
+  pg=clamp(y/Math.max(1,root.scrollHeight-H),0,1);
+  // Scrolling calls the horns, but only while you scroll. A call that would come late is dropped.
+  if(scrolled&&!still){if(show)lastTootY=y;else if(Math.abs(y-lastTootY)>H*.7)toot(false)
+    if(pg>.985&&!atFoot){atFoot=true;toot(true)}else if(pg<.85)atFoot=false}
+  conduct(t);
   if(armed&&Math.abs(goal-rx)>.05){rx=still?goal:rx+(goal-rx)*(1-Math.exp(-11*dt));if(Math.abs(goal-rx)<.05)rx=goal;dirty=true}
   if(dirty||scrolled){applyRift();setInert();dirty=false}
   if(!still||scrolled||dirty||!frame.once){
     for(const v of vines){const s=v.y-y*v.par,vis=s<H*(v.late?.8:.92)&&s>-v.len;v.p=still?1:clamp(v.p+(vis?dt*(.42+Math.abs(vel)*.02):-dt*.5),0,1)}
-    if(M){paintCats(t);paintMargins(t)}else paintPhone(t,dt);drawBolt(still?0:t);frame.once=ready}
+    if(M){paintCats(t,dt);paintMargins(t)}else paintPhone(t,dt);drawBolt(still?0:t);frame.once=ready}
   if(armed){ret.style.transform='translate3d('+(rx+jagAt(ry+scrollY)).toFixed(1)+'px,'+ry.toFixed(1)+'px,0) translate(-50%,-50%)'}
   requestAnimationFrame(frame);
 }
