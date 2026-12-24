@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hornblower Press · 41 Ink Street, Lower Commerce, Faelspire</title>
 <meta name="description" content="Fine editions, hisstories and the morning paper from 41 Ink Street, Faelspire. Drag the Rift. See who owns us now." />
-<meta property="og:type" content="website" /><meta property="og:url" content="https://hornblowerpress.com/" /><meta property="og:title" content="Hornblower Press, Faelspire" /><meta property="og:description" content="Fine editions, hisstories and the morning paper from 41 Ink Street, Faelspire. Drag the Rift. See who owns us now." />
-<meta property="og:image" content="https://hornblowerpress.com/preview/two-timestreams/img/og-hornblower.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Two long engraved cats blowing brass horns on either side of the words Hornblower Press" />
+<meta property="og:type" content="website" /><meta property="og:url" content="http://hornblowerpress.com/" /><meta property="og:title" content="Hornblower Press, Faelspire" /><meta property="og:description" content="Fine editions, hisstories and the morning paper from 41 Ink Street, Faelspire. Drag the Rift. See who owns us now." />
+<meta property="og:image" content="http://hornblowerpress.com/img/og-hornblower.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Two long engraved cats blowing brass horns on either side of the words Hornblower Press" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#f4ede0" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -955,10 +955,6 @@ span.tt{display:inline-grid;text-align:center}
 .signup input[type=email]{font:400 1rem/1.2 var(--serif);padding:10px 14px;min-width:240px;border:1px solid var(--ink);background:#fffdf8;color:var(--ink)}
 .cta-band .btn-row{justify-content:center}
 .modal-book .modal-jacket{aspect-ratio:auto;background:none;box-shadow:none}
-.cat-crest-mobile img.hc{width:auto;height:210px;mix-blend-mode:normal;transform-origin:30% 100%;animation:crest 4.5s ease-in-out infinite}
-.cat-crest-mobile img.hc.f{animation-name:crestf}
-@keyframes crest{50%{transform:rotate(-2.5deg) scaleY(1.03)}}
-@keyframes crestf{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) rotate(-2.5deg) scaleY(1.03)}}
 @media (min-width:1061px){.horn-hit{display:block}}
 @media (max-width:1060px){.horn-toggle{display:none}}
 @media (max-width:820px){
@@ -970,12 +966,10 @@ span.tt{display:inline-grid;text-align:center}
   .ad-row{grid-template-columns:1fr}
   .editor-letter::before{border-width:28px}
   .letter-in{padding:42px 36px 40px}.letter-in::before{inset:20px}
-  .cat-crest-mobile img.hc{height:165px}
-}
+  }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
 .masthead-colophon,footer .footer-colophon{mix-blend-mode:normal}
-.cat-crest-mobile{gap:16px}
 .top-ledger-inner{justify-content:center}
 /* Details: the cover gets the room */
 #bookModal{max-width:1080px}
@@ -1000,6 +994,39 @@ span.tt{display:inline-grid;text-align:center}
 .void{display:inline-block;width:11em}
 .modal-book.no-art .modal-jacket{display:none}#bookModal .modal-book.no-art{grid-template-columns:1fr;max-width:680px;margin:0 auto}
 @media (max-width:820px){#bookModal .modal-scroll{max-height:none;overflow:visible;padding-right:0}#bookModal .modal-jacket img{max-height:56vh}}
+
+/* ---------- phones and small tablets ---------- */
+.arms{display:none}
+@media (max-width:1060px){
+  .mg{display:none}
+  .arms{display:block;position:relative;width:min(300px,78vw);height:min(262px,68vw);margin:4px auto 16px;padding:0;border:0;background:none;cursor:pointer}
+  .arms canvas{position:absolute;inset:0;width:100%;height:100%}
+  .arms img{position:absolute;left:50%;bottom:-3%;width:60%;transform:translateX(-50%)}
+  .top-ledger{position:sticky;top:0;z-index:19;background:rgba(240,232,216,.96)}
+  .top-ledger-inner{padding:0;display:block}
+  .top-nav{flex-wrap:nowrap;overflow-x:auto;gap:24px;padding:13px 22px;scrollbar-width:none;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 40px),transparent)}
+  .top-nav::-webkit-scrollbar,.filter-bar::-webkit-scrollbar{display:none}
+  section[id]{scroll-margin-top:60px}
+  .ornament-rule{display:block;height:92px;margin:26px 0 14px;font-size:0;letter-spacing:0;overflow:hidden}
+  .ornament-rule::before,.ornament-rule::after{display:none}
+  .ornament-rule canvas{display:block;width:100%;height:92px}
+  .rift-arrows{font-size:30px;gap:5px}
+  .masthead{padding-top:10px}
+}
+@media (max-width:540px){
+  .masthead-kicker .nw{display:block}.masthead-kicker .dot{display:none}
+  .masthead{padding-left:0;padding-right:0}
+  .masthead-kicker{letter-spacing:.14em;font-size:.72rem;text-wrap:balance}
+  .masthead h1{font-size:clamp(2.3rem,11.4vw,3.1rem);letter-spacing:.05em}
+  .sec-kicker{text-wrap:balance;letter-spacing:.16em}
+  .sec-head h2{text-wrap:balance}
+  .filter-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px;scrollbar-width:none}
+  .filter-btn{flex:none}
+  .broadsheet-dateline{justify-content:center;text-align:center;flex-direction:column;gap:2px}
+}
+/* A sideways swipe belongs to the Rift, never to the browser's back gesture */
+html,body{overscroll-behavior-x:none}
+@media (pointer:coarse){body{touch-action:pan-y pinch-zoom}.top-nav,.filter-bar{touch-action:pan-x;overscroll-behavior-x:contain}}
 </style>
 </head>
 <body>
@@ -1010,9 +1037,9 @@ span.tt{display:inline-grid;text-align:center}
 <div class="top-ledger"><div class="top-ledger-inner"><nav class="top-nav" aria-label="House sections"><a href="#heritage">Heritage</a><a href="#featured">Featured</a><a href="#catalogue">Catalogue</a><a href="#editor">Editor’s Desk</a><a href="#newspaper">The Hornblower</a><a href="#find-us">Find Us</a><a href="#trade">Submissions &amp; Rights</a><button class="horn-toggle" type="button" id="hornToggle" aria-pressed="false">Horns: silent</button></nav></div></div>
 <div class="page-stage"><main class="sheet">
 <header class="masthead">
-<div class="cat-crest-mobile" aria-hidden="true"><img class="hc" src="img/horn-cat.webp" alt="" width="900" height="1800" /><img class="hc f" src="img/horn-cat.webp" alt="" width="900" height="1800" /></div>
-<img class="masthead-colophon" src="img/colophon.webp" alt="Hornblower Press colophon: two heraldic cats blowing crossed trumpets above an ink-blotted press" width="480" height="480" />
-<p class="masthead-kicker">Established Second Era 2198 · Printed in the Realm of Nyandor</p>
+<button class="arms" id="arms" type="button" aria-label="Sound the horns"><canvas id="armsC" aria-hidden="true"></canvas><img src="img/crest.webp" alt="" width="480" height="480" /></button>
+<img class="masthead-colophon" src="img/crest.webp" alt="Hornblower Press colophon: two heraldic cats blowing crossed trumpets above an ink-blotted press" width="480" height="480" />
+<p class="masthead-kicker"><span class="nw">Established Second Era 2198</span> <span class="dot">·</span> <span class="nw">Printed in the Realm of Nyandor</span></p>
 <h1 class="fe-heading" data-fe="Hornblower Press">Hornblower Press</h1>
 <p class="masthead-sub">Book Publishers &amp; Proprietors of <em>The Faelspiran Hornblower</em><br /><span class="nw">One House, One Pressroom</span></p>
 <button class="own" type="button" id="own" aria-label="See who owns the house in the other timestream"><span class="tt " ><span class="tt-l">A subsidiary of the Royal House of Greytail</span><span class="tt-r">A subsidiary of Wellspring Incatporated</span></span></button>
@@ -1108,7 +1135,7 @@ span.tt{display:inline-grid;text-align:center}
 <div class="cta-band"><h3>Take the Morning Paper</h3><p>News and new releases from Nyandor, sent to your address.</p>
 <form class="signup" id="signup" action="https://app.kit.com/forms/10021835/subscriptions" method="post" target="_blank"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" name="email_address" placeholder="your@email" autocomplete="email" required /><input type="hidden" name="fields[timestream]" value="hornblower" /><button class="btn" type="submit">Subscribe</button></form><p id="signupDone" role="status" style="margin-top:12px"></p></div>
 </section>
-<footer><img class="footer-colophon" src="img/colophon.webp" alt="" width="480" height="480" />
+<footer><img class="footer-colophon" src="img/crest.webp" alt="" width="480" height="480" />
 <div><div class="tt " ><div class="tt-l"><p><strong>Hornblower Press®</strong> is a subsidiary of the Royal House of Greytail.</p></div><div class="tt-r"><p><strong>Hornblower Press®</strong> is a subsidiary of Wellspring Incatporated.</p></div></div></div>
 <p>41 Ink Street, Lower Commerce, Faelspire 11-385 · Printed in the Realm of Nyandor</p><p>Logo &amp; Special Thanks: Nichol Whitepeet L’achen · Maps: Chartru’el Duskyfur · Edition Catalogue S.E. 2322</p><p><a href="https://www.thegateofnyandor.com/">thegateofnyandor.com</a> · © 2026 Patrick Christell</p></footer>
 </main></div>
@@ -1186,7 +1213,7 @@ const orb=$('#riftKey'),rbg=$('#r-bg'),rin=$('#r-bg i'),bolt=$('#bolt'),bx=bolt.
 let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2),M=0;
 let rx=W+80,goal=rx,dragging=false,boxes=[],dirty=true;
 const STEP=22;
-const jag=i=>{const s=Math.sin(i*127.1)*43758.5453,r=s-Math.floor(s);return (r-.5)*22+Math.sin(i*.61)*7};
+const jag=i=>{const s=Math.sin(i*127.1)*43758.5453,r=s-Math.floor(s);return ((r-.5)*22+Math.sin(i*.61)*7)*(innerWidth<1061?.42:1)};
 function jagAt(y){const q=y/STEP,i=Math.floor(q);return mix(jag(i),jag(i+1),q-i)}
 function measure(){
   W=root.clientWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
@@ -1244,7 +1271,7 @@ const ret=$('#reticle'),touchy=matchMedia('(pointer: coarse)').matches;
 let armed=false,demo=0,userMoved=false,travel=0,lastX=null,ry=null,wantY=null,hold=null,holdAt=null;
 const edge=()=>W*.97;
 function noteUser(x){if(lastX!==null&&armed&&!userMoved){travel+=Math.abs(x-lastX)/W;if(demo){if(travel>.2){demo=0;travel=0}}else if(travel>.4){userMoved=true;ret.classList.add('swept')}}lastX=x}
-function steer(x){goal=clamp(x,W*.03,W*.97);setInert()}
+function steer(x){goal=M?clamp(x,W*.03,W*.97):clamp(x,1,W-1);setInert()}
 addEventListener('pointermove',e=>{ if(e.pointerType==='touch'||bm.open||mm.open)return;
   wantY=clamp(e.clientY,96,H-64);if(!armed){lastX=e.clientX;return}
   noteUser(e.clientX);if(demo)return;
@@ -1254,7 +1281,7 @@ addEventListener('pointermove',e=>{ if(e.pointerType==='touch'||bm.open||mm.open
   if(b&&!b.closest('.own')){hold=sd.classList.contains('tt-l')?bx.right+34:bx.left-34}else hold=null;
   const g=hold===null?e.clientX:hold;trip=Math.min(1,trip+Math.abs(g-goal)/W*.35);steer(g)},{passive:true});
 let tx0=0,ty0=0,axis=null;
-addEventListener('touchstart',e=>{const t=e.touches[0];tx0=lastX=t.clientX;ty0=t.clientY;axis=null},{passive:true});
+addEventListener('touchstart',e=>{const t=e.touches[0];tx0=lastX=t.clientX;ty0=t.clientY;axis=e.target.closest&&e.target.closest('.top-nav,.filter-bar')?'nav':null},{passive:true});
 addEventListener('touchmove',e=>{if(!armed||bm.open||mm.open)return;const t=e.touches[0],ax=Math.abs(t.clientX-tx0),ay=Math.abs(t.clientY-ty0);
   if(axis===null&&(ax>12||ay>12)){if(ay>=ax*.75)axis='y';else if(ax>ay*1.65)axis='x'}
   if(axis!=='x')return;noteUser(t.clientX);demo=0;dragging=true;wantY=clamp(t.clientY,96,H-86);steer(t.clientX)},{passive:true});
@@ -1267,7 +1294,7 @@ $('#own').onclick=cross;
 function strike(t){armed=true;rx=goal=W/2;demo=still?0:t;struck=t;ret.classList.add('on');trip=.6;if(still||touchy&&still)steer(W)}
 let struck=0;
 function runRift(t){ if(!armed){if(t-started<1.5)return;strike(t)}
-  if(demo){const e=(t-demo-.55)/2.8;if(e>=1){demo=0;travel=0;steer(touchy?W:lastX===null?W/2:lastX)}else if(e>0){const k=[[0,50],[.3,10],[.74,90],[1,50]];let i=1;while(i<3&&e>k[i][0])i++;const u=clamp((e-k[i-1][0])/(k[i][0]-k[i-1][0]),0,1);goal=W/100*(k[i-1][1]+(k[i][1]-k[i-1][1])*u*u*(3-2*u))}}
+  if(demo){const e=(t-demo-.55)/2.8;if(e>=1){demo=0;travel=0;if(!M)setTimeout(()=>ret.classList.add('swept'),2600);steer(touchy?W:lastX===null?W/2:lastX)}else if(e>0){const k=[[0,50],[.3,10],[.74,90],[1,50]];let i=1;while(i<3&&e>k[i][0])i++;const u=clamp((e-k[i-1][0])/(k[i][0]-k[i-1][0]),0,1);goal=W/100*(k[i-1][1]+(k[i][1]-k[i-1][1])*u*u*(3-2*u))}}
   const dy=Math.min(H-110,H*.64),y=userMoved&&wantY!==null?wantY:dy;ry=ry===null?dy:ry+(y-ry)*(still?1:.14)}
 
 /* ================= THE LIVING MARGINS ================= */
@@ -1336,9 +1363,9 @@ function drawVines(g,wel,t){ // draws the LEFT margin; the right one is its refl
 }
 const buf=[document.createElement('canvas'),document.createElement('canvas')];let vd=1,turnN=0,seen=[0,0];
 function sizeArt(){
-  vd=Math.min(dpr,1.5);buildVines();
+  vd=Math.min(dpr,1.5);buildVines();sizeArms();
   mg.forEach(c=>{c.width=reach*vd;c.height=H*vd;c.style.width=reach+'px'});for(const b of buf){b.width=reach*vd;b.height=(H+80)*vd}
-  if(gl){cc.width=2*reach*vd;cc.height=H*vd}seen=[0,0];
+  if(gl){cc.width=M?2*reach*vd:aw*dpr;cc.height=M?H*vd:ah*dpr}seen=[0,0];
 }
 // Each margin is drawn once, facing right; the right-hand one is the same picture in a mirror.
 // Crown and Wellspring colourings are kept side by side and joined along the Rift.
@@ -1360,6 +1387,46 @@ function paintMargins(t){
       g.restore()}
   }
 }
+
+/* ---------- phones: the cats support the crest, and the filigree marks the breaks between sections ---------- */
+const armsB=$('#arms'),armsC=$('#armsC'),ag=armsC.getContext('2d');let aw=0,ah=0,armsY=0,flo=[];
+function sizeArms(){
+  if(M){aw=ah=0;flo.forEach(f=>f.c.remove());flo=[];return}
+  const q=armsB.getBoundingClientRect();aw=q.width;ah=q.height;armsY=q.top+scrollY;armsC.width=aw*dpr;armsC.height=ah*dpr;
+  $$('.ornament-rule').forEach((el,i)=>{let f=flo[i];if(!f){const c=document.createElement('canvas');el.append(c);f=flo[i]={c,el,g:c.getContext('2d'),p:0,i}}
+    f.w=el.clientWidth;f.h=92;f.c.width=f.w*dpr;f.c.height=f.h*dpr;f.y=el.getBoundingClientRect().top+scrollY});
+}
+function flourish(f,t,dt){
+  const y=f.y-scrollY;if(y>H+20||y<-f.h-20)return;
+  f.p=still?1:clamp(f.p+(y<H*.93?dt*.55:-dt),0,1);
+  const g=f.g,wel=rx<W/2?1:0,ink=INK[wel],paper=wel?'#f6f1ff':'#fffdf6',keep=scl,cy=f.h/2,n=f.i%3;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,f.w,f.h);g.lineJoin=g.lineCap='round';scl=.78;
+  const L=Math.min(300,f.w*.86);
+  for(const s of [1,-1]){g.save();g.translate(f.w/2,cy);g.scale(s,1);
+    const v={y:f.i*90,dir:-1,len:L*.74,turn:1.42*6.283,a0:.03,pw:3,w:4.4,ph:f.i,kid:true},p=spiral(9,0,.2,v,t,f.p);
+    hair(g,p,7,ink,.6);
+    const at=Math.min(p.length-1,17),q=p[at];
+    if(p.length>19){const k={y:f.i*90+40,dir:1,len:L*.33,turn:1.3*6.283,a0:.12,pw:2,w:3.2,ph:f.i+2,kid:false},kp=spiral(q[0],q[1],q[2],k,t,sm(.35,.95,f.p));band(g,kp,3,ink,hue((n+1)%3,wel,t,1));const e=kp[kp.length-1];pearl(g,e[0],e[1],2.7*sm(.8,1,f.p),ink,hue(n,wel,t,2))}
+    [[5,13,1],[24,12,-1]].forEach(([a,z,d],i)=>{if(p.length>a+2){const o=p[a];acanthus(g,o[0],o[1],o[2],z*sm(0,.25,f.p-a/52),d,ink,hue((n+i)%3,wel,t,i))}});
+    band(g,p,4.4,ink,paper);const e=p[p.length-1];pearl(g,e[0],e[1],3.9*sm(.75,1,f.p),ink,hue(n,wel,t,0));g.restore()}
+  g.save();g.translate(f.w/2,cy);g.rotate(Math.PI/4);g.fillStyle=hue((n+1)%3,wel,t,3);g.strokeStyle=ink;g.lineWidth=.9;g.beginPath();g.rect(-4.6,-4.6,9.2,9.2);g.fill();g.stroke();g.restore();scl=keep;
+}
+function sparks(g,k,t,R){for(const q of rings){const u=(t-q.t)/1.5;if(u<=0||u>=1)continue;g.save();g.globalAlpha=(1-u)*.85;g.beginPath();g.arc(0,0,(8+u*70)*R,-.6,.6);g.lineWidth=2*(1-u)+.4;g.strokeStyle=hue(q.c,k,t,q.c*2);g.stroke();g.restore()}}
+function paintPhone(t,dt){
+  for(const f of flo)flourish(f,t,dt);
+  if(scrollY>armsY+ah+40||!gl||!ready)return;
+  rings=rings.filter(r=>t-r.t<1.5);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cc.width,cc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  const e=t-tootAt,inh=e<0?0:e<.34?sm(0,.34,e):1-sm(.34,.6,e),bl=e<.34?0:e<blow+.34?sm(.34,.44,e)*(1-sm(blow-.05,blow+.34,e))*(1+.1*Math.sin(e*46)):0;
+  st=mix(st,.6+.26*sm(0,armsY+ah*.7,scrollY),still?1:.12);
+  const S=ah/1420,a=1.0-.16*bl-.06*inh+(still?0:.012*Math.sin(t*.9)),X=2,B=ah-4,set=(n,v)=>gl.uniform1f(U[n],v);
+  gl.uniform2f(U.V,aw,ah);set('S',S);set('X',X);set('B',B);set('st',st);set('T',still?0:t);set('am',still?0:.07);set('a1',a*.38);set('a2',a*.62);set('inh',inh);set('tt',bl);set('ear',still?0:Math.max(0,Math.sin(t*.9)-.93)*9);set('glow',Math.sin(t*2));
+  for(const f of [0,1]){set('fl',f);set('wel',rx<W/2?1:0);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+  ag.setTransform(1,0,0,1,0,0);ag.clearRect(0,0,armsC.width,armsC.height);ag.drawImage(cc,0,0);
+  if(rings.length){const rr=(x,y,cx,cy,k)=>{x-=cx;y-=cy;const s=Math.sin(k),c=Math.cos(k);return[x*c+y*s+cx,-x*s+y*c+cy]};let q=rr(692,153,258,150,a*.62);q=rr(q[0],q[1],222,345,a*.38);const x=X+q[0]*S,y=B-(345+570*st+430-q[1])*S;
+    for(const m of [0,1]){ag.setTransform(dpr*(m?-1:1),0,0,dpr,m?aw*dpr:0,0);ag.translate(x,y);ag.rotate(-a);sparks(ag,rx<W/2?1:0,t,.62)}}
+}
+armsB.onclick=()=>{setSound(true);toot(true)};
 
 /* ---------- the horn cats: one engraving, bent in a shader, and its mirror ---------- */
 const gl=cc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -1440,7 +1507,7 @@ function frame(ms){
   if(dirty||scrolled){applyRift();setInert();dirty=false}
   if(!still||scrolled||dirty||!frame.once){
     for(const v of vines){const s=v.y-y*v.par,vis=s<H*(v.late?.8:.92)&&s>-v.len;v.p=still?1:clamp(v.p+(vis?dt*(.42+Math.abs(vel)*.02):-dt*.5),0,1)}
-    paintCats(t);paintMargins(t);drawBolt(still?0:t);frame.once=ready}
+    if(M){paintCats(t);paintMargins(t)}else paintPhone(t,dt);drawBolt(still?0:t);frame.once=ready}
   if(armed){ret.style.transform='translate3d('+(rx+jagAt(ry+scrollY)).toFixed(1)+'px,'+ry.toFixed(1)+'px,0) translate(-50%,-50%)'}
   requestAnimationFrame(frame);
 }
